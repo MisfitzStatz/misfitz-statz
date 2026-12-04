@@ -1,6 +1,4 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ??
-  "https://api.misfitzstatz.com";
+export const API_URL = "https://api.misfitzstatz.com";
 
 const MAINTENANCE_STORAGE_KEY = "server_back_in";
 const MAINTENANCE_EVENT = "misfitz:maintenance";

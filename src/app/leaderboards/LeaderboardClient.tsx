@@ -123,7 +123,7 @@ export default function LeaderboardsClient() {
       setLeaderboard(null);
 
       try {
-        const apiBase = process.env.NEXT_PUBLIC_API_URL;
+        const apiBase = "https://api.misfitzstatz.com";
         if (!apiBase) throw new Error("No data for this leaderboard available.");
 
         // The backend route is /:seasonId/:category. Normalize IDs to lowercase.

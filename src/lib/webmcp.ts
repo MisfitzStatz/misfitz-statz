@@ -34,7 +34,7 @@ const playerInputSchema = {
   additionalProperties: false,
 } as const satisfies JsonSchemaForInference;
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = "https://api.misfitzstatz.com";
 
 const inputSchema = {
   type: "object",
