@@ -1,100 +1,100 @@
 import Link from "next/link";
 import Image from "next/image";
 
-type FeatureStatus = "available" | "account" | "soon" | "unavailable";
+type FeatureStatus = "available" | "soon" | "unavailable" | "supportOnly";
 
 type Comparison = {
   feature: string;
   description?: string;
-  website: FeatureStatus;
+  withoutAccount: FeatureStatus;
+  account: FeatureStatus;
   bot: FeatureStatus;
-  support: FeatureStatus;
 };
 
 const comparisons: Comparison[] = [
   {
-    feature: "Meta Maker",
-    website: "soon",
-    bot: "unavailable",
-    support: "unavailable",
+    feature: "View Player Statistics",
+    withoutAccount: "available",
+    account: "available",
+    bot: "available",
   },
   {
     feature: "Leaderboards",
-    website: "available",
+    withoutAccount: "available",
+    account: "available",
     bot: "soon",
-    support: "available",
   },
   {
     feature: "Account Verification",
-    website: "available",
+    withoutAccount: "unavailable",
+    account: "available",
     bot: "available",
-    support: "unavailable",
   },
   {
     feature: "Privacy Settings",
-    website: "available",
+    withoutAccount: "unavailable",
+    account: "available",
     bot: "available",
-    support: "unavailable",
-  },
-  {
-    feature: "View Player Statistics",
-    website: "available",
-    bot: "available",
-    support: "unavailable",
-  },
-  {
-    feature: "Full Account Stats",
-    website: "account",
-    bot: "account",
-    support: "unavailable",
   },
   {
     feature: "Account Tracking",
-    website: "unavailable",
+    withoutAccount: "unavailable",
+    account: "available",
     bot: "soon",
-    support: "unavailable",
   },
   {
-    feature: "Statistic Graphs",
-    website: "soon",
-    bot: "soon",
-    support: "unavailable",
-  },
-  {
-    feature: "Support",
-    website: "unavailable",
-    bot: "available",
-    support: "available",
+    feature: "Full Account Stats",
+    withoutAccount: "unavailable",
+    account: "available",
+    bot: "unavailable",
   },
   {
     feature: "Bug Reports",
-    website: "unavailable",
-    bot: "available",
-    support: "available",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
   },
   {
     feature: "Direct Developer Contact",
-    website: "unavailable",
-    bot: "unavailable",
-    support: "available",
-  },
-  {
-    feature: "New Features in Testing",
-    website: "unavailable",
-    bot: "unavailable",
-    support: "available",
-  },
-  {
-    feature: "Exclusive Announcements",
-    website: "unavailable",
-    bot: "unavailable",
-    support: "available",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
   },
   {
     feature: "Event Hosting Management",
-    website: "unavailable",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
+  },
+  {
+    feature: "Exclusive Announcements",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
+  },
+  {
+    feature: "New Features in Testing",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
+  },
+  {
+    feature: "Support",
+    withoutAccount: "unavailable",
+    account: "unavailable",
+    bot: "supportOnly",
+  },
+  {
+    feature: "Statistic Graphs",
+    withoutAccount: "soon",
+    account: "soon",
+    bot: "soon",
+  },
+  {
+    feature: "Meta Maker",
+    withoutAccount: "soon",
+    account: "soon",
     bot: "unavailable",
-    support: "available",
   },
 ];
 
@@ -111,11 +111,6 @@ const statusConfig: Record<
     icon: "/images/check.png",
     className: "text-[#7CFF00]",
   },
-  account: {
-    label: "Account required",
-    icon: "/images/check.png",
-    className: "text-[#00D9FF]",
-  },
   soon: {
     label: "Coming soon",
     icon: "/goldenGoose.png",
@@ -125,6 +120,11 @@ const statusConfig: Record<
     label: "Not available",
     icon: "/images/cross.png",
     className: "text-white/35",
+  },
+  supportOnly: {
+    label: "Support Server only",
+    icon: "/relic_lost.png",
+    className: "text-[#00D9FF]",
   },
 };
 
@@ -189,16 +189,12 @@ export default function DiscordComparePage() {
 return (
 <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-white">
   <section className="relative mx-auto max-w-5xl px-6 pt-12 text-center">
-    <div className="mb-4 text-sm uppercase tracking-[0.35em] text-white/50">
-      Compare
-    </div>
-
-    <h1 className="mb-6 text-5xl font-black uppercase md:text-6xl">
-      WEBSITE, BOT
+    <h2 className="mb-6 text-5xl font-black uppercase md:text-6xl">
+      Why you need a
       <span className="block bg-gradient-to-r from-[#7CFF00] to-[#00D9FF] bg-clip-text text-transparent">
-        OR SUPPORT SERVER?
+        Misfitz Statz Account
       </span>
-    </h1>
+    </h2>
 
     <p className="mx-auto max-w-3xl text-lg text-white/70">
       Each part of Misfitz Statz serves a different purpose. Compare
@@ -211,8 +207,7 @@ return (
       <div className="mb-4">
         <h2 className="text-xl font-bold">Feature status</h2>
         <p className="mt-1 text-sm text-white/55">
-          Some features require an account, while others are not available
-          yet.
+          Feature availability across the three MisfitzStatz platforms.
         </p>
       </div>
 
@@ -220,9 +215,9 @@ return (
         {(
           [
             "available",
-            "account",
-            "soon",
             "unavailable",
+            "soon",
+            "supportOnly",
           ] as FeatureStatus[]
         ).map((status) => (
           <div
@@ -240,9 +235,9 @@ return (
     <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl">
       <div className="hidden grid-cols-4 border-b border-white/10 p-6 font-bold md:grid">
         <div>Feature</div>
-        <div className="text-center">Website</div>
-        <div className="text-center">Discord Bot</div>
-        <div className="text-center">Support Server</div>
+        <div className="text-center">Without Account</div>
+        <div className="text-center">MisfitzStatz Account</div>
+        <div className="text-center">Discord Bot / Support Server</div>
       </div>
 
       {comparisons.map((item) => (
@@ -261,23 +256,23 @@ return (
 
             <div className="flex items-center justify-between md:justify-center">
               <span className="text-sm text-white/50 md:hidden">
-                Website
+                Without Account
               </span>
-              <StatusBadge status={item.website} />
+              <StatusBadge status={item.withoutAccount} />
             </div>
 
             <div className="flex items-center justify-between md:justify-center">
               <span className="text-sm text-white/50 md:hidden">
-                Discord Bot
+                MisfitzStatz Account
+              </span>
+              <StatusBadge status={item.account} />
+            </div>
+
+            <div className="flex items-center justify-between md:justify-center">
+              <span className="text-sm text-white/50 md:hidden">
+                Discord Bot / Support Server
               </span>
               <StatusBadge status={item.bot} />
-            </div>
-
-            <div className="flex items-center justify-between md:justify-center">
-              <span className="text-sm text-white/50 md:hidden">
-                Support Server
-              </span>
-              <StatusBadge status={item.support} />
             </div>
           </div>
         </div>
@@ -288,101 +283,61 @@ return (
   <section className="relative mx-auto max-w-7xl px-6 pb-20">
     <div className="mb-10 text-center">
       <h2 className="text-4xl font-black uppercase">
-        What are you
-        <span className="block bg-gradient-to-r from-[#7CFF00] to-[#00D9FF] bg-clip-text text-transparent">
-          looking for?
-        </span>
+        What are you looking for?
       </h2>
     </div>
 
     <div className="grid gap-6 lg:grid-cols-3">
       <PlatformCard
-        title="Website"
-        description="Browse public statistics, explore Misfitz data and use website-exclusive features."
+        title="Without Account"
+        description="Browse public statistics and explore Misfitz data without creating a MisfitzStatz account."
       >
         <Link
           href="/stats"
           className="inline-flex w-full justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-semibold transition hover:border-[#00D9FF]/50 hover:bg-[#00D9FF]/10"
         >
-          Open Website
+          Browse Statistics
+        </Link>
+      </PlatformCard>
+
+      <PlatformCard
+        title="MisfitzStatz Account"
+        description="Link and manage your player accounts and get access to more features."
+        accent
+      >
+        <Link
+          href="/settings"
+          className="inline-flex w-full justify-center rounded-2xl border border-[#7CFF00]/30 bg-[#7CFF00]/10 px-6 py-3 font-semibold text-[#7CFF00] transition hover:bg-[#7CFF00]/20"
+        >
+          Account Settings
         </Link>
       </PlatformCard>
 
       <PlatformCard
         title="Discord Bot"
-        description="Best for players who want statistics, account management and tracking directly inside Discord."
-        accent
+        description="Use statistics, account features and tracking directly inside Discord."
       >
-        <Link
-          href="/discord/choose"
-          className="inline-flex w-full justify-center rounded-2xl border border-[#7CFF00]/30 bg-[#7CFF00]/10 px-6 py-3 font-semibold text-[#7CFF00] transition hover:bg-[#7CFF00]/20"
+        <button
+          type="button"
+          disabled
+          className="inline-flex w-full cursor-not-allowed justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-semibold opacity-50 transition hover:bg-[#7CFF00]/20"
         >
-          Explore Discord Bot
-        </Link>
-      </PlatformCard>
-
-      <PlatformCard
-        title="Support Server"
-        description="Support, bug reports, announcements, developer contact and community events."
-      >
-        <Link
-          href="https://discord.com/invite/bb9bGA9HW4"
-          className="inline-flex w-full justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-semibold transition hover:border-white/30 hover:bg-white/10"
-        >
-          Join Support Server
-        </Link>
+          Currently unavailable
+        </button>
       </PlatformCard>
     </div>
   </section>
 
   <section className="relative mx-auto max-w-5xl px-6 pb-20">
     <div className="rounded-3xl border border-[#00D9FF]/20 bg-[#00D9FF]/5 p-8 backdrop-blur-xl">
-      <p className="mb-2 text-sm uppercase tracking-[0.3em] text-[#00D9FF]/70">
-        Account requirements
-      </p>
-
       <h2 className="mb-4 text-3xl font-black">
-        Some features need a Misfitz Statz account
+        Choose how you want to use MisfitzStatz
       </h2>
 
       <p className="max-w-3xl text-white/70">
-        Public statistics can be viewed without an account. Features
-        connected to your own player accounts, such as account management
-        and personal data, require an Misfitz Statz account
-        and may require verification.
+        Public statistics can be viewed without an account. More detailed stats and MisfitzStatz Badges require an account.
+        Installing the Discord Bot will create an account connected to your discord account.
       </p>
-    </div>
-  </section>
-
-  <section className="relative mx-auto max-w-5xl px-6 pb-24">
-    <div className="rounded-3xl border border-white/10 bg-white/5 p-10 text-center backdrop-blur-xl">
-      <h2 className="mb-4 text-4xl font-black uppercase">
-        Start with what
-        <span className="block bg-gradient-to-r from-[#7CFF00] to-[#00D9FF] bg-clip-text text-transparent">
-          you need
-        </span>
-      </h2>
-
-      <p className="mx-auto mb-2 max-w-2xl text-white/65">
-        Use the website for public statistics, the Discord Bot for
-        personal features and the Support Server whenever you need help.
-      </p>
-
-      <div className="flex flex-col justify-center gap-4 sm:flex-row">
-        <Link
-          href="/stats"
-          className="rounded-2xl border border-white/15 bg-white/5 px-8 py-4 font-semibold backdrop-blur-xl transition hover:border-[#00D9FF]/50 hover:bg-[#00D9FF]/10"
-        >
-          Open Website
-        </Link>
-
-        <Link
-          href="/discord/choose"
-          className="rounded-2xl border border-[#7CFF00]/30 bg-[#7CFF00]/10 px-8 py-4 font-semibold text-[#7CFF00] backdrop-blur-xl transition hover:bg-[#7CFF00]/20"
-        >
-          Explore Bot
-        </Link>
-      </div>
     </div>
   </section>
 </main>

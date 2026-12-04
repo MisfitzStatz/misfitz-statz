@@ -264,7 +264,7 @@ export default function TermsPage() {
               communicated in an appropriate manner where required by law.
               Questions, API permission requests, privacy requests, and removal
               requests may be sent to{" "}
-              <a href="mailto:scharky.the.shark.official@gmail.com?subject=MisfitzStatz%20Terms%20of%20Service" className="underline text-[#7CFF00]">scharky.the.shark.official@gmail.com</a>{" "}
+              <a href="mailto:contact@misfitzstatz.com?subject=MisfitzStatz%20Terms%20of%20Service" className="underline text-[#7CFF00]">contact@misfitzstatz.com</a>{" "}
               or submitted through the official MisfitzStatz Discord server.
             </p>
           </TermsSection>

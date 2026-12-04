@@ -79,7 +79,7 @@ return (
     </div>
 
     <div className="mt-5 rounded-xl border border-yellow-500/20 bg-yellow-500/10 px-10 py-6 font-semibold text-yellow-200">
-      Moderation features are currently in development.
+      Moderation features are currently unavailable.
     </div>
   </section>
 

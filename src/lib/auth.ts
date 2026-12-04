@@ -1,5 +1,6 @@
 import { API_URL } from "@/lib/api";
 import { notifyAuthInvalid } from "@/lib/authEvents";
+import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 export interface LinkedAccount {
   playerId: string;
@@ -22,6 +23,28 @@ export interface Account {
 interface MeResponse {
   loggedIn: boolean;
   account?: Account;
+}
+
+function clearStatsResponseCache(): void {
+  try {
+    for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+      const key = window.localStorage.key(index);
+      if (key?.startsWith("misfitz_stats_response_v4:") ||
+          key?.startsWith("misfitz_stats_response_v3:") ||
+          key?.startsWith("misfitz_stats_response_v2:")) {
+        window.localStorage.removeItem(key);
+      }
+    }
+  } catch {
+    // Storage can be unavailable in restricted browser contexts.
+  }
+}
+
+export class SuspendedAccountError extends Error {
+  constructor() {
+    super("Account suspended (code 205).");
+    this.name = "SuspendedAccountError";
+  }
 }
 
 export interface VerificationData {
@@ -51,36 +74,15 @@ export async function getCurrentAccount(): Promise<Account | null> {
     credentials: "include",
     cache: "no-store",
   });
-  if (!response.ok) throw new Error(`GET /auth/me failed with HTTP ${response.status}.`);
-  const data = (await response.json()) as MeResponse;
-  if (!data.loggedIn) return null;
+  const result = await readApiResponse<MeResponse>(response);
+  if (isApiCode(result, 205)) throw new SuspendedAccountError();
+  if (!response.ok && !isApiCode(result, 200)) {
+    throw new Error("Your account information could not be loaded. Please try again later.");
+  }
+  if (!isApiCode(result, 200)) return null;
+  const data = result.content;
+  if (!data?.loggedIn) return null;
   return data.account ?? null;
-}
-
-/** Activates the server-side test session. The backend preserves the real login in an HttpOnly cookie. */
-export async function devLogin(): Promise<void> {
-  const response = await fetch(`${API_URL}/auth/test-login`, {
-    method: "POST",
-    credentials: "include",
-    cache: "no-store",
-  });
-  if (!response.ok) {
-    const body = await response.json().catch(() => null) as { error?: string } | null;
-    throw new Error(body?.error || `Could not activate Dev Mode (HTTP ${response.status}).`);
-  }
-}
-
-/** Restores the real session saved by the backend, or signs out if there was none. */
-export async function devLogout(): Promise<void> {
-  const response = await fetch(`${API_URL}/auth/test-logout`, {
-    method: "POST",
-    credentials: "include",
-    cache: "no-store",
-  });
-  if (!response.ok) {
-    const body = await response.json().catch(() => null) as { error?: string } | null;
-    throw new Error(body?.error || `Could not exit Dev Mode (HTTP ${response.status}).`);
-  }
 }
 
 export async function logout(): Promise<void> {
@@ -89,35 +91,51 @@ export async function logout(): Promise<void> {
     cache: "no-store",
   });
   if (!response.ok) throw new Error("Logout failed.");
+  clearStatsResponseCache();
+}
+
+export async function revokeAllSessions(): Promise<boolean> {
+  const response = await authFetch(`${API_URL}/auth/sessions`, { method: "DELETE" });
+  if (!response.ok) return false;
+  const result = await readApiResponse(response);
+  if (!isApiCode(result, 101)) return false;
+  clearStatsResponseCache();
+  notifyAuthInvalid();
+  return true;
 }
 
 export async function startVerification(playerId: string): Promise<VerificationResult> {
-  const response = await authFetch(`${API_URL}/auth/verify/start/${encodeURIComponent(playerId)}`);
-  return response.json();
+  const response = await authFetch(`${API_URL}/auth/verify/start/${playerId}`);
+  const result = await readApiResponse<VerificationData>(response);
+  return { success: isApiCode(result, 301), code: String(result.code), data: result.content ?? undefined };
 }
 
 export async function checkVerification(): Promise<VerificationResult> {
   const response = await authFetch(`${API_URL}/auth/verify/check`);
-  return response.json();
+  const result = await readApiResponse<VerificationData>(response);
+  return { success: isApiCode(result, 300), code: String(result.code), data: result.content ?? undefined };
 }
 
 export async function cancelVerification(): Promise<VerificationResult> {
   const response = await authFetch(`${API_URL}/auth/verify`, { method: "DELETE" });
-  return response.json();
+  const result = await readApiResponse<VerificationData>(response);
+  return { success: isApiCode(result, 302), code: String(result.code), data: result.content ?? undefined };
 }
 
 export async function removePlayer(playerId: string): Promise<boolean> {
   const response = await authFetch(`${API_URL}/auth/player/${encodeURIComponent(playerId)}`, { method: "DELETE" });
   if (!response.ok) return false;
-  const data = await response.json();
-  return data.success === true;
+  const result = await readApiResponse(response);
+  return isApiCode(result, 315);
 }
 
 export async function deleteAccount(): Promise<boolean> {
   const response = await authFetch(`${API_URL}/auth/account`, { method: "DELETE" });
   if (!response.ok) return false;
-  const data = await response.json();
-  return data.success === true;
+  const result = await readApiResponse(response);
+  const deleted = isApiCode(result, 202);
+  if (deleted) clearStatsResponseCache();
+  return deleted;
 }
 
 export async function setDefaultStatsAccount(playerId: string): Promise<boolean> {
@@ -127,8 +145,8 @@ export async function setDefaultStatsAccount(playerId: string): Promise<boolean>
     body: JSON.stringify({ playerId }),
   });
   if (!response.ok) return false;
-  const data = await response.json() as { success?: boolean };
-  return data.success === true;
+  const result = await readApiResponse(response);
+  return isApiCode(result, 316, 312);
 }
 
 export async function updatePrivacy(playerId: string, privacy: LinkedAccount["privacy"]): Promise<boolean> {
@@ -138,6 +156,6 @@ export async function updatePrivacy(playerId: string, privacy: LinkedAccount["pr
     body: JSON.stringify({ playerId, privacy }),
   });
   if (!response.ok) return false;
-  const data = await response.json();
-  return data.success === true;
+  const result = await readApiResponse(response);
+  return isApiCode(result, 311, 312);
 }

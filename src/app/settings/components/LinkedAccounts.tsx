@@ -170,7 +170,7 @@ export default function LinkedAccounts({
                           : "border-cyan-400/30 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20"
                       } disabled:cursor-not-allowed disabled:opacity-60`}
                     >
-                      {linkedAccount.defaultStats ? "DEFAULT STATS ACCOUNT" : "SET AS DEFAULT STATS"}
+                      {linkedAccount.defaultStats ? "DEFAULT" : "SET AS DEFAULT"}
                     </button>
                   )}
                   {(

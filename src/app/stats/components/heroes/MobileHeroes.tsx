@@ -9,6 +9,11 @@ import {
 } from "./heroTypes";
 import AffinityLevels from "./AffinityLevels";
 
+function formatSeasonName(season: string) {
+  if (season === "total") return "Total";
+  return season.replace(/^Season_/, "").replace(/_/g, " ");
+}
+
 export default function MobileHeroes(props: HeroPanelProps) {
   const rate = getHeroExtractionRate(props.heroStats);
   const [showHeroes, setShowHeroes] = useState(true);
@@ -29,35 +34,39 @@ export default function MobileHeroes(props: HeroPanelProps) {
             <ChevronDown size={20} className="ml-3 shrink-0 text-white/55" />
           )}
         </button>
-        <div className="flex border border-cyan-300/25 bg-[#0b1220] p-1">
-          {(["total", "season"] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => props.onModeChange(mode)}
-              aria-pressed={props.mode === mode}
-              className={`px-2.5 py-2 text-xs font-bold ${props.mode === mode ? "bg-cyan-300/15 text-cyan-200" : "text-white/55"}`}
-            >
-              {mode === "total" ? "Total" : "Season"}
-            </button>
+        <select
+          value={props.selectedSeason}
+          onChange={(event) => props.onSeasonChange(event.target.value)}
+          className="h-10 min-w-0 max-w-[130px] border border-cyan-300/40 bg-[#111b2b] px-3 text-sm font-bold text-white outline-none transition hover:border-cyan-300/60 focus:border-cyan-300/80"
+        >
+          <option value="total">Total</option>
+          {props.seasons.map((season) => (
+            <option key={season} value={season}>{formatSeasonName(season)}</option>
           ))}
-        </div>
+        </select>
       </div>
 
       {showHeroes && (
         <div>
+      {props.isHistorySeason && !props.loggedIn ? (
+        <div className="flex min-h-[280px] flex-col items-center justify-center text-center">
+          <p className="text-xl font-bold text-white">Login required</p>
+          <p className="mt-2 text-sm text-white/60">Log in to view season statistics.</p>
+        </div>
+      ) : (
+      <>
       <label htmlFor="mobile-hero-select" className="mb-2 mt-5 block text-xs font-bold uppercase tracking-wide text-cyan-200/80">
         Select Misfit
       </label>
       <select
         id="mobile-hero-select"
-        value={props.selectedHero.heroId}
+        value={props.selectedHero.id}
         onChange={(event) => props.onHeroChange(event.target.value)}
         className="h-10 w-full border border-white/10 bg-[#0d1725] px-3 text-sm text-white/90 outline-none hover:border-white/20 focus:border-cyan-300/40"
       >
         {props.heroes.map((hero) => (
-          <option key={hero.heroId} value={hero.heroId}>
-            {getHeroDisplayName(hero.heroName)}
+          <option key={hero.id} value={hero.id}>
+            {getHeroDisplayName(hero.name)}
           </option>
         ))}
       </select>
@@ -73,8 +82,8 @@ export default function MobileHeroes(props: HeroPanelProps) {
           />
         </div>
         <div className="min-w-0">
-          <p className="text-sm text-white/70">Level <strong className="text-white">{props.selectedHero.level}</strong></p>
-          <p className="mt-1 text-sm text-white/70">Playtime <strong className="text-white">{formatHeroDuration(props.heroStats?.playtimeSeconds)}</strong></p>
+          <p className="text-sm text-white/70">Level <strong className="text-white">{(props.selectedHero.stats.level ?? 0)}</strong></p>
+          <p className="mt-1 text-sm text-white/70">Playtime <strong className="text-white">{formatHeroDuration((props.heroStats ? props.heroStats.time * 60 : undefined))}</strong></p>
         </div>
       </div>
 
@@ -91,22 +100,23 @@ export default function MobileHeroes(props: HeroPanelProps) {
             </div>
           </div>
           <div className="min-w-0 space-y-3">
-            <div className="flex justify-between gap-2 text-sm"><span className="text-white/60">Games Played</span><strong className="text-white">{props.heroStats?.gamesPlayed ?? "—"}</strong></div>
-            <div className="flex justify-between gap-2 text-sm"><span className="text-white/60">Extractions</span><strong className="text-white">{props.heroStats?.extractions ?? "—"}</strong></div>
-                      </div>
+            <div className="flex justify-between gap-2 text-sm"><span className="text-white/60">Games Played</span><strong className="text-white">{props.heroStats?.games ?? "—"}</strong></div>
+            <div className="flex justify-between gap-2 text-sm"><span className="text-white/60">Extractions</span><strong className="text-white">{props.heroStats?.extracted ?? "—"}</strong></div>
+          </div>
         </div>
       </section>
 
       <section className="mt-6">
         <h3 className="border-b border-cyan-300/25 pb-2 text-base font-bold text-white">Relic Affinity</h3>
         <p className="mt-3 text-sm font-semibold text-white/75">
-          Guaranteed every: <span className="text-lg font-black text-white">{getGuaranteedEvery(props.selectedHero.level)}</span>
+          Guaranteed every: <span className="text-lg font-black text-white">{getGuaranteedEvery((props.selectedHero.stats.level ?? 0))}</span>
         </p>
-        <AffinityLevels level={props.selectedHero.level} />
+        <AffinityLevels level={(props.selectedHero.stats.level ?? 0)} />
         <h3 className="mt-5 text-sm font-bold text-white">Relics Collected This Season</h3>
         <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-white/45">Coming Soon</p>
-        {props.mode === "season" && <p className="mt-3 text-xs text-white/40">Season: {props.seasonName ?? "Unavailable"}</p>}
       </section>
+      </>
+      )}
         </div>
       )}
     </div>

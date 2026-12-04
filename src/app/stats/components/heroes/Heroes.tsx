@@ -2,47 +2,36 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { StatsResponse } from "@/app/stats/types/stats";
+import { useAuth } from "@/lib/AuthContext";
 import DesktopHeroes from "./DesktopHeroes";
 import TabletHeroes from "./TabletHeroes";
 import MobileHeroes from "./MobileHeroes";
 import { getHeroProfilePicture } from "./heroTypes";
-import type { HeroStatsMode } from "./heroTypes";
 
 interface HeroesProps {
   data: StatsResponse;
 }
 
 export default function Heroes({ data }: HeroesProps) {
-  const availableHeroes = (data.heroes ?? []).filter((hero) => hero.unlocked);
-  const seasonIds = useMemo(
-    () => Object.keys(data.statsHistory?.bySeason ?? {}),
-    [data.statsHistory?.bySeason],
+  const { loggedIn } = useAuth();
+  const availableHeroes = data.heroes;
+  const seasons = useMemo(
+    () => Object.keys(data.seasons ?? {}),
+    [data.seasons],
   );
-
-  // Relic seasons are the most direct source for the current season identifier.
-  const currentSeasonId =
-    data.relics?.seasons?.[data.relics.seasons.length - 1]?.seasonId ??
-    seasonIds[seasonIds.length - 1] ??
-    null;
-
-  const selectedSeasonStats = currentSeasonId
-    ? data.statsHistory?.bySeason?.[currentSeasonId] ?? null
-    : null;
-
+  const [selectedSeason, setSelectedSeason] = useState("total");
   const [selectedHeroId, setSelectedHeroId] = useState("");
-  const [mode, setMode] = useState<HeroStatsMode>("total");
 
   useEffect(() => {
     const defaultHero = availableHeroes[0];
-    setSelectedHeroId(defaultHero?.heroId ?? "");
-    setMode("total");
-    // Reset the selection when the searched player changes.
+    setSelectedHeroId(defaultHero?.id ?? "");
+    // Reset the selected hero when the searched player changes.
+    // Keep the season selection consistent with Match Stats.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.playerId]);
+  }, [data.player.id]);
 
   const selectedHero =
-    availableHeroes.find((hero) => hero.heroId === selectedHeroId) ??
-    availableHeroes.find((hero) => hero.unlocked) ??
+    availableHeroes.find((hero) => hero.id === selectedHeroId) ??
     availableHeroes[0];
 
   if (!selectedHero) {
@@ -54,21 +43,22 @@ export default function Heroes({ data }: HeroesProps) {
     );
   }
 
-  const heroStats =
-    mode === "total"
-      ? data.stats?.heroes?.[selectedHero.heroId] ?? null
-      : selectedSeasonStats?.heroes?.[selectedHero.heroId] ?? null;
+  const isHistorySeason = selectedSeason !== "total";
+  const seasonStats = isHistorySeason
+    ? data.seasons?.[selectedSeason]?.heroes?.[selectedHero.id] ?? null
+    : null;
+  const heroStats = isHistorySeason ? seasonStats : selectedHero.stats;
 
   const props = {
     heroes: availableHeroes,
-    profilePicture: getHeroProfilePicture(selectedHero.heroName),
+    profilePicture: getHeroProfilePicture(selectedHero.name),
     selectedHero,
-    mode,
+    seasons,
+    selectedSeason,
     onHeroChange: setSelectedHeroId,
-    onModeChange: setMode,
-    seasonName: currentSeasonId
-      ? currentSeasonId.replace(/^Season_/, "").replace(/_/g, " ")
-      : null,
+    onSeasonChange: setSelectedSeason,
+    loggedIn,
+    isHistorySeason,
     heroStats,
   };
 

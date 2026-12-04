@@ -1,5 +1,6 @@
 import { initializeWebMCPPolyfill } from "@mcp-b/webmcp-polyfill";
 import type { JsonSchemaForInference } from "@mcp-b/webmcp-types";
+import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 type LeaderboardCategory =
   | "relics_extracted"
@@ -15,7 +16,6 @@ interface LeaderboardEntry {
 }
 
 interface LeaderboardResponse {
-  success: boolean;
   category: LeaderboardCategory;
   count: number;
   data: LeaderboardEntry[];
@@ -76,14 +76,17 @@ export function initializeMisfitzWebMCP() {
       );
 
       if (!response.ok) {
-        throw new Error(
-          `Failed to fetch leaderboard: ${response.status}`
-        );
+        throw new Error("Leaderboard data is currently unavailable.");
       }
 
-      const data = (await response.json()) as LeaderboardResponse;
-
-      return data;
+      const result = await readApiResponse<LeaderboardResponse>(response);
+      if (!response.ok || !isApiCode(result, 600) || !result.content) {
+        throw new Error("Leaderboard data is currently unavailable.");
+      }
+      const content = result.content as LeaderboardResponse | LeaderboardEntry[];
+      return Array.isArray(content)
+        ? { category, count: content.length, data: content }
+        : content;
     },
   });
 
@@ -105,7 +108,11 @@ modelContext.registerTool({
       );
     }
 
-    return await response.json();
+    const result = await readApiResponse(response);
+    if (!response.ok || !isApiCode(result, 401) || !result.content) {
+      throw new Error(`Failed to fetch player stats (code ${result.code}).`);
+    }
+    return result.content;
   },
 });
 }

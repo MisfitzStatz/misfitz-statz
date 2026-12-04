@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import { authFetch } from "@/lib/auth";
+import { readApiResponse } from "@/lib/apiResponse";
 import { API_URL } from "@/lib/api";
 
 interface ReportModalProps {
@@ -112,16 +113,10 @@ try {
     }
   );
 
-  let data: any = {};
-
-  try {
-    data = await response.json();
-  } catch {
-    data = {};
-  }
+  const result = await readApiResponse(response);
 
   if (!response.ok) {
-    throw new Error(data.error || "Failed to submit report.");
+    throw new Error("Failed to submit report.");
   }
 
   setMessageType("success");

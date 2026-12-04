@@ -1,25 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FlaskConical, LoaderCircle } from "lucide-react";
-import { useAuth } from "@/lib/AuthContext";
-import { devLogin, devLogout, getCurrentAccount, type Account } from "@/lib/auth";
-
-const TEST_DISCORD_ID = "000000000000001";
-
-function isDevAccount(account: Account | null): boolean {
-  return Boolean(
-    account?.isDevAccount === true ||
-    (account?.provider === "dev" && account?.discordId === TEST_DISCORD_ID)
-  );
-}
 
 export default function LocalSettings() {
-  const { account, setAuth } = useAuth();
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const devMode = isDevAccount(account);
 
   function clearRecentSearchCache() {
     try {
@@ -54,42 +39,6 @@ export default function LocalSettings() {
     }
   }
 
-  async function toggleDevMode() {
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    setMessage("");
-
-    try {
-      if (devMode) {
-        await devLogout();
-      } else {
-        await devLogin();
-      }
-
-      // Trust the server's resulting session, not a locally stored ON/OFF flag.
-      const nextAccount = await getCurrentAccount();
-      if (!devMode && !isDevAccount(nextAccount)) {
-        throw new Error("The API did not return the expected test account.");
-      }
-      if (devMode && isDevAccount(nextAccount)) {
-        throw new Error("The API still reports the test account after Dev Mode was disabled.");
-      }
-
-      setAuth(nextAccount);
-      setMessage(devMode ? "Dev Mode disabled. Your previous session was restored if available." : "Dev Mode enabled. You are now using the shared test account.");
-    } catch (cause) {
-      // Re-sync with the server in case the session changed before a later request failed.
-      try {
-        setAuth(await getCurrentAccount());
-      } catch {
-        // Keep the original error; the next page/context refresh can retry session sync.
-      }
-      setError(cause instanceof Error ? cause.message : "Could not change Dev Mode.");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <section className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
@@ -118,17 +67,14 @@ export default function LocalSettings() {
           button="Reset"
           onClick={resetLoginDisclaimer}
         />
-        <SettingAction
-          title="Developer Mode"
-          description="Sign in as a test account and get access to more pages. You may need to login again when disabling it. Use it with caution!"
-          button={busy ? "Working…" : devMode ? "Disable" : "Enable"}
-          onClick={toggleDevMode}
-          disabled={busy}
-        />
       </div>
 
       {message && <p role="status" className="mt-5 text-sm font-semibold text-lime-300">{message}</p>}
-      {error && <p role="alert" className="mt-5 text-sm font-semibold text-red-300">{error}</p>}
+      {error && (
+        <div role="alert" className="mt-5 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-center text-sm text-red-300">
+          {error}
+        </div>
+      )}
     </section>
   );
 }
@@ -138,13 +84,11 @@ function SettingAction({
   description,
   button,
   onClick,
-  disabled = false,
 }: {
   title: string;
   description: string;
   button: string;
   onClick: () => void;
-  disabled?: boolean;
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -156,8 +100,7 @@ function SettingAction({
         <button
           type="button"
           onClick={onClick}
-          disabled={disabled}
-          className="rounded-xl bg-red-500/20 px-4 py-2 font-semibold text-red-300 transition hover:bg-red-500/30 disabled:cursor-wait disabled:opacity-60"
+          className="rounded-xl bg-red-500/20 px-4 py-2 font-semibold text-red-300 transition hover:bg-red-500/30"
         >
           {button}
         </button>

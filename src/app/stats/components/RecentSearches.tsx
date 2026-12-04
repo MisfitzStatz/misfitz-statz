@@ -10,7 +10,7 @@ interface RecentSearchesProps {
 }
 
 function normalizePlayerId(playerId: string): string {
-  return playerId.trim().replace(/^Player:/i, "");
+  return playerId.trim();
 }
 
 function isValidPlayerId(playerId: string): boolean {
@@ -20,22 +20,13 @@ function isValidPlayerId(playerId: string): boolean {
 function loadRecentSearches(): string[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-
-    if (!stored) {
-      return [];
-    }
+    if (!stored) return [];
 
     const parsed = JSON.parse(stored);
-
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
+    if (!Array.isArray(parsed)) return [];
 
     return parsed
-      .filter(
-        (id): id is string =>
-          typeof id === "string" && isValidPlayerId(id)
-      )
+      .filter((id): id is string => typeof id === "string" && isValidPlayerId(id))
       .slice(0, MAX_RECENT_SEARCHES);
   } catch {
     localStorage.removeItem(STORAGE_KEY);
@@ -44,81 +35,39 @@ function loadRecentSearches(): string[] {
 }
 
 export function saveRecentSearch(playerId: string): void {
-  if (typeof window === "undefined") {
-    return;
-  }
+  if (typeof window === "undefined") return;
 
   const normalizedId = normalizePlayerId(playerId);
-
   if (!isValidPlayerId(normalizedId)) {
-    console.warn(
-      "[RecentSearches] Invalid Player ID:",
-      playerId
-    );
+    console.warn("[RecentSearches] Invalid Player ID:", playerId);
     return;
   }
 
   try {
     const recent = loadRecentSearches();
-
-    const updated = [
-      normalizedId,
-      ...recent.filter((id) => id !== normalizedId),
-    ].slice(0, MAX_RECENT_SEARCHES);
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updated)
-    );
-
-    window.dispatchEvent(
-      new Event("misfitz:recent-search-updated")
-    );
+    const updated = [normalizedId, ...recent.filter((id) => id !== normalizedId)].slice(0, MAX_RECENT_SEARCHES);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    window.dispatchEvent(new Event("misfitz:recent-search-updated"));
   } catch (error) {
-    console.error(
-      "[RecentSearches] Failed to save recent search:",
-      error
-    );
+    console.error("[RecentSearches] Failed to save recent search:", error);
   }
 }
 
-export default function RecentSearches({
-  onSelect,
-}: RecentSearchesProps) {
-  const [recentSearches, setRecentSearches] = useState<string[]>(
-    []
-  );
+export default function RecentSearches({ onSelect }: RecentSearchesProps) {
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
   useEffect(() => {
     setRecentSearches(loadRecentSearches());
-
-    const handleUpdate = () => {
-      setRecentSearches(loadRecentSearches());
-    };
-
-    window.addEventListener(
-      "misfitz:recent-search-updated",
-      handleUpdate
-    );
-
-    return () => {
-      window.removeEventListener(
-        "misfitz:recent-search-updated",
-        handleUpdate
-      );
-    };
+    const handleUpdate = () => setRecentSearches(loadRecentSearches());
+    window.addEventListener("misfitz:recent-search-updated", handleUpdate);
+    return () => window.removeEventListener("misfitz:recent-search-updated", handleUpdate);
   }, []);
 
-  if (recentSearches.length === 0) {
-    return null;
-  }
+  if (recentSearches.length === 0) return null;
 
   return (
     <div className="mt-6 w-full max-w-xl+40">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">
-        Recently Searched
-      </h2>
-
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white/50">Recently Searched</h2>
       <div className="flex flex-wrap justify-center gap-3">
         {recentSearches.map((id, index) => (
           <button

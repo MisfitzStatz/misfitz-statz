@@ -15,8 +15,8 @@ return (
     Mobile & Tablet Access Blocked
   </h1>
   <p className="mt-4 max-w-xl text-white/70">
-    Misfitz Statz is currently in development.
-    Due to the current website structure, you device is not supported.
+    Mobile and tablet access is currently unavailable.
+    Please use a desktop browser to access Misfitz Statz.
   </p>
   <p className="mt-3 text-sm text-white/50">
     Stay tuned.

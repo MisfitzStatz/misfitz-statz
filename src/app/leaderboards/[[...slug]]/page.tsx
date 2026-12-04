@@ -4,7 +4,7 @@ const categories = [
   "relics_extracted",
   "playtime",
   "deaths",
-  "bots_killed",
+  "worldbosses",
   "biggest_extraction",
 ];
 

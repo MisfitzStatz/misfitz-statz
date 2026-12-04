@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { setDefaultStatsAccount, updatePrivacy } from "@/lib/auth";
+import { API_URL } from "@/lib/api";
 
 import AccountSettings from "./components/AccountSettings";
 import LinkedAccounts from "./components/LinkedAccounts";
@@ -15,6 +15,43 @@ type PrivacyLevel =
   | "hidden"
   | "anonymous"
   | "private";
+
+type ApiResult = { code?: number };
+
+function getSettingsCodeMessage(code: number, action: "privacy" | "default"): string {
+  const messages: Record<number, string> = {
+    203: "This PlayerID is not linked to your account. Refresh the page and try again.",
+    205: "Your account is suspended. Account settings cannot be changed.",
+    206: "This PlayerID is restricted and cannot be changed.",
+    400: "The submitted settings are invalid. Check your selection and try again.",
+    104: "Your session has expired. Please sign in again.",
+    105: "Your session is no longer valid. Please sign in again.",
+    500: "The server encountered an internal error. Please try again later.",
+    503: "The service is temporarily unavailable. Please try again later.",
+    505: "This action is currently unavailable for this account.",
+  };
+
+  if (action === "privacy" && (code === 311 || code === 312)) {
+    return code === 311 ? "Privacy settings saved." : "Your privacy settings are already up to date.";
+  }
+  if (action === "default" && code === 316) return "Default stats PlayerID updated.";
+  if (action === "default" && code === 312) return "This PlayerID is already your default.";
+  return messages[code] ?? "The request could not be completed. Please try again later.";
+}
+
+async function requestSettingsCode(url: string, init?: RequestInit): Promise<number> {
+  const response = await fetch(url, {
+    ...init,
+    credentials: "include",
+    cache: "no-store",
+    headers: {
+      ...(init?.body ? { "Content-Type": "application/json" } : {}),
+      ...init?.headers,
+    },
+  });
+  const result = await response.json().catch(() => null) as ApiResult | null;
+  return typeof result?.code === "number" ? result.code : response.status || 500;
+}
 
 export default function SettingsPage() {
 const {
@@ -82,8 +119,14 @@ const {
     setSaveMessage("");
 
     try {
-      const success = await setDefaultStatsAccount(playerId);
-      if (!success) throw new Error("Could not set the default stats account.");
+      const code = await requestSettingsCode(`${API_URL}/auth/default-stats`, {
+        method: "PUT",
+        body: JSON.stringify({ playerId }),
+      });
+      if (code !== 316 && code !== 312) {
+        setSaveMessage(getSettingsCodeMessage(code, "default"));
+        return;
+      }
 
       setAuth({
         ...account,
@@ -92,7 +135,7 @@ const {
           defaultStats: linkedAccount.playerId === playerId,
         })),
       });
-      setSaveMessage("Default stats account updated.");
+      setSaveMessage(getSettingsCodeMessage(code, "default"));
     } catch (error) {
       console.error(error);
       setSaveMessage("Could not update the default stats account.");
@@ -120,15 +163,13 @@ const {
       );
 
       for (const [playerId, privacy] of changes) {
-        const success = await updatePrivacy(
-          playerId,
-          privacy
-        );
+        const code = await requestSettingsCode(`${API_URL}/auth/privacy`, {
+          method: "PATCH",
+          body: JSON.stringify({ playerId, privacy }),
+        });
 
-        if (!success) {
-          throw new Error(
-            `Failed to update privacy for ${playerId}.`
-          );
+        if (code !== 311 && code !== 312) {
+          throw new Error(getSettingsCodeMessage(code, "privacy"));
         }
       }
 
@@ -158,7 +199,7 @@ const {
       console.error(error);
 
       setSaveMessage(
-        "Some changes could not be saved."
+        "Some changes could not be saved. Please try again later."
       );
     } finally {
       setSaving(false);
@@ -189,23 +230,18 @@ const {
       <section className="relative z-10 mx-auto max-w-5xl px-6 py-12 pb-32">
         {/* PAGE HEADER */}
         <div>
-          <h1 className="text-5xl font-black uppercase tracking-wider md:text-6xl">
+          <h1 className="text-4xl font-black uppercase tracking-[0.04em] sm:text-6xl">
             Settings
           </h1>
 
-          <p className="mt-4 max-w-2xl text-white/60">
+          <p className="mt-3 text-white/60">
             Manage your Misfitz Statz account and
             website settings.
           </p>
         </div>
 
-        {/* ACCOUNT */}
-        <div className="mt-10">
-          <AccountSettings
-            loggedIn={loggedIn}
-            account={account}
-          />
-        </div>
+        {/* ACCOUNT STANDING / FLAGS */}
+        <div className="mt-10"><AccountSettings loggedIn={loggedIn} /></div>
 
         {/* LINKED ACCOUNTS */}
         {loggedIn && account && (

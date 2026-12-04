@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import ReportModal from "@/components/ReportModal";
+import { getMisfitzStatzAchievement } from "./achievements";
+import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 interface LeaderboardEntry {
   rank: number;
@@ -11,10 +13,10 @@ interface LeaderboardEntry {
   player_id: string;
   value: number;
   updated_at: number;
+  highest_badge?: string | null;
 }
 
 interface LeaderboardResponse {
-  success: boolean;
   seasonId?: string;
   season?: string;
   category: string;
@@ -26,7 +28,7 @@ const CATEGORIES = [
   { id: "relics_extracted", label: "Top Relic Extractors" },
   { id: "deaths", label: "Most Deaths" },
   { id: "playtime", label: "Highest Playtime" },
-  { id: "bots_killed", label: "Bots Killed" },
+  { id: "worldbosses", label: "World Bosses Killed" },
   { id: "biggest_extraction", label: "Biggest Extraction" },
 ] as const;
 
@@ -39,7 +41,7 @@ const SEASONS = [
 
 const CATEGORY_ALIASES: Record<string, string> = {
   relics: "relics_extracted",
-  kills: "bots_killed",
+  kills: "kills",
 };
 
 function normalizeCategory(value?: string) {
@@ -108,7 +110,7 @@ export default function LeaderboardsClient() {
 
     if (categoryUnavailableForSeason) {
       setLeaderboard(null);
-      setError("Biggest Extraction is currently available for All-Time only.");
+      setError("This leaderboard is currently available for All-Time only.");
       setLoading(false);
       return;
     }
@@ -122,7 +124,7 @@ export default function LeaderboardsClient() {
 
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_URL;
-        if (!apiBase) throw new Error("The API URL is not configured.");
+        if (!apiBase) throw new Error("No data for this leaderboard available.");
 
         // The backend route is /:seasonId/:category. Normalize IDs to lowercase.
         const endpoint =
@@ -139,13 +141,20 @@ export default function LeaderboardsClient() {
           );
         }
 
-        const data: LeaderboardResponse = await response.json();
-        if (!data.success) throw new Error("Could not load leaderboard.");
-        setLeaderboard(data);
+        const result = await readApiResponse<LeaderboardResponse>(response);
+        if (!response.ok || !isApiCode(result, 600) || !result.content) {
+          throw new Error("Could not load leaderboard.");
+        }
+        const content = result.content as LeaderboardResponse | LeaderboardEntry[];
+        setLeaderboard(
+          Array.isArray(content)
+            ? { category: selectedCategory, count: content.length, data: content }
+            : content,
+        );
       } catch (caught) {
         if (caught instanceof Error && caught.name === "AbortError") return;
         console.error(caught);
-        setError(caught instanceof Error ? caught.message : "Could not load leaderboard.");
+        setError("No data for this leaderboard is currently available. Try again later.");
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -176,27 +185,6 @@ export default function LeaderboardsClient() {
     setSelectedPlayer(null);
     setShowReportModal(false);
   }
-
-  if (loading) {
-    return (
-      <main className="min-h-screen bg-[#08111f] flex items-center justify-center text-white">
-        Loading leaderboard...
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="min-h-screen bg-[#08111f] text-white flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-red-400">{error}</p>
-        <Link href="/leaderboards" className="mt-5 text-lime-400 hover:text-lime-300">
-          Back to leaderboards
-        </Link>
-      </main>
-    );
-  }
-
-  if (!leaderboard) return null;
 
   return (
     <>
@@ -245,10 +233,27 @@ export default function LeaderboardsClient() {
             </div>
           </div>
 
+          {loading ? (
+            <div className="rounded-2xl border border-white/10 bg-slate-900 p-6 text-center text-slate-300">
+              Loading leaderboard...
+            </div>
+          ) : error ? (
+            <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-center text-red-300">
+              {error}
+            </div>
+          ) : !leaderboard ? (
+            <div className="rounded-2xl border border-white/10 bg-slate-900 p-6 text-center text-slate-300">
+              No data for this leaderboard is currently available.
+            </div>
+          ) : (
+          <>
           <div className="overflow-x-auto hide-scrollbar">
             <div className="min-w-[760px] space-y-4">
               {leaderboard.data.map((player) => {
                 const id = player.player_id.replace("Player:", "");
+                const badge = player.highest_badge
+                  ? getMisfitzStatzAchievement(player.highest_badge)
+                  : undefined;
                 let border = "border border-slate-700 bg-slate-900";
 
                 if (player.rank === 1) {
@@ -276,6 +281,19 @@ export default function LeaderboardsClient() {
                             {player.player_name}
                           </Link>
                           <span className="text-sm text-slate-500">{id}</span>
+                          {badge && (
+                            <span
+                              className="rounded-full px-3 py-1 text-xs font-medium transition-transform"
+                              style={{
+                                backgroundColor: `${badge.color.background}B3`,
+                                border: `1px solid ${badge.color.border}B3`,
+                                color: badge.color.text,
+                              }}
+                              title={badge.description}
+                            >
+                              {badge.name}
+                            </span>
+                          )}
                         </div>
                       </div>
 
@@ -302,6 +320,8 @@ export default function LeaderboardsClient() {
             <div className="mt-10 text-center text-sm text-slate-400">
               Last updated {new Date(lastUpdated).toLocaleString()}
             </div>
+          )}
+          </>
           )}
         </div>
       </main>

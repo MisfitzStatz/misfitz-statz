@@ -135,8 +135,7 @@ export default function PrivacyPage() {
             <p>
               Browser local storage is used mainly for first-visit notices and
               recent Player ID searches. These settings can be managed through
-              the website settings where controls are provided. Session storage
-              is not used by the described website features.
+              the website settings where controls are provided. Session storage is used for temporary values such as the current login.
             </p>
           </PolicySection>
 
@@ -317,7 +316,7 @@ export default function PrivacyPage() {
               infrastructure, or data processing. The current version will be
               published on the MisfitzStatz website. For privacy requests,
               account deletion, or historical leaderboard removal, contact{" "}
-              <a href="mailto:scharky.the.shark.official@gmail.com?subject=MisfitzStatz%20Privacy%20Request" className="text-[#7CFF00] underline">scharky.the.shark.official@gmail.com</a>,
+              <a href="mailto:contact@misfitzstatz.com?subject=MisfitzStatz%20Privacy%20Request" className="text-[#7CFF00] underline">contact@misfitzstatz.com</a>,
               contact <a href="https://discord.com/users/1280882903567568922" className="text-[#7CFF00] underline">@scharky_the_shark_official</a>,
               or use the <a href="https://discord.gg/bb9bGA9HW4" className="text-[#7CFF00] underline">official MisfitzStatz Discord server</a>.
             </p>

@@ -16,7 +16,7 @@ import {
   type ApiResponseLog,
 } from "@/lib/apiDebug";
 
-const TEST_DISCORD_ID = "000000000000001";
+const TEST_DISCORD_ID = "0000000000000000000";
 
 function isDevAccount(account: Account | null): boolean {
   return Boolean(
@@ -147,7 +147,7 @@ export default function DevModeTools() {
               )}
             </div>
           </div>
-          <footer className="border-t border-white/10 px-4 py-2 text-[10px] text-white/35">This panel only observes requests already made by the site. It cannot send requests or edit API data.</footer>
+          <footer className="border-t border-white/10 px-4 py-2 text-[10px] text-white/35">This panel observes requests already made. It cannot send requests or edit data.</footer>
         </section>
       )}
     </>

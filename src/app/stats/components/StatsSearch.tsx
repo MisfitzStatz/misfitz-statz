@@ -17,12 +17,14 @@ export default function StatsSearch({
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const isValidPlayerId = /^[A-Za-z0-9]{9,12}$/.test(playerId);
+  const isValidPlayerId = /^(?=.*[A-Z])(?=.*[a-z])[A-Za-z0-9]{10}$/.test(playerId);
 
   const handleInputChange = (value: string) => {
     const cleaned = value
+      .trim()
+      .replace(/^Player\x3a/i, "")
       .replace(/[^A-Za-z0-9]/g, "")
-      .slice(0, 12);
+      .slice(0, 10);
 
     setPlayerId(cleaned);
   };
@@ -30,13 +32,13 @@ export default function StatsSearch({
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
-
       const cleaned = text
+        .trim()
+        .replace(/^Player\x3a/i, "")
         .replace(/[^A-Za-z0-9]/g, "")
-        .slice(0, 12);
+        .slice(0, 10);
 
       setPlayerId(cleaned);
-
       inputRef.current?.focus();
     } catch {
       inputRef.current?.focus();
@@ -45,19 +47,13 @@ export default function StatsSearch({
 
   const handleInputFocus = () => {
     if (playerId.length > 0) {
-      requestAnimationFrame(() => {
-        inputRef.current?.select();
-      });
+      requestAnimationFrame(() => inputRef.current?.select());
     }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (!isValidPlayerId || loading) {
-      return;
-    }
-
+    if (!isValidPlayerId || loading) return;
     onSearch(playerId);
   };
 
@@ -67,10 +63,7 @@ export default function StatsSearch({
         Search for a player
       </h2>
 
-      <form
-        onSubmit={handleSubmit}
-        className="flex w-full flex-col gap-3"
-      >
+      <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
         {/* Search row */}
         <div className="flex w-full items-center gap-3">
           {/* Guide */}
@@ -90,12 +83,10 @@ export default function StatsSearch({
               ref={inputRef}
               type="text"
               value={playerId}
-              onChange={(event) =>
-                handleInputChange(event.target.value)
-              }
+              onChange={(event) => handleInputChange(event.target.value)}
               onFocus={handleInputFocus}
               placeholder="Enter Player ID..."
-              maxLength={12}
+              maxLength={10}
               autoComplete="off"
               spellCheck={false}
               className="h-14 w-full rounded-2xl border border-white/10 bg-white/5 px-5 pr-24 text-base text-white outline-none backdrop-blur-xl transition placeholder:text-white/35 focus:border-[#00D9FF]/60 focus:bg-white/10"
@@ -127,12 +118,10 @@ export default function StatsSearch({
               ref={inputRef}
               type="text"
               value={playerId}
-              onChange={(event) =>
-                handleInputChange(event.target.value)
-              }
+              onChange={(event) => handleInputChange(event.target.value)}
               onFocus={handleInputFocus}
-              placeholder="Enter Player ID..."
-              maxLength={12}
+              placeholder="Enter 10-character longPlayer ID..."
+              maxLength={10}
               autoComplete="off"
               spellCheck={false}
               className="h-14 w-full rounded-2xl border border-white/10 bg-white/5 px-5 pr-24 text-base text-white outline-none backdrop-blur-xl transition placeholder:text-white/35 focus:border-[#00D9FF]/60 focus:bg-white/10"
@@ -160,17 +149,14 @@ export default function StatsSearch({
       </form>
 
       <RecentSearches
-        onSelect={(playerId) => {
-          setPlayerId(playerId);
-          onSearch(playerId);
+        onSelect={(selectedPlayerId) => {
+          const cleaned = selectedPlayerId.replace(/[^A-Za-z0-9]/g, "").slice(0, 10);
+          setPlayerId(cleaned);
+          if (/^(?=.*[A-Z])(?=.*[a-z])[A-Za-z0-9]{10}$/.test(cleaned) && !loading) {
+            onSearch(cleaned);
+          }
         }}
       />
-
-      {playerId.length > 0 && !isValidPlayerId && (
-        <p className="mt-3 text-sm text-white/40">
-          Player ID must contain 9–12 letters or numbers.
-        </p>
-      )}
 
       {showGuide && (
         <div className="mx-auto mt-6 w-full max-w-xl rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-5 text-left">

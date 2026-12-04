@@ -19,16 +19,14 @@ const history = [
 ];
 
 const roadmap = [
-  { title: "Streamer tools", body: "Make it easier for creators to show player progress and use statistics in streams or videos." },
-  { title: "Discord bot improvements", body: "Improve account management and expand the useful stats and community features available directly in Discord." },
-  { title: "Player-focused guides", body: "Explain Misfitz systems from the perspective of an established player, with practical context instead of simply repeating patch notes." },
-  { title: "Support and languages", body: "Improve the unofficial support resource and make its information more accessible to players using different languages." },
-  { title: "Skill tree and balance builder", body: "Explore a tool for planning skill-tree setups and comparing possible balance changes." },
-  { title: "Game API v3", body: "Discuss possible additions to the API response and which statistics would be genuinely useful to players." },
-  { title: "Tournament builder", body: "Explore tools for setting up and hosting community-run tournaments." },
+  { title: "Account tracking",        body: "Developing better ways to follow player progress and make changes over time easier to understand." },
+  { title: "Statistic visualization", body: "Turning more of the available data into clear and useful visualizations instead of relying primarily on numbers and text." },
+  { title: "Player guides",           body: "Explain Misfitz systems from the perspective of an established player, with practical context instead of simply repeating patch notes." },
+  { title: "Support and languages",   body: "Improve the unofficial support resource and make its information more accessible to players using different languages." },
+  { title: "History of Misfitz",      body: "Documenting the development of Misfitz, from its earliest concepts and prototypes to the current game." },
 ];
 
-export function CreatorVideos() {
+export function CreatorVideos({ count = 3 }: { count?: number }) {
   const [selected, setSelected] = useState(videos.slice(0, 3));
 
   useEffect(() => {
@@ -38,8 +36,8 @@ export function CreatorVideos() {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    setSelected(shuffled.slice(0, 3));
-  }, []);
+    setSelected(shuffled.slice(0, count));
+  }, [count]);
 
   return (
     <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -98,10 +96,9 @@ export function ProjectTimeline() {
         <div aria-live="polite" className="mt-7 min-h-28 max-w-3xl bg-[#111b2b] p-5 sm:p-6">
           <p className={`text-xs font-bold tracking-wider ${current.type === "done" ? "text-[#7CFF00]" : "text-[#00D9FF]"}`}>{current.date}</p>
           <h3 className="mt-2 text-lg font-bold text-white">{current.title}</h3>
-          <p key={current.date} className="mt-2 animate-[aboutFadeIn_220ms_ease-out] leading-7 text-white/75">{current.body}</p>
+          <p key={current.date} className="mt-2 leading-7 text-white/75">{current.body}</p>
         </div>
       </div>
-      <style jsx>{`@keyframes aboutFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }`}</style>
     </section>
   );
 }
@@ -136,6 +133,212 @@ export function Roadmap() {
             <p className="mt-3 pr-5 text-sm leading-6 text-white/70">{item.body}</p>
           </details>
         ))}
+      </div>
+    </section>
+  );
+}
+
+
+/** Desktop-only illustrated timeline. Mobile continues using ProjectTimeline above. */
+const desktopHistory = [
+  {
+    date: "APRIL",
+    title: "The Idea",
+    body: [
+      "The in-game statistics available to players were extremely limited, leaving much of the game's performance data hidden.",
+      "This sparked discussions within the community and created a growing demand for more detailed player statistics and insights beyond what the game itself provided."
+    ]
+  },
+  {
+    date: "MAY",
+    title: "Conversations Begin",
+    body: [
+      "The initial planning phase was not without its challenges. Early ideas and proposals were based on Game APIs from other titles, as we explored what could be achieved with the available data.",
+      "These discussions quickly gained momentum, turning the original idea into a concrete project and setting the foundation for MisfitzStatz."
+    ]
+  },
+  {
+    date: "JUNE",
+    title: "First API Version",
+    body: [
+      "In less than a month, the first lightweight version of the MisfitzStatz API was ready. It provided access to statistics from Pre-Alpha 5 and made them available to the entire community.",
+      "Even in its early form, the API offered players significantly more insight into their performance than the game itself."
+    ]
+  },
+  {
+    date: "JULY",
+    title: "Mobile Accessibility",
+    body: [
+      "The website initially launched as a desktop-only experience. For a game designed primarily for mobile devices, this was far from ideal.",
+      "We addressed this early on by rebuilding the website to properly support smartphones and tablets, making MisfitzStatz accessible wherever players wanted to use it."
+    ]
+  },
+  {
+    date: "AUGUST",
+    title: "Planning API v2",
+    body: [
+      "With the next playtest teased, planning for the second version of the Game API began. The original API had only provided a relatively small set of data, leaving plenty of room for improvement.",
+      "The focus shifted towards significantly more detailed statistics, with match-level data becoming one of the key topics for the next development phase."
+    ]
+  },
+  {
+    date: "SEPTEMBER",
+    title: "A Bigger API, A New Home",
+    body: [
+      "The second API version introduced approximately five times more statistical data, opening up entirely new possibilities for tracking and analyzing player performance.",
+      "At the same time, MisfitzStatz moved from its original pages.dev address to its own permanent domain: misfitzstatz.com."
+    ]
+  },
+  {
+    date: "OCTOBER",
+    title: "The API v2 Release",
+    body: [
+      "The new version of the MisfitzStatz API overview was released, bringing the expanded data structure to the website.",
+      "Season-based statistics, hero-specific performance data and match statistics became part of the platform, providing a much more complete picture of player activity and performance."
+    ]
+  },
+  {
+    date: "NOVEMBER",
+    title: "A New Chapter",
+    body: [
+      "The latest version of MisfitzStatz lays the final foundation for the next stage of the project, opening the platform up to a significantly larger community of players.",
+      "Together with MisfitzWiki, we are also working to keep balance changes accurately documented and up to date, helping players stay informed as the game continues to evolve."
+    ]
+  }
+];
+
+export function DesktopProjectTimeline({ tablet = false, mobile = false }: { tablet?: boolean; mobile?: boolean }) {
+  return (
+    <section aria-labelledby="desktop-history-heading" className="relative py-16 sm:py-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 id="desktop-history-heading" className="mt-3 text-3xl font-black tracking-tight sm:text-4xl text-[#7CFF00]">
+          From the first idea to today.
+        </h2>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[1264px] px-2 sm:px-4">
+        {/* The route passes through each card centre and swings outward between cards. */}
+        {(() => {
+          // The enlarged cards are centred at 36% / 64% of the timeline width.
+          // Their vertical midpoint is the exact y-coordinate of each route anchor.
+          const cardHeight = mobile ? 440 : tablet ? 693 : 630;
+          const rowGap = mobile ? 56 : tablet ? 88 : 80;
+          const rowStep = cardHeight + rowGap;
+          const timelineHeight = desktopHistory.length * cardHeight + (desktopHistory.length - 1) * rowGap;
+          const routePath = desktopHistory.reduce((path, _item, index) => {
+            const x = index % 2 === 0 ? 360 : 640;
+            const y = cardHeight / 2 + index * rowStep;
+            if (index === 0) return `M ${x} ${y}`;
+            const previousX = (index - 1) % 2 === 0 ? 360 : 640;
+            const previousY = cardHeight / 2 + (index - 1) * rowStep;
+            const outerX = previousX < x ? 0 : 1000;
+            const returnX = previousX < x ? 1000 : 0;
+            return `${path} C ${outerX} ${previousY + rowStep * 0.34}, ${returnX} ${y - rowStep * 0.34}, ${x} ${y}`;
+          }, "");
+
+          return (
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 1000 ${timelineHeight}`}
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+            >
+              <path
+                d={routePath}
+                fill="none"
+                stroke="#e0142c"
+                strokeWidth="15"
+                strokeLinecap="round"
+                strokeDasharray="22 38"
+                className="opacity-100"
+              />
+            </svg>
+          );
+        })()}
+
+        <div className={`relative z-10 flex flex-col ${mobile ? "gap-14" : "gap-20"}`}>
+          {desktopHistory.map((item, index) => {
+            const left = index % 2 === 0;
+            return (
+              <div
+                key={item.date}
+                className={`flex w-full items-center ${mobile ? "min-h-[440px] justify-center" : tablet ? "min-h-[693px]" : "min-h-[630px]"} ${mobile ? "" : left ? "justify-start" : "justify-end"}`}
+              >
+                <article
+                  className="relative shrink-0"
+                  style={{
+                    width: mobile ? "175%" : tablet ? "100%" : "85.6%",
+                    maxWidth: mobile ? "none" : tablet ? "1232px" : "1120px",
+                    aspectRatio: "16 / 9",
+                    transform: mobile
+                      ? "none"
+                      : left
+                        ? tablet ? "translateX(-10.34%)" : "translateX(-9.4%)"
+                        : tablet ? "translateX(10.34%)" : "translateX(9.4%)",
+                  }}
+                >
+                  <img
+                    src={`/about/road/${index + 1}.png`}
+                    alt=""
+                    aria-hidden="true"
+                    width={1920}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 block h-full w-full select-none object-contain"
+                  />
+
+                  {/* The text is positioned relative to the complete 16:9 image canvas. */}
+                  <div
+                    className="absolute flex flex-col overflow-hidden text-[#171717]"
+                    style={{
+                      left: "24%",
+                      top: "29%",
+                      width: mobile ? "47%" : "48%",
+                      height: tablet ? mobile ? "40.2%" : "46%" : "47%",
+                      // Prevent mobile browsers from enlarging tiny text automatically.
+                      WebkitTextSizeAdjust: mobile ? "none" : undefined,
+                      textSizeAdjust: mobile ? "none" : undefined,
+                    }}
+                  >
+                  <h4
+                    className="mt-[0.5%] shrink-0 font-black uppercase"
+                    style={{
+                      color: "#5dbb05",
+                      fontSize: mobile ? "13px" : tablet ? "18px" : "19px",
+                      lineHeight: mobile ? 1.1 : tablet ? 1.15 : undefined,
+                    }}
+                  >
+                    {item.date} - {item.title}
+                  </h4>
+
+                  <div
+                    className="mt-[1%] font-semibold"
+                    style={{
+                      fontSize: mobile ? "11px" : tablet ? "16px" : "16px",
+                      lineHeight: mobile ? 1.2 : tablet ? 1.4 : 1.6,
+                    }}
+                  >
+                    {item.body.map((paragraph, paragraphIndex) => (
+                      <p
+                        key={paragraphIndex}
+                        className={mobile ? "mb-0" : "mb-[0.15em]"}
+                        style={{
+                          color: "#336c74",
+                          WebkitTextFillColor: "#336c74",
+                        }}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                  </div>
+                </article>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

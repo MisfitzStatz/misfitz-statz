@@ -1,23 +1,24 @@
 import type {
-  HeroRunStats,
-  HeroState,
+  HeroData,
+  HeroStats,
 } from "@/app/stats/types/stats";
 
-export type HeroStatsMode = "total" | "season";
-
 export interface HeroPanelProps {
-  heroes: HeroState[];
-  selectedHero: HeroState;
-  mode: HeroStatsMode;
+  heroes: HeroData[];
+  selectedHero: HeroData;
+  seasons: string[];
+  selectedSeason: string;
+  onSeasonChange: (season: string) => void;
+  loggedIn: boolean;
+  isHistorySeason: boolean;
   onHeroChange: (heroId: string) => void;
-  onModeChange: (mode: HeroStatsMode) => void;
-  seasonName: string | null;
-  heroStats: HeroRunStats | null;
+  heroStats: HeroStats | null;
   profilePicture: string;
 }
 
 const HERO_NAME_OVERRIDES: Record<string, string> = {
   flamey: "Drip",
+  shadow: "Fang"
 };
 
 const HERO_PROFILE_PICTURES: Record<string, string> = {
@@ -28,6 +29,7 @@ const HERO_PROFILE_PICTURES: Record<string, string> = {
   flamey: "/stats/pfp/drip.png",
   drip: "/stats/pfp/drip.png",
   gloss: "/stats/pfp/gloss.png",
+  shadow: "/stats/pfp/fang.png",
 };
 
 export function getHeroDisplayName(heroName: string): string {
@@ -54,10 +56,10 @@ export function formatHeroDuration(seconds: number | null | undefined): string {
   return `${Math.floor(seconds)}s`;
 }
 
-export function getHeroExtractionRate(stats: HeroRunStats | null): number | null {
-  if (!stats || stats.gamesPlayed <= 0) return null;
+export function getHeroExtractionRate(stats: HeroStats | null): number | null {
+  if (!stats || stats.games <= 0) return null;
 
-  return Math.round((stats.extractions / stats.gamesPlayed) * 100);
+  return Math.round((stats.extracted / stats.games) * 100);
 }
 
 export function formatSeasonLabel(seasonId: string | null): string {

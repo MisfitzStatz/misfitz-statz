@@ -50,10 +50,10 @@ export default function LegalPage() {
           <div>
             <p className="text-sm text-zinc-400">Email</p>
             <a
-              href="mailto:scharky.the.shark.official@gmail.com?subject=MisfitzStatz%20Inquiry"
+              href="mailto:contact@misfitzstatz.com?subject=MisfitzStatz%20Inquiry"
               className="font-medium text-[#7CFF00]"
             >
-              scharky.the.shark.official@gmail.com
+              contact@misfitzstatz.com
             </a>
           </div>
           <div>
@@ -206,7 +206,7 @@ export default function LegalPage() {
               records may not be editable through the normal service workflow.
             </p>
             <p>
-              Email: <a href="mailto:scharky.the.shark.official@gmail.com?subject=MisfitzStatz%20Removal%20Request" className="text-[#7CFF00] underline">scharky.the.shark.official@gmail.com</a>
+              Email: <a href="mailto:contact@misfitzstatz.com?subject=MisfitzStatz%20Removal%20Request" className="text-[#7CFF00] underline">contact@misfitzstatz.com</a>
             </p>
           </LegalSection>
         </div>

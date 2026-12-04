@@ -1,12 +1,11 @@
 "use client";
-import { API_URL } from "@/lib/api";
+import { logout as logoutRequest } from "@/lib/auth";
 import { useEffect, useRef, useState } from "react";
 import LoginModal from "../LoginModal";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function Header() {
   const { loggedIn, clearAuth } = useAuth();
-  const [authDebug, setAuthDebug] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -37,13 +36,12 @@ useEffect(() => {
 }, []);
 
 const handleLogout = async () => {
-    await fetch(`${API_URL}/auth/logout`, {
-        credentials: "include",
-        cache: "no-store"
-    });
-
-    clearAuth();
-    setMenuOpen(false);
+    try {
+        await logoutRequest();
+    } finally {
+        clearAuth();
+        setMenuOpen(false);
+    }
 };
 
 const mobileNavigation = [
@@ -59,13 +57,13 @@ const mobileNavigation = [
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },
       { label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },
-      { label: "Bots killed",         href: "/leaderboards/bots_killed/all-time" },
+      { label: "Worldbosses killed",  href: "/leaderboards/worldbosses/all-time" },
     ],
   },
   {
     title: "Game",
     items: [
-      {label: "Characters",   href: "/game/misfits"},
+      /*{label: "Characters",   href: "/game/misfits"},*/
       {label: "Skill Trees",  href: "https://misfitz.fandom.com/wiki/Ray#Skill_Tree"},
       {label: "Relics",       href: "https://misfitz.fandom.com/wiki/Relics"},
       {label: "Map",          href: "https://misfitz.fandom.com/wiki/Zero_City"},
@@ -77,29 +75,28 @@ const mobileNavigation = [
     items: [
       {label: "Antihero Studios", href: "/version/antiherostudios",},
       {label: "Game",             href: "/version/game"},
-      {label: "Discord Bot",      href: "/version/discord"} ,
       {label: "Website",          href: "/version/website",},
     ],
   },
-  {
+  /*{
     title: "Discord Bot",
     href: "/discord",
     items: [],
-  },
+  },*/
 ];
 
 const navigation = [
-  {
+  /*{
     title: "Discord Bot",
     color: "#00D9FF",
     href: "/discord",
     items: [],
-  },
+  },*/
   {
     title: "Game",
     color: "#7CFF00",
     items: [
-      { label: "Characters",  href: "/game/misfits" },
+      /*{ label: "Characters",  href: "/game/misfits" },*/
       { label: "Skill Trees", href: "https://misfitz.fandom.com/wiki/Ray#Skill_Tree" },
       { label: "Relics",      href: "https://misfitz.fandom.com/wiki/Relics" },
       { label: "Map",         href: "https://misfitz.fandom.com/wiki/Zero_City" },
@@ -112,7 +109,6 @@ const navigation = [
     items: [
       { label: "Antihero Studios",    href: "/version/antiherostudios" },
       { label: "Game",                href: "/version/game" },
-      { label: "Discord Bot",         href: "/version/discord" },
       { label: "Misfitz Statz Page",  href: "/version/website" },
     ],
   },
@@ -124,7 +120,7 @@ const navigation = [
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },
       { label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },
-      { label: "Bots killed",         href: "/leaderboards/bots_killed/all-time" },
+      { label: "Worldbosses killed",  href: "/leaderboards/worldbosses/all-time" },
     ],
   },
   {
@@ -139,11 +135,6 @@ const navigation = [
 return (
 <>
 <header className="sticky top-0 z-50 border-b border-white/10 bg-black/20 backdrop-blur-xl">      
-  {authDebug && (
-    <pre className="fixed bottom-4 left-4 z-[99999] max-w-[90vw] rounded-xl bg-black p-4 text-xs text-white">
-      {authDebug}
-    </pre>
-  )}
   <div className="relative flex w-full items-center px-6 py-3 lg:px-12">
     <div className="flex items-center gap-4">
       <a href="/" aria-label="Go to homepage">
@@ -350,14 +341,14 @@ return (
               Verification
             </a>
 
-            <a
+{/*            <a
               href="/streamer"
               onClick={() => setMenuOpen(false)}
               className="block rounded-xl px-3 py-2 hover:bg-white/5"
             >
               Streamer Tool
             </a>
-{/*
+
              <a
               href="/redeem"
               onClick={() => setMenuOpen(false)}
@@ -426,14 +417,14 @@ return (
               Verification
             </a>
 
-            <a
+{/*            <a
               href="/streamer"
               onClick={() => setMenuOpen(false)}
               className="block rounded-xl px-3 py-2 hover:bg-white/5"
             >
               Streamer Tool
             </a>
-{/*
+
             <a
               href="/redeem"
               onClick={() => setMenuOpen(false)}

@@ -1,11 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type {
-  StatsResponse,
-  PlayerStats,
-  DataCard,
-} from "@/app/stats/types/stats";
+import type { StatsResponse, MatchStats as MatchStatsData } from "@/app/stats/types/stats";
 import { useAuth } from "@/lib/AuthContext";
 import DesktopMatchStats from "./DesktopMatchStats";
 import TabletMatchStats from "./TabletMatchStats";
@@ -20,29 +16,41 @@ export default function MatchStats({ data }: MatchStatsProps) {
   const [selectedSeason, setSelectedSeason] = useState("total");
 
   const seasons = useMemo(
-    () => Object.keys(data.statsHistory.bySeason),
-    [data.statsHistory.bySeason]
+    () => Object.keys(data.seasons ?? {}),
+    [data.seasons]
   );
 
   const isHistorySeason = selectedSeason !== "total";
+  const selectedSeasonStats = selectedSeason === "total"
+    ? data.matchStats
+    : data.seasons?.[selectedSeason]?.matchStats;
 
-  const stats: PlayerStats =
-    selectedSeason === "total"
-      ? data.stats
-      : data.statsHistory.bySeason[selectedSeason];
+  const emptySeasonStats = useMemo(() => {
+    const zeroed = Object.fromEntries(
+      Object.entries(data.matchStats).map(([key, value]) => [
+        key,
+        typeof value === "number" ? 0 : value,
+      ])
+    );
+    return {
+      ...zeroed,
+      kills: 0,
+      runsAbandoned: 0,
+      blueprintsExtracted: 0,
+    } as MatchStatsData;
+  }, [data.matchStats]);
 
-  const cards: DataCard[] = data.dataCards.cards;
+  const stats: MatchStatsData = selectedSeasonStats ?? (
+    selectedSeason === "total" ? data.matchStats : emptySeasonStats
+  );
 
-  const currentExtractionStreak =
-    data.currentExtractionStreak ??
-    data.statsHistory.currentExtractionStreak;
+  const currentExtractionStreak = stats.currentExtractionStreak;
 
   return (
     <section className="mt-10 w-full">
       <div className="hidden lg:block">
         <DesktopMatchStats
           stats={stats}
-          cards={cards}
           seasons={seasons}
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}
@@ -55,7 +63,6 @@ export default function MatchStats({ data }: MatchStatsProps) {
       <div className="hidden md:block lg:hidden">
         <TabletMatchStats
           stats={stats}
-          cards={cards}
           seasons={seasons}
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}
@@ -68,7 +75,6 @@ export default function MatchStats({ data }: MatchStatsProps) {
       <div className="block md:hidden">
         <MobileMatchStats
           stats={stats}
-          cards={cards}
           seasons={seasons}
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}

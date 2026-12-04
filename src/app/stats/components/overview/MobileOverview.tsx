@@ -193,7 +193,7 @@ export default function MobileOverview({
 
               <OverviewStat
                 label="Heroes unlocked"
-                value={`${data.heroesUnlocked}/7`}
+                value={`${data.heroesUnlocked} / 7`}
               />
 
               <OverviewStat

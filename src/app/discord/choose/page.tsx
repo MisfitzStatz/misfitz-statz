@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-type FeatureStatus = "available" | "development" | "unavailable";
+type FeatureStatus = "available" | "unavailable";
 
 type Comparison = {
   feature: string;
@@ -63,13 +63,13 @@ const comparisons: Comparison[] = [
     feature: "Custom AutoMod",
     personal: "unavailable",
     community: "unavailable",
-    communityPlus: "development",
+    communityPlus: "unavailable",
   },
   {
     feature: "Server Leaderboards",
     personal: "unavailable",
-    community: "development",
-    communityPlus: "development",
+    community: "unavailable",
+    communityPlus: "unavailable",
   },
   {
     feature: "Early Access Features",
@@ -91,11 +91,6 @@ const statusConfig: Record<
     label: "Available",
     icon: "/images/check.png",
     className: "text-[#7CFF00]",
-  },
-  development: {
-    label: "In development",
-    icon: "/goldenGoose.png",
-    className: "text-yellow-300",
   },
   unavailable: {
     label: "Not available",

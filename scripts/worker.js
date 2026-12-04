@@ -1,4 +1,5 @@
-const BACKEND_URL = "https://api.misfitzstatz.com";
+import { API_URL } from "../src/lib/api.ts"
+const BACKEND_URL = API_URL;
 
 const PROXY_PREFIXES = [
   "/api/auth/",
