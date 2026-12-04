@@ -3,7 +3,32 @@
 import { useEffect, useState } from "react";
 
 const latestUpdate = {
-  version: "v0.9",
+  version: "v1.0",
+  date: "4th December 2026",
+  changes: [
+    "Added: Redesigned homepage",
+    "Added: Introduced a new footer",
+    "Added: Added Creators page",
+    "Added: Expanded the website structure for upcoming pages",
+    "Added: Added a new sitemap and improved search engine indexing",
+    "Added: Added bot availability notices across all Discord pages",
+    "Added: Added new API error codes",
+    "Added: Added www.misfitzstatz.com",
+
+    "Improved: Redesigned the About page",
+    "Improved: Unified login-required screens across stats pages",
+    "Improved: Reduced locally cached data",
+    "Improved: Made Dev Mode less visible",
+
+    "Fixed: Fixed login failures leading to unreachable API endpoints",
+    "Fixed: Fixed incorrect account status indicators for suspended accounts",
+    "Fixed: Updated the Meta page to display the maintenance screen",
+
+    "Removed: Removed outdated error messages without proper message containers",
+  ],
+};
+const oldUpdates = [
+  {
   date: "20th October 2026",
   changes: [
     "Added:  Dev-mode. Enable it in settings. Use it with caution!",
@@ -11,8 +36,7 @@ const latestUpdate = {
     "Fixed:  Report player throw error 530",
     "Fixed:  leaderboard selector order"
   ],
-};
-const oldUpdates = [
+  },
   {
     date: "9th October 2026",
     changes: [
