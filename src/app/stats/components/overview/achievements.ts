@@ -133,7 +133,7 @@ export const MISFITZ_STATZ_ACHIEVEMENTS: MisfitzStatzAchievementDefinition[] = [
   {
     id: "No24De",
     name: "Official Dev",
-    description: "Official Developer of Antihero Studios",
+    description: "Official Developer",
     color: {
       background: "#3B82F6",
       border: "#3B82F6",
