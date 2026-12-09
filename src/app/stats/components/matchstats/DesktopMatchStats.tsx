@@ -117,7 +117,8 @@ export default function DesktopMatchStats({ stats, seasons, selectedSeason, onSe
   const biggestExtraction = stats.biggestExtraction;
 const blueprintsExtracted = Number((stats as MatchStats & { blueprintsExtracted?: number }).blueprintsExtracted ?? 0);
   const extractionRate = stats.extractRate ?? getExtractionRate(stats);
-const kills = Number((stats as MatchStats & { kills?: number }).kills ?? 0) - botsKilled;  const runsAbandoned = Number((stats as MatchStats & { runsAbandoned?: number }).runsAbandoned ?? 0);
+const kills = Number((stats as MatchStats & { kills?: number }).kills ?? 0) - botsKilled;  
+const runsAbandoned = Number((stats as MatchStats & { runsAbandoned?: number }).runsAbandoned ?? 0);
 
   return (
     <div className="w-full rounded-2xl border border-cyan-300/25 bg-[#111b2b]/95 px-10 py-9">

@@ -113,7 +113,7 @@ export default function MobileMatchStats({ stats, seasons, selectedSeason, onSea
   const relicsExtracted = stats.relicsExtracted;
   const teamUps = stats.teamUps;
   const teammatesRevived = stats.teammatesRevived;
-  const botsKilled = stats.botsKilled;
+  const botsKilled = Number(stats.botsKilled ?? 0);
   const miniBossesKilled = stats.miniBossesKilled;
   const worldBossesKilled = stats.worldBossesKilled;
   const mostWantedSurvived = stats.bountiesSurvived;
@@ -121,8 +121,8 @@ export default function MobileMatchStats({ stats, seasons, selectedSeason, onSea
   const biggestExtraction = stats.biggestExtraction;
 const blueprintsExtracted = Number((stats as MatchStats & { blueprintsExtracted?: number }).blueprintsExtracted ?? 0);
   const extractionRate = stats.extractRate ?? getExtractionRate(stats);
-  const kills = Number((stats as MatchStats & { kills?: number }).kills ?? 0);
-  const runsAbandoned = Number((stats as MatchStats & { runsAbandoned?: number }).runsAbandoned ?? 0);
+const kills = Number((stats as MatchStats & { kills?: number }).kills ?? 0) - botsKilled;  
+const runsAbandoned = Number((stats as MatchStats & { runsAbandoned?: number }).runsAbandoned ?? 0);
 
   return (
     <div className="w-full">
