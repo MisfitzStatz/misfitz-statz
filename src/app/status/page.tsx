@@ -426,7 +426,7 @@ export default function StatusPage() {
           }>;
         }>(apiResponse);
 
-        if (apiResponse.ok && isApiCode(statusEnvelope, 99) && statusEnvelope.content) {
+        if (apiResponse.ok && isApiCode(statusEnvelope, 200) && statusEnvelope.content) {
           const statusMap: Record<string, string> = {
             gameApi: "game-api",
             misfitzApi: "misfitzstatz-api",
