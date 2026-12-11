@@ -22,15 +22,19 @@ type VerificationPayload = VerificationData & {
 };
 
 function displayPlayerId(playerId: string) {
-  return playerId.startsWith("Player:") ? playerId.slice("Player:".length) : playerId;
+  return playerId.replace(/^Player:/i, "").trim();
 }
 
 function isValidPlayerId(playerId: string) {
-  return /^(?=.*[A-Z])(?=.*[a-z])[A-Za-z0-9]{10}$/.test(playerId);
+  return /^[A-Za-z0-9]{10}$/.test(playerId);
 }
 
 function sanitizePlayerId(value: string) {
-  return value.replace(/[^A-Za-z0-9]/g, "").slice(0, 10);
+  return value
+    .trim()
+    .replace(/^Player:/i, "")
+    .replace(/[^A-Za-z0-9]/g, "")
+    .slice(0, 10);
 }
 
 function safeVerificationError(error: unknown, fallback: string): string {
@@ -99,7 +103,7 @@ export default function VerificationPage() {
 
   async function searchPlayer() {
     if (!isValidPlayerId(playerId) || searchLoading || verificationActive) {
-      setSearchError("Player ID must be exactly 10 characters and contain at least one uppercase and one lowercase letter. Only A–Z, a–z and 0–9 are allowed.");
+      setSearchError("Player ID must be exactly 10 characters. Only A–Z, a–z and 0–9 are allowed.");
       return;
     }
     const cleanedId = `Player:${playerId}`;
@@ -124,7 +128,7 @@ export default function VerificationPage() {
 
   async function handleStartVerification() {
     if (!isValidPlayerId(playerId) || verificationLoading) {
-      setVerificationError("Player ID must be exactly 10 characters and contain at least one uppercase and one lowercase letter. Only A–Z, a–z and 0–9 are allowed.");
+      setVerificationError("Player ID must be exactly 10 characters. Only A–Z, a–z and 0–9 are allowed.");
       return;
     }
     const cleanedId = `Player:${playerId}`;
@@ -136,7 +140,7 @@ export default function VerificationPage() {
       if (!result.success) throw new Error(verificationErrorMessage(result.code));
 
       const payload = (result.data ?? { playerId: cleanedId }) as VerificationPayload;
-      const durationSeconds = Math.max(1, Math.ceil((payload.durationMs ?? 5 * 60 * 1000) / 1000));
+      const durationSeconds = Math.max(1, Math.ceil((payload.durationMs ?? 10 * 60 * 1000) / 1000));
       setVerificationActive(true);
       setVerificationPlayer(payload);
       setVerificationInstruction(payload.instruction || "Follow the verification task shown here, then return and check your verification.");
