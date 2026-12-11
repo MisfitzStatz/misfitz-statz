@@ -8,7 +8,7 @@ const categories = [
   "biggest_extraction",
 ];
 
-const seasons = ["all-time", "genesis"];
+const seasons = ["all-time", "genesis", "arrival"];
 
 // Required for Next.js static export: pre-render every supported URL.
 export function generateStaticParams() {

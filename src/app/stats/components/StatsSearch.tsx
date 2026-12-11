@@ -17,12 +17,12 @@ export default function StatsSearch({
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const isValidPlayerId = /^(?=.*[A-Z])(?=.*[a-z])[A-Za-z0-9]{10}$/.test(playerId);
+  const isValidPlayerId = /^[A-Za-z0-9]{10}$/.test(playerId);
 
   const handleInputChange = (value: string) => {
     const cleaned = value
       .trim()
-      .replace(/^Player\x3a/i, "")
+      .replace(/^Player:/i, "")
       .replace(/[^A-Za-z0-9]/g, "")
       .slice(0, 10);
 
@@ -34,7 +34,7 @@ export default function StatsSearch({
       const text = await navigator.clipboard.readText();
       const cleaned = text
         .trim()
-        .replace(/^Player\x3a/i, "")
+        .replace(/^Player:/i, "")
         .replace(/[^A-Za-z0-9]/g, "")
         .slice(0, 10);
 

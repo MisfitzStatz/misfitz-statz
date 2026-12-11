@@ -241,10 +241,10 @@ export function useStats(): UseStatsResult {
       if (requestId !== requestSequence.current) return;
       if (caught instanceof TypeError && caught.message.includes("fetch")) {
         setError("Unable to connect to the stats server.");
-      } else if (caught instanceof Error && caught.message && !/code\s+\d+|https?:\/\/|failed to fetch/i.test(caught.message)) {
+      } else if (caught instanceof Error && caught.message && !/code\s+\d+|https?:\/\/|An error occurred/i.test(caught.message)) {
         setError(caught.message);
       } else {
-        setError("The stats server could not complete the request. Please try again later.");
+        setError("The stats server could not complete the request. Please try again later. Contact support if the issue persists.");
       }
       setData(null);
     } finally {

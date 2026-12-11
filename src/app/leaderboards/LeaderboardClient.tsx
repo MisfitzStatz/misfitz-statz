@@ -35,7 +35,6 @@ const CATEGORIES = [
 const SEASONS = [
   { id: "all-time", label: "All-Time" },
   { id: "genesis", label: "Genesis" },
-  { id: "arrival", label: "Arrival" },
 
 ] as const;
 
@@ -137,7 +136,7 @@ export default function LeaderboardsClient() {
           throw new Error(
             response.status === 400
               ? "This leaderboard is not available for the selected season."
-              : "Failed to fetch leaderboard."
+              : "An error occurred while fetching the leaderboard."
           );
         }
 
