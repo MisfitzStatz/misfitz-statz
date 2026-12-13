@@ -221,7 +221,7 @@ export function useStats(): UseStatsResult {
           case 408: throw new Error("The stats data is corrupted.");
           case 508: throw new Error("Server is overloaded. Try again later.");
           case 503: throw new Error("Maintenance in progress. Try again later.");
-          default: throw new Error("The stats server could not complete the request.");
+          default: throw new Error("Player ID is private or blacklisted.");
         }
       }
 
