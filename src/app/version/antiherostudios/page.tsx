@@ -3,13 +3,21 @@
 import { useEffect, useState } from "react";
 
 const latestUpdate = {
-  version: "2.7.26",
-  date: "9th July 2026",
+  version: "7.12.26",
+  date: "7th December 2026",
   changes: [
-    "Shipment details updated",
+    "Signup for playtest replaced with download link",
+    "Creator page moved to creators.antiherostudios.com",
   ],
 };
 const oldUpdates = [
+  {
+    version: "2.7.26",
+    date: "9th July 2026",
+    changes: [
+      "Shipment details updated",
+    ],
+  },
   {
     version: "6.6.26",
     date: "18th June 2026",

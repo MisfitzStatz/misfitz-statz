@@ -1,4 +1,4 @@
-export const API_URL = "https://api.misfitzstatz.com";
+export const API_URL = "http://192.168.1.117:3000";
 
 const MAINTENANCE_STORAGE_KEY = "server_back_in";
 const MAINTENANCE_EVENT = "misfitz:maintenance";

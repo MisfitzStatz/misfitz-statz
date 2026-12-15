@@ -2,26 +2,67 @@
 
 import { useEffect, useState } from "react";
 
-const latestUpdate = {
-  version: "v0.0.5 (5529)",
-  date: "20th May 2026",
+const latestUpdate ={
+  version: "v0.0.7 (7135)",
+  date: "16th of December 2026",
   changes: [
-    "Huge Gloss nerf",
-    "Improved API response speed",
-    "Drip focus fire damage amplification increased from 7.5% to 12.5%",
-    "Beat pulse damage reduced from 300 to 250",
-    "Rush shuriken attack damage reduced from 400 to 350",
-    "Downed HP reduced from 5000 to 3500",
-    "Heal consumables now restore 650 HP per tick over 5 seconds",
-    "Healing Effectiveness skill tree bonus reduced from 30% to 20%",
-    "Base revive time increased from 7s to 10s",
-    "Fixed an issue where Rush bullets were not ricocheting",
-    "Basic chest opening speed increased",
-    "Gear and relic pickup speed increased",
-    "Robot scrap drop rate from basic enemies increased",
+    "New map events: Glitch Storm (Hard Mode) and Zero Swarm",
+    "Added Keycard Rooms to every map; Keycards can now be extracted and reused in another Run",
+    "Scrapzilla can now appear as a Point of Interest",
+    "Added map-closing storm to prevent players from staying behind",
+    "Revive time reduced from 11s to 10s; Downed MISFITZ now have 50% more health",
+    "Reduced revive shield duration from 4s to 3.25s",
+    "Goldies, Slashers and Drones can now move between floors",
+    "Relics in Keycard Rooms can guarantee a minimum rarity",
+    "Blueprints moved from the MISFITZ Road into Runs",
+    "Rebalanced gear crafting costs and selling values",
+    "Improved tutorial and Lobby onboarding",
+    "Reconnect within 60 seconds with the same MISFITZ, Team and Bag",
+    "Reduced overall RAM usage and improved device performance",
+    "Added iOS and Android Achievements",
+    "Improved anti-cheat checks and fixed Keycard Room exploits"
   ],
-};
+}
+
 const oldUpdates = [
+  {
+    version: "v0.0.7 (7004) 1st App Store version",
+    date: "8th December 2026",
+    changes: [
+    "Revamped Shop UI",
+    "Hacker Console added to the Lobby",
+    "Big map has been splitted into two smaller maps, The Stacks and Sector Zero",
+    "POIs: Truck, Heist, ball and chest",
+    "Redesign of some heroes",
+    "3rd abilities added to all heroes",
+    "Easter eggs added",
+    "Normal Bots and a stronger version of them called Elite Bots added",
+    "Balance changes",
+    "Craffting 2.0",
+    "More settings and ways to safe your account",
+    "optimization of the game to reduce RAM usage and improve performance",
+    
+    ],
+  },
+  {
+    version: "v0.0.5 (5529)",
+    date: "20th May 2026",
+    changes: [
+      "Huge Gloss nerf",
+      "Improved API response speed",
+      "Drip focus fire damage amplification increased from 7.5% to 12.5%",
+      "Beat pulse damage reduced from 300 to 250",
+      "Rush shuriken attack damage reduced from 400 to 350",
+      "Downed HP reduced from 5000 to 3500",
+      "Heal consumables now restore 650 HP per tick over 5 seconds",
+      "Healing Effectiveness skill tree bonus reduced from 30% to 20%",
+      "Base revive time increased from 7s to 10s",
+      "Fixed an issue where Rush bullets were not ricocheting",
+      "Basic chest opening speed increased",
+      "Gear and relic pickup speed increased",
+      "Robot scrap drop rate from basic enemies increased",
+    ],
+  },
   {
     version: "v0.0.5 (5524)",
     date: "14th May 2026",

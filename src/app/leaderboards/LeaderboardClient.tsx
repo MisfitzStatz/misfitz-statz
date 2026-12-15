@@ -35,8 +35,11 @@ const CATEGORIES = [
 const SEASONS = [
   { id: "all-time", label: "All-Time" },
   { id: "genesis", label: "Genesis" },
-
 ] as const;
+
+// Add leaderboard IDs here when they should be temporarily unavailable.
+// Example: const removed = ["worldbosses", "biggest_extraction"];
+const removed: string[] = ["biggest_extraction"];
 
 const CATEGORY_ALIASES: Record<string, string> = {
   relics: "relics_extracted",
@@ -93,17 +96,25 @@ export default function LeaderboardsClient() {
   const [showReportModal, setShowReportModal] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState<LeaderboardEntry | null>(null);
 
-  const categoryInfo = CATEGORIES.find((item) => item.id === selectedCategory)!;
-  const seasonInfo = SEASONS.find((item) => item.id === selectedSeason)!;
+  const categoryInfo = category ? CATEGORIES.find((item) => item.id === category) : undefined;
+  const isRemoved = Boolean(category && removed.includes(category));
   const categoryUnavailableForSeason =
     selectedCategory === "biggest_extraction" && selectedSeason !== "all-time";
 
   useEffect(() => {
     if (!category || !seasonId) {
       if (slug.length > 0) {
-        setError("Invalid leaderboard category or season.");
+        setLeaderboard(null);
+        setError("Selected leaderboard not found.");
         setLoading(false);
       }
+      return;
+    }
+
+    if (isRemoved) {
+      setLeaderboard(null);
+      setError("This leaderboard is currently disabled.");
+      setLoading(false);
       return;
     }
 
@@ -161,7 +172,7 @@ export default function LeaderboardsClient() {
 
     void loadLeaderboard();
     return () => controller.abort();
-  }, [category, seasonId, selectedCategory, selectedSeason, categoryUnavailableForSeason, slug.length]);
+  }, [category, seasonId, selectedCategory, selectedSeason, categoryUnavailableForSeason, isRemoved, slug.length]);
 
   const lastUpdated = useMemo(() => {
     if (!leaderboard?.data.length) return null;
@@ -190,7 +201,9 @@ export default function LeaderboardsClient() {
       <main className="min-h-screen bg-[#08111f] text-white px-6 py-10">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 flex flex-col items-center gap-5">
-            <h1 className="text-center text-4xl font-bold">{categoryInfo.label}</h1>
+            <h1 className="text-center text-4xl font-bold">
+              {categoryInfo?.label ?? "Leaderboards"}
+            </h1>
 
             <div className="flex w-full flex-col justify-center gap-3 sm:flex-row">
               <label className="flex flex-col gap-2 text-sm text-slate-400">
@@ -200,7 +213,7 @@ export default function LeaderboardsClient() {
                   onChange={(event) => navigateTo(event.target.value, selectedSeason)}
                   className="min-w-64 rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none focus:border-lime-400"
                 >
-                  {CATEGORIES.map((item) => (
+                  {CATEGORIES.filter((item) => !removed.includes(item.id)).map((item) => (
                     <option key={item.id} value={item.id}>
                       {item.label}
                     </option>
