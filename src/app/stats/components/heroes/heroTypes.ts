@@ -18,7 +18,7 @@ export interface HeroPanelProps {
 
 const HERO_NAME_OVERRIDES: Record<string, string> = {
   flamey: "Drip",
-  shadow: "Fang"
+  shadow: "Fera"
 };
 
 const HERO_PROFILE_PICTURES: Record<string, string> = {
@@ -29,7 +29,8 @@ const HERO_PROFILE_PICTURES: Record<string, string> = {
   flamey: "/stats/pfp/drip.png",
   drip: "/stats/pfp/drip.png",
   gloss: "/stats/pfp/gloss.png",
-  shadow: "/stats/pfp/fang.png",
+  shadow: "/stats/pfp/fera.png",
+  fera: "/stats/pfp/fera.png",
 };
 
 export function getHeroDisplayName(heroName: string): string {

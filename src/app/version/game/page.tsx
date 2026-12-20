@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const latestUpdate ={
-  version: "v0.0.7 (7135)",
+  version: "v0.0.8 (8032)",
   date: "16th of December 2026",
   changes: [
     "New map events: Glitch Storm (Hard Mode) and Zero Swarm",
