@@ -240,7 +240,7 @@ export function useStats(): UseStatsResult {
     } catch (caught) {
       if (requestId !== requestSequence.current) return;
       if (caught instanceof TypeError && caught.message.includes("fetch")) {
-        setError("Unable to connect to the stats server.");
+        setError("Server is overloaded. Try again later.");
       } else if (caught instanceof Error && caught.message && !/code\s+\d+|https?:\/\/|An error occurred/i.test(caught.message)) {
         setError(caught.message);
       } else {
