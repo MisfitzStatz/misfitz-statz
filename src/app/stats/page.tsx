@@ -35,8 +35,8 @@ export default function StatsPage() {
           <StatsSearch onSearch={searchById} loading={loading} />
           {error && <div className="mx-auto mt-6 w-full max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-center text-red-300">{error}</div>}
           {data && !loading && !error && <Overview data={data} />}
-          {data && !loading && !error && <Heroes data={data} />}
           {data && !loading && !error && <MatchStats data={data} />}
+          {data && !loading && !error && <Heroes data={data} />}
           {data && !loading && !error && <Relics data={data} />}
           {data && !loading && !error && <Gears data={data} />}
         </div>

@@ -3,31 +3,40 @@
 import { useEffect, useState } from "react";
 
 const latestUpdate = {
-  version: "v1.0",
-  date: "4th December 2026",
+  version: "v1.1",
+  date: "22nd December 2026",
   changes: [
-    "Added: Redesigned homepage",
-    "Added: Introduced a new footer",
-    "Added: Added Creators page",
-    "Added: Expanded the website structure for upcoming pages",
-    "Added: Added a new sitemap and improved search engine indexing",
-    "Added: Added bot availability notices across all Discord pages",
-    "Added: Added new API error codes",
-    "Added: Added www.misfitzstatz.com",
-
-    "Improved: Redesigned the About page",
-    "Improved: Unified login-required screens across stats pages",
-    "Improved: Reduced locally cached data",
-    "Improved: Made Dev Mode less visible",
-
-    "Fixed: Fixed login failures leading to unreachable API endpoints",
-    "Fixed: Fixed incorrect account status indicators for suspended accounts",
-    "Fixed: Updated the Meta page to display the maintenance screen",
-
-    "Removed: Removed outdated error messages without proper message containers",
+    "Added: Fera to stats",
+    "Added: new security checks for api requests",
+    "Fixed: Queue for stats",
+    "Removed: biggest extraction leaderboard",
   ],
 };
 const oldUpdates = [
+  {
+    date: "4th December 2026",
+    changes: [
+      "Added: Redesigned homepage",
+      "Added: Introduced a new footer",
+      "Added: Added Creators page",
+      "Added: Expanded the website structure for upcoming pages",
+      "Added: Added a new sitemap and improved search engine indexing",
+      "Added: Added bot availability notices across all Discord pages",
+      "Added: Added new API error codes",
+      "Added: Added www.misfitzstatz.com",
+
+      "Improved: Redesigned the About page",
+      "Improved: Unified login-required screens across stats pages",
+      "Improved: Reduced locally cached data",
+      "Improved: Made Dev Mode less visible",
+
+      "Fixed: Fixed login failures leading to unreachable API endpoints",
+      "Fixed: Fixed incorrect account status indicators for suspended accounts",
+      "Fixed: Updated the Meta page to display the maintenance screen",
+
+      "Removed: Removed outdated error messages without proper message containers",
+    ],
+  },
   {
   date: "20th October 2026",
   changes: [
