@@ -149,24 +149,22 @@ export default function EarlyAccess({
       </p>
 
       <h2 className="mt-2 text-2xl font-bold text-white">
-        Try new MisfitzStatz features
+        Try new MisfitzStatz features (coming soon)
       </h2>
 
       <p className="mt-2 text-sm text-white/55">
-        Enable experimental features individually and help us test them.
+        Enable experimental features individually and help me test them.
       </p>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-
+      <div className="mt-6">
         {/* APP VERSION */}
-        <article className="rounded-2xl border border-white/10 bg-[#0b1220] p-5">
-          <h3 className="text-lg font-bold text-white">
+        <div>
+          <h3 className="text-2xl font-bold text-lime-300">
             App-Version
           </h3>
 
-          <p className="mt-2 text-sm text-white/55">
-            Get early access to the MisfitzStatz web app and receive
-            the App-Version Discord badge.
+          <p className="mt-3 max-w-2xl text-white/50">
+            Get early access to the MisfitzStatz web app. 
           </p>
 
           <button
@@ -177,7 +175,7 @@ export default function EarlyAccess({
               alreadyHasBadge ||
               badgeEnabled
             }
-            className="mt-5 rounded-xl bg-lime-400/15 px-5 py-3 text-sm font-semibold text-lime-300 transition hover:bg-lime-400/25 disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-5 rounded-xl bg-lime-400/15 px-5 py-3 font-semibold text-lime-300 transition hover:bg-lime-400/25 disabled:cursor-not-allowed disabled:bg-neutral-800 disabled:text-neutral-500"
           >
             {loadingBadge
               ? "Enabling Access..."
@@ -191,28 +189,27 @@ export default function EarlyAccess({
               {badgeMessage}
             </p>
           )}
-        </article>
+        </div>
 
         {/* HERO LEADERBOARD */}
-        <article className="rounded-2xl border border-white/10 bg-[#0b1220] p-5">
-          <h3 className="text-lg font-bold text-white">
+        <div className="mt-8">
+          <h3 className="text-2xl font-bold text-lime-300">
             Hero Leaderboard
           </h3>
 
-          <p className="mt-2 text-sm text-white/55">
-            Unlock the Hero Leaderboard directly in your browser.
+          <p className="mt-3 max-w-2xl text-white/50">
+            Unlock the Hero Leaderboard in this browser.
           </p>
 
           <button
             type="button"
             onClick={enableHeroLeaderboard}
             disabled={heroEnabled}
-            className="mt-5 rounded-xl bg-lime-400/15 px-5 py-3 text-sm font-semibold text-lime-300 transition hover:bg-lime-400/25 disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-5 rounded-xl bg-lime-400/15 px-5 py-3 font-semibold text-lime-300 transition hover:bg-lime-400/25 disabled:cursor-not-allowed disabled:bg-neutral-800 disabled:text-neutral-500"
           >
             {heroEnabled ? "Access Enabled" : "Get Access"}
           </button>
-        </article>
-
+        </div>
       </div>
     </section>
   );

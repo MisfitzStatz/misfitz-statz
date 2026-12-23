@@ -43,6 +43,8 @@ const errorCodes: ErrorCode[] = [
   { code: 317, name: "Tracking enabled for this PlayerID", message: "Tracking has been enabled for this PlayerID.", category: "Verification & PlayerID Settings" },
   { code: 318, name: "Failed to enable tracking or set as default PlayerID", message: "Tracking could not be enabled or this PlayerID could not be set as default.", category: "Verification & PlayerID Settings" },
   { code: 319, name: "Tracking or default PlayerID reset", message: "Tracking or the default PlayerID setting was reset.", category: "Verification & PlayerID Settings" },
+  { code: 320, name: "Early access enabled", message: "Early access has been enabled.", category: "Verification & PlayerID Settings" },
+  { code: 321, name: "Failed to enable early access", message: "Failed to enable early access.", category: "Verification & PlayerID Settings" },
 
   { code: 400, name: "Invalid request", message: "The request contains invalid or missing information.", category: "Stats" },
   { code: 401, name: "Stats loaded", message: "Player statistics were loaded successfully.", category: "Stats" },
@@ -78,7 +80,7 @@ const errorCodes: ErrorCode[] = [
 const successCodes = new Set([
   100, 101,
   200, 201,
-  300, 301, 302, 310, 311, 312, 315, 316, 317, 319,
+  300, 301, 302, 310, 311, 312, 315, 316, 317, 319, 320,
   401,
   600,
   99,
