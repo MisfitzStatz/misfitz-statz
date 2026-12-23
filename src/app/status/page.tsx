@@ -34,6 +34,11 @@ const websiteTargets = [
     name: "support.misfitzstatz.com",
     url: "https://support.misfitzstatz.com/",
   },
+  {
+    id: "app",
+    name: "App Version",
+    url: "https://app.misfitzstatz.com/",
+  },
 ] as const;
 
 const initialGroups: ServiceGroup[] = [
@@ -53,6 +58,12 @@ const initialGroups: ServiceGroup[] = [
         href: "https://support.misfitzstatz.com/",
         status: "unknown",
       },
+      {
+        id: "app",
+        name: "App Version",
+        href: "https://app.misfitzstatz.com/",
+        status: "outage",
+      }
     ],
   },
   {

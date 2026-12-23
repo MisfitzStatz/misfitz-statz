@@ -54,7 +54,7 @@ export default function DangerZone({ loggedIn }: DangerZoneProps) {
         <div className="mt-6">
           <h2 className="text-2xl font-bold text-red-300">Login Sessions</h2>
           <p className="mt-3 max-w-2xl text-white/50">
-            Invalidate every active login session for this account, including this browser. All devices using this account will need to log in again. For shared Test/Dev accounts, this also affects every other user of that account.
+            Invalidate every active login session for this account, including this browser. All devices using this account will need to log in again.
           </p>
           <button
             type="button"

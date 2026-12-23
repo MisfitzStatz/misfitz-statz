@@ -56,7 +56,7 @@ const mobileNavigation = [
       { label: "Top Relic Extractor", href: "/leaderboards/relics_extracted/all-time" },
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },
-      { label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },
+      /*{ label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },*/
       { label: "Worldbosses killed",  href: "/leaderboards/worldbosses/all-time" },
     ],
   },
@@ -119,7 +119,7 @@ const navigation = [
       { label: "Top Relic Extractor", href: "/leaderboards/relics_extracted/all-time" },
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },
-      { label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },
+      /*{ label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },*/
       { label: "Worldbosses killed",  href: "/leaderboards/worldbosses/all-time" },
     ],
   },

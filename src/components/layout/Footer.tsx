@@ -34,8 +34,8 @@ const footerGroups: FooterGroup[] = [
         external: true,
       },
       {
-        label: "Onlyfitz",
-        href: "https://onlyfitz.misfitzstatz.com/",
+        label: "App Version",
+        href: "/app",
         external: true,
       },
     ],

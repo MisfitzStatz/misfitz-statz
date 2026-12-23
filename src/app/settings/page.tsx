@@ -8,6 +8,7 @@ import AccountSettings from "./components/AccountSettings";
 import LinkedAccounts from "./components/LinkedAccounts";
 import LocalSettings from "./components/LocalSettings";
 import DangerZone from "./components/DangerZone";
+import EarlyAccess from "./components/EarlyAccess";
 import SaveChangesBar from "./components/SaveChangesBar";
 
 type PrivacyLevel =
@@ -264,6 +265,11 @@ const {
         {/* DANGER ZONE */}
         <div className="mt-8">
           <DangerZone loggedIn={loggedIn} />
+        </div>
+
+        {/* SAVE BAR */}
+        <div className="mt-8">
+          <EarlyAccess loggedIn={loggedIn} account={account} />
         </div>
       </section>
 
