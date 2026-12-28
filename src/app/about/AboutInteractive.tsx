@@ -21,7 +21,6 @@ const history = [
 const roadmap = [
   { title: "Account tracking",        body: "Developing better ways to follow player progress and make changes over time easier to understand." },
   { title: "Statistic visualization", body: "Turning more of the available data into clear and useful visualizations instead of relying primarily on numbers and text." },
-  { title: "Player guides",           body: "Explain Misfitz systems from the perspective of an established player, with practical context instead of simply repeating patch notes." },
   { title: "Support and languages",   body: "Improve the unofficial support resource and make its information more accessible to players using different languages." },
   { title: "History of Misfitz",      body: "Documenting the development of Misfitz, from its earliest concepts and prototypes to the current game." },
 ];
