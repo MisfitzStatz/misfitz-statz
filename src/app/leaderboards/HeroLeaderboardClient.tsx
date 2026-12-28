@@ -14,8 +14,8 @@ const HEROES = [
   { id: "beat", name: "Beat", image: "beat.png" },
   { id: "gloss", name: "Gloss", image: "gloss.png" },
   { id: "shade", name: "Shade", image: "shade.png" },
-  { id: "flamey", name: "Flamey", image: "drip.png" },
-  { id: "fera", name: "Fera", image: "fera.png" },
+  { id: "flamey", name: "Drip", image: "drip.png" },
+  { id: "shadow", name: "Fera", image: "fera.png" },
 ] as const;
 
 const SEASONS = [

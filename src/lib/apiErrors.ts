@@ -2,7 +2,7 @@ export type ApiErrorCategory = "Login" | "Account" | "Verification & PlayerID Se
 export type ApiErrorCode = { code: number; name: string; message: string; category: ApiErrorCategory };
 
 export const API_ERROR_CODES: ApiErrorCode[] = [
-  { code: 99, name: "Operation successful", message: "The requested operation completed successfully.", category: "More" },
+  { code: 99, name: "Unknown Error", message: "An unknown error occurred.", category: "More" },
   { code: 100, name: "Login success", message: "Login completed successfully.", category: "Login" },
   { code: 101, name: "Logout success", message: "You have been logged out successfully.", category: "Login" },
   { code: 200, name: "Logged in", message: "Your account is logged in.", category: "Account" },
@@ -28,7 +28,7 @@ export const API_ERROR_CODES: ApiErrorCode[] = [
   { code: 203, name: "Account action not allowed", message: "You are not allowed to change these account settings.", category: "Account" },
   { code: 204, name: "Account not found", message: "The requested account could not be found.", category: "Account" },
   { code: 205, name: "Account suspended", message: "Your account is suspended.", category: "Account" },
-  { code: 206, name: "Account flagged", message: "This action is unavailable because the account has been flagged.", category: "Account" },
+  { code: 206, name: "Account flagged", message: "This PlayerID is private, suspended, or otherwise unavailable.", category: "Account" },
   { code: 303, name: "PlayerID already verified", message: "This PlayerID is already verified.", category: "Verification & PlayerID Settings" },
   { code: 304, name: "Verification not found", message: "No active verification process was found.", category: "Verification & PlayerID Settings" },
   { code: 305, name: "Verification failed", message: "PlayerID verification failed. Check the requirements and try again.", category: "Verification & PlayerID Settings" },
@@ -61,10 +61,10 @@ export const API_ERROR_CODES: ApiErrorCode[] = [
   { code: 508, name: "Server overloaded", message: "The server is currently overloaded. Please try again later.", category: "Server" },
   { code: 509, name: "Bandwidth exceeded", message: "The server has exceeded its available bandwidth.", category: "Server" },
   { code: 800, name: "Database error", message: "A database error occurred. Please try again later.", category: "More" },
-  { code: 801, name: "Configuration invalid", message: "A required server configuration is invalid. Please contact support.", category: "More" },
+  { code: 801, name: "Configuration invalid", message: "An internal error occurred. Please contact support.", category: "More" },
 ];
 
-export const API_SUCCESS_CODES = new Set([99, 100, 101, 200, 201, 202, 300, 301, 302, 310, 311, 312, 315, 316, 317, 319, 320, 401, 600]);
+export const API_SUCCESS_CODES = new Set([100, 101, 200, 201, 202, 300, 301, 302, 310, 311, 312, 315, 316, 317, 319, 320, 401, 600]);
 export function getApiErrorMessage(code: number): string {
   return API_ERROR_CODES.find(item => item.code === code)?.message ?? "The API request could not be completed. Please try again later.";
 }

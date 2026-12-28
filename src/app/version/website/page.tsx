@@ -3,16 +3,29 @@
 import { useEffect, useState } from "react";
 
 const latestUpdate = {
-  version: "v1.1",
-  date: "22nd December 2026",
+  version: "v1.2",
+  date: "28th December 2026",
   changes: [
-    "Added: Fera to stats",
-    "Added: new security checks for api requests",
-    "Fixed: Queue for stats",
-    "Removed: biggest extraction leaderboard",
+    "Added: Scores",
+    "Added: More matchstats and herospecific stats",
+    "Added: Hero leaderboards in early access",
+    "Fixed: double requests for leaderboards",
+    "Fixed: Login failures leading to unreachable API endpoints",
+    "Changed: footer",
+    "Changed: Login system between discord and api for upcoming features",
   ],
 };
 const oldUpdates = [
+  {
+    version: "v1.1",
+    date: "22nd December 2026",
+    changes: [
+      "Added: Fera to stats",
+      "Added: new security checks for api requests",
+      "Fixed: Queue for stats",
+      "Removed: biggest extraction leaderboard",
+    ],
+  },
   {
     date: "4th December 2026",
     changes: [
