@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 import type { StatsResponse } from "@/app/stats/types/stats";
+import { getSeasonDisplayName } from "@/app/stats/utils/seasonNames";
 
 interface Props {
   data: StatsResponse;
@@ -17,7 +18,6 @@ interface Props {
 
 const RARITIES = ["Common", "Rare", "Epic", "Legendary", "Mythic"] as const;
 function formatNumber(value: number) { return value.toLocaleString("en-US"); }
-function formatSeasonName(seasonId: string) { return seasonId.replace(/^Season_/, "").replace(/_/g, " "); }
 
 function getRarityStyle(label: string) {
   switch (label) {
@@ -42,7 +42,7 @@ function StatRow({ label, value, rarity }: { label: string; value: string | numb
 
 export default function MobileGears({ data, seasons, selectedSeason, onSeasonChange, isLocked, selectedGearData, blueprintsExtracted }: Props) {
   const [showGears, setShowGears] = useState(true);
-  const gearData = selectedSeason === "total" ? data.gear : selectedGearData;
+  const gearData = selectedSeason === "total" ? data.gears : selectedGearData;
   const rarityTotal = RARITIES.reduce((total, rarity) => total + Number(gearData?.byRarity?.[rarity.toLowerCase()] ?? 0), 0);
   return (
     <div className="w-full rounded-2xl border border-cyan-300/25 bg-[#111b2b]/95 px-5 py-6">
@@ -53,7 +53,7 @@ export default function MobileGears({ data, seasons, selectedSeason, onSeasonCha
           </button>
           <select value={selectedSeason} onChange={(event) => onSeasonChange(event.target.value)} className="h-10 min-w-[140px] border border-cyan-300/40 bg-[#111b2b] px-3 text-sm font-bold uppercase text-white outline-none">
             <option value="total">Total</option>
-            {seasons.map((season) => <option key={season} value={season}>{formatSeasonName(season)}</option>)}
+            {seasons.map((season) => <option key={season} value={season}>{getSeasonDisplayName(season)}</option>)}
           </select>
         </div>
       {showGears && (
@@ -69,16 +69,16 @@ export default function MobileGears({ data, seasons, selectedSeason, onSeasonCha
               <section className="min-w-0">
         <h3 className="border-b border-cyan-300/30 pb-3 text-xl font-bold text-white">General</h3>
         <div className="mt-6 space-y-4">
-          <StatRow label="Blueprints found" value={Number(gearData?.blueprintsUnlocked ?? 0)} />
+          <StatRow label="Blueprints found" value={Number(data.gears?.blueprintsUnlocked ?? 0)} />
           <StatRow label="Blueprints extracted" value={blueprintsExtracted} />
-          <StatRow label="Gears collected" value={Number(gearData?.total ?? 0)} />
+          <StatRow label="Gears collected" value={Number(data.gears?.total ?? 0)} />
         </div>
         <div className="mt-7">
           <h4 className="border-b border-cyan-300/20 pb-3 text-lg font-bold text-white">Gear Parts</h4>
           <div className="mt-5 space-y-4">
-            <StatRow label="Attack" value={Number(gearData?.byPart?.attack ?? 0)} />
-            <StatRow label="Defense" value={Number(gearData?.byPart?.defense ?? 0)} />
-            <StatRow label="Utility" value={Number(gearData?.byPart?.utility ?? 0)} />
+            <StatRow label="Attack" value={Number(data.gears?.byPart?.attack ?? 0)} />
+            <StatRow label="Defense" value={Number(data.gears?.byPart?.defense ?? 0)} />
+            <StatRow label="Utility" value={Number(data.gears?.byPart?.utility ?? 0)} />
           </div>
         </div>
       </section>

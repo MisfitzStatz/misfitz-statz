@@ -1,108 +1,304 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import Image from "next/image";
+import type { HeroStats } from "@/app/stats/types/stats";
 import {
   formatHeroDuration,
-  getHeroExtractionRate,
   getHeroDisplayName,
   getGuaranteedEvery,
   type HeroPanelProps,
 } from "./heroTypes";
 import AffinityLevels from "./AffinityLevels";
+import { getSeasonDisplayName } from "@/app/stats/utils/seasonNames";
 
-function HeroPicker({ props }: { props: HeroPanelProps }) {
+function getNumber(value: number | null | undefined): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+function getHeroValues(props: HeroPanelProps) {
+  const stats: Partial<HeroStats> = props.heroStats ?? {};
+  const games = getNumber(stats.games);
+  const extractions = getNumber(stats.extracted);
+  const deaths = games - extractions;
+  const playerKills = getNumber(stats.playerKilled);
+  const scoreValue = getNumber(stats.score);
+  const score = scoreValue < 3 ? 0 : Math.round(scoreValue);
+  const extractionRate = games > 0 ? (extractions / games) * 100 : 0;
+  const kd = deaths > 0 ? playerKills / deaths : playerKills > 0 ? Infinity : 0;
+  const level = getNumber(props.selectedHero.stats.level);
+
+  return {
+    games,
+    extractions,
+    deaths,
+    playerKills,
+    score,
+    extractionRate,
+    kd,
+    level,
+    kills: getNumber(stats.kills),
+    started: getNumber(stats.started),
+    teamUps: getNumber(stats.teamUps),
+    botsKilled: getNumber(stats.botsKilled),
+    playtime: formatHeroDuration(getNumber(stats.time) * 60),
+  };
+}
+
+function HeroStat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div>
-      <label htmlFor="desktop-hero-select" className="mb-2 block text-left text-sm font-bold uppercase tracking-wider text-cyan-200/80">Select Misfit</label>
-      <select id="desktop-hero-select" value={props.selectedHero.id} onChange={(event) => props.onHeroChange(event.target.value)} className="h-10 w-full border border-white/10 bg-[#0d1725] px-3 text-sm font-medium text-white/90 outline-none transition hover:border-white/20 focus:border-cyan-300/40">
-        {props.heroes.map((hero) => <option key={hero.id} value={hero.id}>{getHeroDisplayName(hero.name)}</option>)}
+    <div className="flex min-w-0 items-baseline justify-between gap-4 border-b border-white/5 py-3 last:border-0">
+      <span className="min-w-0 text-sm font-semibold text-white/75">{label}</span>
+      <span className="shrink-0 text-right text-base font-bold tabular-nums text-white">
+        {typeof value === "number" ? value.toLocaleString("en-US") : value}
+      </span>
+    </div>
+  );
+}
+
+function HeroPicker({ props, id }: { props: HeroPanelProps; id: string }) {
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="mb-2 block text-sm font-bold uppercase tracking-wide text-cyan-200/80">
+        Select Misfit
+      </label>
+      <select
+        id={id}
+        value={props.selectedHero.id}
+        onChange={(event) => props.onHeroChange(event.target.value)}
+        className="h-10 w-full border border-white/10 bg-[#0d1725] px-3 text-sm text-white/90 outline-none transition hover:border-white/20 focus:border-cyan-300/40"
+      >
+        {props.heroes.map((hero) => (
+          <option key={hero.id} value={hero.id}>{getHeroDisplayName(hero.name)}</option>
+        ))}
       </select>
     </div>
   );
 }
 
-function HeroPortrait({ profilePicture }: { profilePicture: string }) {
+function HeroPortrait({ props, height }: { props: HeroPanelProps; height: string }) {
   return (
-    <div className="mt-4 flex h-44 items-center justify-center overflow-hidden">
-      <img key={profilePicture} src={profilePicture} alt="Hero profile picture" className="h-full w-full object-contain" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+    <div
+      className={`mt-4 flex ${height} items-center justify-center overflow-hidden`}
+      style={{ height: 130, maxHeight: 130, width: "100%" }}
+    >
+      <Image
+        src={props.profilePicture}
+        alt={getHeroDisplayName(props.selectedHero.name)}
+        width={240}
+        height={240}
+        className="h-full max-h-full w-auto max-w-full object-contain"
+        style={{ height: "100%", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+      />
     </div>
   );
 }
 
-function ExtractionChart({ rate }: { rate: number | null }) {
-  const percentage = rate === null ? 0 : Math.max(0, Math.min(100, rate));
-  const style: CSSProperties = {
-    background: rate === null ? "conic-gradient(rgba(255,255,255,0.12) 0deg 360deg)" : `conic-gradient(#7CFF00 0deg ${percentage * 3.6}deg, #ef4444 ${percentage * 3.6}deg 360deg)`,
-  };
+function SeasonSelect({ props }: { props: HeroPanelProps }) {
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative h-36 w-36 rounded-full" style={style}>
-        <div className="absolute inset-[7px] rounded-full bg-[#111b2b]" />
+    <select
+      value={props.selectedSeason}
+      onChange={(event) => props.onSeasonChange(event.target.value)}
+      className="h-11 min-w-[190px] border border-cyan-300/40 bg-[#111b2b] px-5 text-sm font-bold uppercase tracking-wide text-white outline-none transition hover:border-cyan-300/60 focus:border-cyan-300/80"
+    >
+      <option value="total">Total</option>
+      {props.seasons.map((season) => (
+        <option key={season} value={season}>{getSeasonDisplayName(season)}</option>
+      ))}
+    </select>
+  );
+}
+
+function HeroGeneral({ props, pickerId, portraitHeight }: {
+  props: HeroPanelProps;
+  pickerId: string;
+  portraitHeight: string;
+}) {
+  const values = getHeroValues(props);
+  return (
+    <>
+      <HeroPicker props={props} id={pickerId} />
+      <HeroPortrait props={props} height={portraitHeight} />
+      <HeroStat label="Level" value={values.level} />
+      <div className="border-b border-white/5 py-3">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <span className="text-sm font-semibold text-white/75">Relic Affinity</span>
+          <span className="text-sm font-bold text-white">
+            Guaranteed every: {getGuaranteedEvery(values.level)}
+          </span>
+        </div>
+        <AffinityLevels level={values.level} />
+      </div>
+      <HeroStat label="Playtime" value={values.playtime} />
+    </>
+  );
+}
+
+function HeroPerformance({ props, includeScore = true }: {
+  props: HeroPanelProps;
+  includeScore?: boolean;
+}) {
+  const values = getHeroValues(props);
+  return (
+    <section className="min-w-0">
+      <h3 className="border-b border-cyan-300/30 pb-3 text-xl font-bold text-white">Performance</h3>
+      <div className="mt-4">
+        <HeroStat label="Games Played" value={values.games} />
+        <HeroStat label="Extractions" value={values.extractions} />
+        <HeroStat label="Deaths" value={values.deaths} />
+        <HeroStat label="Kills" value={values.kills} />
+        <HeroStat label="Player Kills" value={values.playerKills} />
+        <HeroStat label="Team Ups" value={values.teamUps} />
+        <HeroStat label="Bots Killed" value={values.botsKilled} />
+        {includeScore && <HeroStat label="Score" value={values.score} />}
+      </div>
+    </section>
+  );
+}
+
+function HeroDonut({ title, value, percentage }: {
+  title: string;
+  value: string;
+  percentage: number;
+}) {
+  const safe = Math.max(0, Math.min(100, Number.isFinite(percentage) ? percentage : 0));
+  const background = `conic-gradient(#7CFF00 0% ${safe}%, #ef4444 ${safe}% 100%)`;
+  return (
+    <div className="flex w-full min-w-0 items-center justify-between gap-3 py-3">
+      <div className="min-w-0 flex-1 self-center">
+        <h3 className="text-base font-bold text-white">{title}</h3>
+      </div>
+      <div className="relative h-24 w-24 shrink-0 rounded-full" style={{ background }}>
+        <div className="absolute inset-[5px] rounded-full bg-[#111b2b]" />
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-black text-white">{rate === null ? "—" : `${percentage}%`}</span>
-          <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-white/50">Extracted</span>
+          <span className="text-xl font-bold text-white">{value}</span>
         </div>
       </div>
-      <div className="mt-3 flex gap-4 text-xs text-white/55">
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#7CFF00]" />Extracted</span>
-        <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500" />Not extracted</span>
-      </div>
     </div>
   );
 }
 
-function StatRow({ label, value }: { label: string; value: string | number }) {
+function HeroCharts({ props, direction = "column" }: {
+  props: HeroPanelProps;
+  direction?: "column" | "row";
+}) {
+  const values = getHeroValues(props);
+  const kdTotal = values.playerKills + values.deaths;
+  const kdShare = kdTotal > 0 ? (values.playerKills / kdTotal) * 100 : 0;
+  const kdText = Number.isFinite(values.kd) ? values.kd.toFixed(2) : "∞";
+
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-white/5 py-3 last:border-0">
-      <span className="text-sm font-semibold text-white/75">{label}</span>
-      <span className="text-right text-lg font-bold tabular-nums text-white">{typeof value === "number" ? value.toLocaleString("en-US") : value}</span>
+    <div className={direction === "row" ? "grid grid-cols-2 gap-5" : "flex flex-col gap-7"}>
+      <HeroDonut
+        title="Kill/Death ratio"
+        value={kdText}
+        percentage={kdShare}
+      />
+      <HeroDonut
+        title="Extraction Rate"
+        value={`${Math.round(values.extractionRate)}%`}
+        percentage={values.extractionRate}
+      />
     </div>
   );
 }
 
-function formatSeasonName(season: string) {
-  if (season === "total") return "Total";
-  return season.replace(/^Season_/, "").replace(/_/g, " ");
+function LoginRequired() {
+  return (
+    <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
+      <Image src="/goldengoose.png" alt="Golden Goose" width={150} height={150} className="mb-5 object-contain" />
+      <h3 className="text-xl font-bold text-white">Login required</h3>
+      <p className="mt-2 text-base text-white/60">Log in to view season statistics.</p>
+    </div>
+  );
 }
 
 export default function DesktopHeroes(props: HeroPanelProps) {
-  const rate = getHeroExtractionRate(props.heroStats);
   return (
-    <div className="w-full rounded-2xl border border-cyan-300/25 bg-[#111b2b]/95 px-10 py-9">
-      <div className="mb-8 flex items-center justify-between gap-6">
-        <h2 className="text-left text-2xl font-bold text-white">Heroes</h2>
-        <select value={props.selectedSeason} onChange={(event) => props.onSeasonChange(event.target.value)} className="h-11 min-w-[190px] border border-cyan-300/40 bg-[#111b2b] px-5 text-sm font-bold uppercase tracking-wide text-white outline-none transition hover:border-cyan-300/60 focus:border-cyan-300/80">
-          <option value="total">Total</option>
-          {props.seasons.map((season) => <option key={season} value={season}>{formatSeasonName(season)}</option>)}
-        </select>
+    <div className="w-full rounded-2xl border border-cyan-300/25 bg-[#111b2b]/95 px-8 py-8">
+      <div className="mb-7 flex items-center justify-between gap-6">
+        <h2 className="text-2xl font-bold text-white">Heroes</h2>
+        <SeasonSelect props={props} />
       </div>
       {props.isHistorySeason && !props.loggedIn ? (
-        <div className="flex min-h-[300px] flex-col items-center justify-center text-center">
-          <p className="text-2xl font-bold text-white">Login required</p>
-          <p className="mt-3 max-w-md text-lg text-white/60">Log in to view season statistics.</p>
-        </div>
+        <LoginRequired />
       ) : (
-      <div className="grid grid-cols-[minmax(220px,0.8fr)_minmax(0,1.1fr)_minmax(230px,0.9fr)] gap-10">
-        <section className="min-w-0">
-          <HeroPicker props={props} />
-          <HeroPortrait profilePicture={props.profilePicture} />
-          <StatRow label="Level" value={(props.selectedHero.stats.level ?? 0)} />
-          <StatRow label="Playtime" value={formatHeroDuration((props.heroStats ? props.heroStats.time * 60 : undefined))} />
-        </section>
-        <section className="min-w-0 border-l border-cyan-400/40 pl-10">
-          <h3 className="border-b border-cyan-300/25 pb-3 text-lg font-bold text-white">Performance</h3>
-          <div className="mt-6"><ExtractionChart rate={rate} /></div>
-          <div className="mt-6">
-            <StatRow label="Games Played" value={props.heroStats?.games ?? "—"} />
-            <StatRow label="Extractions" value={props.heroStats?.extracted ?? "—"} />
-          </div>
-        </section>
-        <section className="min-w-0 border-l border-cyan-400/40 pl-10">
-          <h3 className="border-b border-cyan-300/25 pb-3 text-lg font-bold text-white">Relic Affinity</h3>
-          <p className="mt-4 text-sm font-semibold text-white/75">Guaranteed relic every: <span className="text-lg font-black text-white">{getGuaranteedEvery((props.selectedHero.stats.level ?? 0))}</span></p>
-          <AffinityLevels level={(props.selectedHero.stats.level ?? 0)} />
-          <h3 className="mt-7 border-b border-cyan-300/25 pb-3 text-lg font-bold text-white">Relics Collected This Season</h3>
-          <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-white/45">Coming Soon</p>
-        </section>
-      </div>
+        <div
+          className="items-start"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 2.1fr)",
+            columnGap: "28px",
+            alignItems: "start",
+          }}
+        >
+          <section className="min-w-0">
+            <HeroGeneral props={props} pickerId="desktop-hero-select" portraitHeight="h-40 max-h-40" />
+          </section>
+
+          <section
+            className="min-w-0 border-l border-cyan-300/25 pl-7"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+              columnGap: "24px",
+              alignItems: "start",
+            }}
+          >
+            <h3
+              className="border-b border-cyan-300/30 pb-3 text-center text-xl font-bold text-white"
+              style={{ gridColumn: "1 / -1" }}
+            >
+              Performance
+            </h3>
+            <div className="min-w-0">
+              <div className="mt-4">
+                <HeroStat label="Games Played" value={getHeroValues(props).games} />
+                <HeroStat label="Extractions" value={getHeroValues(props).extractions} />
+                <HeroStat label="Deaths" value={getHeroValues(props).deaths} />
+                <HeroStat label="Kills" value={getHeroValues(props).kills} />
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <div className="mt-4">
+                <HeroStat label="Player Kills" value={getHeroValues(props).playerKills} />
+                <HeroStat label="Team Ups" value={getHeroValues(props).teamUps} />
+                <HeroStat label="Bots Killed" value={getHeroValues(props).botsKilled} />
+                <HeroStat label="Score" value={getHeroValues(props).score} />
+              </div>
+            </div>
+
+            <div
+              className="mt-5 w-full"
+              style={{
+                gridColumn: "1 / -1",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                width: "100%",
+                gap: "32px",
+              }}
+            >
+
+              <div style={{ width: "48%", minWidth: 0 }}>
+              <HeroDonut
+                title="Kill/Death ratio"
+                value={Number.isFinite(getHeroValues(props).kd) ? getHeroValues(props).kd.toFixed(2) : "∞"}
+                percentage={(getHeroValues(props).playerKills + getHeroValues(props).deaths) > 0
+                  ? (getHeroValues(props).playerKills / (getHeroValues(props).playerKills + getHeroValues(props).deaths)) * 100
+                  : 0}
+              />
+            </div>
+            <div style={{ width: "48%", minWidth: 0 }}>
+              <HeroDonut
+                title="Extraction Rate"
+                value={`${Math.round(getHeroValues(props).extractionRate)}%`}
+                percentage={getHeroValues(props).extractionRate}
+              />
+            </div>
+            </div>
+          </section>
+        </div>
       )}
     </div>
   );

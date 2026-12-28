@@ -22,9 +22,11 @@ export interface OverviewViewData {
   heroesTotal: number;
   highestStreak: number;
   longestRun: string;
+  biggestExtraction: number;
+  totalScore: number;
   relicsExtracted: number;
   worldBossDefeated: number;
-  gears: number;
+  mythicGears: number;
   achievements: string[];
   gameAchievements: GameAchievementDisplayItem[];
 }
@@ -58,7 +60,7 @@ function getAccountCreated(data: StatsResponse): string | null {
 }
 
 function getGearCount(data: StatsResponse): number {
-  return data.gear.total;
+  return data.gears.total;
 }
 
 function createOverviewData(data: StatsResponse, profilePicture: string | null): OverviewViewData {
@@ -72,15 +74,17 @@ function createOverviewData(data: StatsResponse, profilePicture: string | null):
     profilePicture,
     accountCreated: getAccountCreated(data),
     level: data.player.fameLevel,
-    playtime: formatMinutes(data.matchStats.time),
-    matches: data.matchStats.played,
+    playtime: formatMinutes(data.matchstats.time),
+    matches: data.matchstats.played,
     heroesUnlocked: data.heroes.length,
     heroesTotal: data.heroes.length,
-    highestStreak: data.matchStats.bestExtractionStreak,
-    longestRun: formatMinutes(data.matchStats.longestRun),
-    relicsExtracted: data.matchStats.relicsExtracted,
-    worldBossDefeated: data.matchStats.worldBossesKilled,
-    gears: data.gear.total,
+    highestStreak: data.matchstats.bestExtractionStreak,
+    longestRun: formatMinutes(data.matchstats.longestRun),
+    biggestExtraction: data.matchstats.biggestExtraction,
+    totalScore: data.heroes.reduce((total, hero) => total + (hero.stats.score ?? 0), 0),
+    relicsExtracted: data.matchstats.relicsExtracted,
+    worldBossDefeated: data.matchstats.worldBossesKilled,
+    mythicGears: data.gears.byRarity.mythic,
     achievements: [...data.badges].sort(
       (a, b) =>
         (achievementRank.get(a) ?? Number.MAX_SAFE_INTEGER) -

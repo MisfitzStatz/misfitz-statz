@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 type FlagEntry = { flag: string };
 type PlayerFlagEntry = { playerId: string | null; flags: string[] };
@@ -66,7 +66,7 @@ export default function AccountSettings({ loggedIn }: { loggedIn: boolean }) {
     let cancelled = false;
     async function load() {
       try {
-        const response = await fetch(`${API_URL}/auth/settings`, {
+        const response = await apiFetch(`${API_URL}/auth/settings`, {
           credentials: "include",
           cache: "no-store",
         });

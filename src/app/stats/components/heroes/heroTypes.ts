@@ -1,3 +1,4 @@
+import { getSeasonDisplayName } from "@/app/stats/utils/seasonNames";
 import type {
   HeroData,
   HeroStats,
@@ -64,9 +65,7 @@ export function getHeroExtractionRate(stats: HeroStats | null): number | null {
 }
 
 export function formatSeasonLabel(seasonId: string | null): string {
-  if (!seasonId) return "Season data unavailable";
-
-  return seasonId.replace(/^Season_/, "").replace(/_/g, " ");
+  return getSeasonDisplayName(seasonId);
 }
 
 export const RELIC_AFFINITY_LEVELS = [1, 10, 20, 30, 40, 50] as const;

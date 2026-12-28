@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 type ServiceStatus = "operational" | "degraded" | "outage" | "checking" | "unknown";
@@ -425,7 +425,7 @@ export default function StatusPage() {
       );
 
       try {
-        const apiResponse = await fetch(`${API_URL}/status`, {
+        const apiResponse = await apiFetch(`${API_URL}/status`, {
           method: "GET",
           cache: "no-store",
           signal: AbortSignal.timeout(12000),
@@ -541,9 +541,9 @@ export default function StatusPage() {
                       : summaryStatus === "operational"
                         ? "All monitored websites operational"
                         : summaryStatus === "degraded"
-                          ? "Degraded website service detected"
+                          ? "Degraded website service"
                           : summaryStatus === "outage"
-                            ? "Website outage detected"
+                            ? "Website outage"
                             : "Website status not available"}
                   </h2>
                   <span

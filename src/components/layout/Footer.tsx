@@ -45,7 +45,7 @@ const footerGroups: FooterGroup[] = [
     title: "Game",
     href: "/game",
     links: [
-      { label: "Meta", href: "/meta" },
+      { label: "Upcoming Maps", href: "/maps" },
       { label: "Balance Changes", href: "/game/balance-changes" },
       { label: "Sneak Peeks", href: "/game/sneak-peeks" },
       { label: "History", href: "/game/history" },

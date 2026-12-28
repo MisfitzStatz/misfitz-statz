@@ -1,4 +1,4 @@
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { notifyAuthInvalid } from "@/lib/authEvents";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
@@ -10,18 +10,16 @@ export interface LinkedAccount {
 }
 
 export interface Account {
-  provider: string;
   discordId: string;
   linkedAccounts: LinkedAccount[];
   achievements?: unknown[];
   createdAt?: string | null;
   lastLogin?: string | null;
-  /** Set only by the server for the reserved, shared Dev Mode identity. */
-  isDevAccount?: boolean;
 }
 
 interface MeResponse {
   loggedIn: boolean;
+  flags?: string[];
   account?: Account;
 }
 
@@ -29,7 +27,8 @@ function clearStatsResponseCache(): void {
   try {
     for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
       const key = window.localStorage.key(index);
-      if (key?.startsWith("misfitz_stats_response_v4:") ||
+      if (key?.startsWith("misfitz_stats_response_v5:") ||
+          key?.startsWith("misfitz_stats_response_v4:") ||
           key?.startsWith("misfitz_stats_response_v3:") ||
           key?.startsWith("misfitz_stats_response_v2:")) {
         window.localStorage.removeItem(key);
@@ -38,6 +37,12 @@ function clearStatsResponseCache(): void {
   } catch {
     // Storage can be unavailable in restricted browser contexts.
   }
+}
+
+const TEST_DISCORD_ID = "0000000000000000000";
+
+export function isDevAccount(account: Account | null): boolean {
+  return Boolean(account?.discordId === TEST_DISCORD_ID);
 }
 
 export class SuspendedAccountError extends Error {
@@ -59,7 +64,7 @@ export interface VerificationResult {
 }
 
 export async function authFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const response = await fetch(input, {
+  const response = await apiFetch(input, {
     ...init,
     credentials: "include",
     cache: "no-store",
@@ -69,13 +74,13 @@ export async function authFetch(input: RequestInfo | URL, init?: RequestInit): P
 }
 
 export async function getCurrentAccount(): Promise<Account | null> {
-  const response = await fetch(`${API_URL}/auth/me`, {
+  const response = await apiFetch(`${API_URL}/auth/me`, {
     method: "GET",
     credentials: "include",
     cache: "no-store",
   });
   const result = await readApiResponse<MeResponse>(response);
-  if (isApiCode(result, 205)) throw new SuspendedAccountError();
+  if (isApiCode(result, 205) || result.content?.flags?.includes("suspended")) throw new SuspendedAccountError();
   if (!response.ok && !isApiCode(result, 200)) {
     throw new Error("Your account information could not be loaded. Please try again later.");
   }
@@ -86,7 +91,7 @@ export async function getCurrentAccount(): Promise<Account | null> {
 }
 
 export async function logout(): Promise<void> {
-  const response = await fetch(`${API_URL}/auth/logout`, {
+  const response = await apiFetch(`${API_URL}/auth/logout`, {
     credentials: "include",
     cache: "no-store",
   });

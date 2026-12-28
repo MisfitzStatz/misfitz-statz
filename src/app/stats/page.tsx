@@ -28,10 +28,6 @@ export default function StatsPage() {
     <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-white select-none">
       <section className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-5 py-8 text-center sm:px-6 sm:py-10">
         <div className="relative w-full">
-          <h1 className="relative z-10 mb-10 whitespace-nowrap text-4xl font-black uppercase tracking-wider leading-tight sm:text-5xl md:text-6xl">
-            <span className="text-white">MISFITZ </span>
-            <span className="bg-gradient-to-r from-[#7CFF00] to-[#00D9FF] bg-clip-text text-transparent">STATZ</span>
-          </h1>
           <StatsSearch onSearch={searchById} loading={loading} />
           {error && <div className="mx-auto mt-6 w-full max-w-xl rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-center text-red-300">{error}</div>}
           {data && !loading && !error && <Overview data={data} />}

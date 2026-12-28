@@ -1,4 +1,5 @@
 "use client";
+import { API_URL, apiFetch } from "@/lib/api";
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -6,6 +7,7 @@ import ReportModal from "@/components/ReportModal";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 import LeaderboardPhone from "./LeaderboardPhone";
 import LeaderboardDesktop from "./LeaderboardDesktop";
+import HeroLeaderboardClient from "./HeroLeaderboardClient";
 import type { LeaderboardEntry, LeaderboardResponse } from "./LeaderboardTypes";
 
 const CATEGORIES = [
@@ -75,6 +77,8 @@ export default function LeaderboardsClient() {
     selectedCategory === "biggest_extraction" && selectedSeason !== "all-time";
 
   useEffect(() => {
+    if (slug[0] === "hero") return;
+
     if (!category || !seasonId) {
       if (slug.length > 0) {
         setLeaderboard(null);
@@ -106,13 +110,11 @@ export default function LeaderboardsClient() {
       setLeaderboard(null);
 
       try {
-        const apiBase = "https://api.misfitzstatz.com";
+        const apiBase = API_URL;
         const endpoint =
-          selectedSeason === "all-time"
-            ? `${apiBase}/api/leaderboard/${selectedCategory}`
-            : `${apiBase}/api/leaderboard/${selectedSeason}/${selectedCategory}`;
+          `${apiBase}/api/leaderboard/${selectedCategory}?season=${encodeURIComponent(selectedSeason)}`;
 
-        const response = await fetch(endpoint, { signal: controller.signal });
+        const response = await apiFetch(endpoint, { signal: controller.signal });
         if (!response.ok) {
           throw new Error(
             response.status === 400
@@ -151,6 +153,7 @@ export default function LeaderboardsClient() {
     categoryUnavailableForSeason,
     isRemoved,
     slug.length,
+    slug[0],
   ]);
 
   const lastUpdated = useMemo(() => {
@@ -183,6 +186,10 @@ export default function LeaderboardsClient() {
         onReport: openReport,
       }
     : null;
+
+  if (slug[0] === "hero") {
+    return <HeroLeaderboardClient />;
+  }
 
   return (
     <>

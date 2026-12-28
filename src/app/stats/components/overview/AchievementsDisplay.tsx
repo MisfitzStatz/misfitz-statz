@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  getMisfitzStatzAchievement,
+  getMisfitzStatzBadge,
   type GameAchievementDisplayItem,
 } from "./achievements";
 
@@ -11,6 +11,7 @@ type AchievementEntry = string | GameAchievementDisplayItem;
 interface AchievementDisplayProps {
   achievements: AchievementEntry[];
   type: "statz" | "game";
+  initialLimit?: number;
 }
 
 function isGameAchievement(
@@ -27,70 +28,88 @@ function formatValue(value: number, unit?: "hours"): string {
 export default function AchievementDisplay({
   achievements,
   type,
+  initialLimit = 7,
 }: AchievementDisplayProps) {
   const [selectedAchievement, setSelectedAchievement] =
     useState<AchievementEntry | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  if (achievements.length === 0) {
+  const displayAchievements =
+    type === "statz"
+      ? achievements.filter(
+          (achievement) =>
+            typeof achievement === "string" &&
+            getMisfitzStatzBadge(achievement) !== undefined
+        )
+      : achievements;
+
+  if (displayAchievements.length === 0) {
     return <p className="text-sm text-white/35">No badges earned yet.</p>;
   }
 
+  const visibleAchievements =
+    type === "game" && !showAll
+      ? displayAchievements.slice(0, initialLimit)
+      : displayAchievements;
+
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        {(type === "game" && !showAll ? achievements.slice(0, 7) : achievements).map((achievement) => {
-          if (type === "game") {
-            if (!isGameAchievement(achievement)) return null;
+      <div className="flex w-full min-w-0 max-w-full flex-wrap items-center justify-start gap-2">
+        {visibleAchievements.map((achievement) => {
+            if (type === "game") {
+              if (!isGameAchievement(achievement)) return null;
+
+              return (
+                <button
+                  key={achievement.id}
+                  type="button"
+                  onClick={() => setSelectedAchievement(achievement)}
+                  className="max-w-full shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-transform"
+                  style={{
+                    backgroundColor: `${achievement.color.background}B3`,
+                    border: `1px solid ${achievement.color.border}B3`,
+                    color: achievement.color.text,
+                  }}
+                >
+                  {achievement.name}
+                </button>
+              );
+            }
+
+            if (typeof achievement !== "string") return null;
+
+            const definition = getMisfitzStatzBadge(achievement);
+            if (!definition) return null;
+
             return (
               <button
-                key={achievement.id}
+                key={achievement}
                 type="button"
                 onClick={() => setSelectedAchievement(achievement)}
-                className="rounded-full px-3 py-1 text-xs font-medium transition-transform"
+                className="max-w-full shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-transform"
                 style={{
-                  backgroundColor: `${achievement.color.background}B3`,
-                  border: `1px solid ${achievement.color.border}B3`,
-                  color: achievement.color.text,
+                  backgroundColor: `${definition.color.background}B3`,
+                  border: `1px solid ${definition.color.border}`,
+                  color: definition.color.text,
                 }}
               >
-                {achievement.name}
+                {definition.name}
               </button>
             );
           }
-
-          if (typeof achievement !== "string") return null;
-          const definition = getMisfitzStatzAchievement(achievement);
-          return (
-            <button
-              key={achievement}
-              type="button"
-              onClick={() => setSelectedAchievement(achievement)}
-              className="rounded-full px-3 py-1 text-xs font-medium transition-transform"
-              style={{
-                backgroundColor: definition
-                  ? `${definition.color.background}B3`
-                  : "rgba(255, 255, 255, 0.1)",
-                border: `1px solid ${definition?.color.border ?? "rgba(255, 255, 255, 0.15)"}`,
-                color: definition?.color.text ?? "#FFFFFF",
-              }}
-            >
-              {definition?.name ?? achievement}
-            </button>
-          );
-        })}
-        {type === "game" && achievements.length > 7 && !showAll && (
+        )}
+        {type === "game" && !showAll && displayAchievements.length > initialLimit && (
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="flex h-6 min-w-6 items-center justify-center rounded-full border border-white/20 bg-white/5 px-2 text-xs font-bold text-white/60 transition hover:bg-white/10 hover:text-white"
+            className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 px-2 text-xs font-bold text-white/60 transition hover:bg-white/10 hover:text-white"
             title="Show all achievements"
             aria-label="Show all achievements"
           >
             +
           </button>
         )}
-        {type === "game" && achievements.length > 7 && showAll && (
+        {type === "game" && showAll && (
           <button
             type="button"
             onClick={() => setShowAll(false)}
@@ -158,9 +177,9 @@ export default function AchievementDisplay({
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-bold text-white">
-                      {getMisfitzStatzAchievement(selectedAchievement)?.name ?? selectedAchievement}
+                      {getMisfitzStatzBadge(selectedAchievement)?.name ?? selectedAchievement}
                     </h3>
-                    <p className="mt-1 text-sm text-white/50">MisfitzStatz Achievement</p>
+                    <p className="mt-1 text-sm text-white/50">MisfitzStatz Badge</p>
                   </div>
                   <button
                     type="button"
@@ -171,9 +190,9 @@ export default function AchievementDisplay({
                     ×
                   </button>
                 </div>
-                {getMisfitzStatzAchievement(selectedAchievement)?.description && (
+                {getMisfitzStatzBadge(selectedAchievement)?.description && (
                   <p className="mt-5 text-sm leading-6 text-white/70">
-                    {getMisfitzStatzAchievement(selectedAchievement)?.description}
+                    {getMisfitzStatzBadge(selectedAchievement)?.description}
                   </p>
                 )}
               </>

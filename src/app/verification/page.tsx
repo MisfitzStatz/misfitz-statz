@@ -11,7 +11,7 @@ import {
   type Account,
   type VerificationData,
 } from "@/lib/auth";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 type VerificationPayload = VerificationData & {
@@ -112,7 +112,7 @@ export default function VerificationPage() {
     setSearchResult(null);
     setVerificationError("");
     try {
-      const response = await fetch(`${API_URL}/api/player/${cleanedId}`);
+      const response = await apiFetch(`${API_URL}/api/player/${cleanedId}`);
       const result = await readApiResponse(response);
       if (!response.ok || !isApiCode(result, 401)) {
         throw new Error(result.code === 404 ? "Player not found." : result.code === 403 ? "Player ID is private or blacklisted." : "PlayerID not found.");

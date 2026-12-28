@@ -1,24 +1,13 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
-import type { Account } from "@/lib/auth";
-
-const TEST_DISCORD_ID = "0000000000000000000";
-const RECENT_SEARCHES_DEFAULT = ["0YveQ5VDWh", "Bgs6YtHPA8", "6fOBbCjKa5", "S5GGcQpbzT"];
-
-function isDevAccount(account: Account | null) {
-  return Boolean(
-    account?.isDevAccount === true ||
-    (account?.provider === "dev" && account?.discordId === TEST_DISCORD_ID)
-  );
-}
-
-
+import { isDevAccount, type Account } from "@/lib/auth";
+import RecentSearches from "../stats/components/RecentSearches";
 
 async function fetchDevSessionAccount(): Promise<Account | null> {
-  const response = await fetch(`${API_URL}/auth/me`, {
+  const response = await apiFetch(`${API_URL}/auth/me`, {
     method: "GET",
     credentials: "include",
     cache: "no-store",
@@ -75,7 +64,7 @@ export default function DevPage() {
   );
   const [banned, setBanned] = useState(false);
   const [recentSearches, setRecentSearches] = useState(
-    JSON.stringify(RECENT_SEARCHES_DEFAULT, null, 2)
+    JSON.stringify(RecentSearches, null, 2)
   );
   const [loginDisclaimer, setLoginDisclaimer] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
@@ -120,7 +109,7 @@ export default function DevPage() {
 
     try {
       const endpoint = devMode ? "/auth/test-logout" : "/auth/dev-login";
-      const response = await fetch(`${API_URL}${endpoint}`, {
+      const response = await apiFetch(`${API_URL}${endpoint}`, {
         method: "POST",
         credentials: "include",
         cache: "no-store",

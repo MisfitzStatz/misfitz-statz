@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { StatsResponse } from "@/app/stats/types/stats";
+import { getSeasonDisplayName } from "@/app/stats/utils/seasonNames";
 
 interface Props {
   data: StatsResponse;
@@ -10,11 +11,11 @@ interface Props {
   onSeasonChange: (season: string) => void;
   displayedSeasonId: string | null;
   selectedSeasonData: any;
+  selectedSeasonMatchStats: any;
   isLocked: boolean;
 }
 
 function formatNumber(value: number) { return Number(value ?? 0).toLocaleString("en-US"); }
-function formatSeasonName(seasonId: string) { return seasonId.replace(/^Season_/, "").replace(/_/g, " "); }
 
 function getRarityStyle(label: string) {
   switch (label) {
@@ -47,13 +48,15 @@ function LoginRequired() {
   );
 }
 
-function SeasonStats({ seasonId, stats, isTotal }: { seasonId: string | null; stats: any; isTotal: boolean }) {
+function SeasonStats({ seasonId, stats, matchStats, isTotal }: { seasonId: string | null; stats: any; matchStats: any; isTotal: boolean }) {
   return (
     <section className="min-w-0">
       <h3 className="border-b border-cyan-300/30 pb-3 text-xl font-bold text-white">
-        {isTotal ? `Current Season: ${formatSeasonName(seasonId ?? "")}` : `Selected Season: ${formatSeasonName(seasonId ?? "")}`}
+        {isTotal ? `Current Season: ${getSeasonDisplayName(seasonId ?? "")}` : `Selected Season: ${getSeasonDisplayName(seasonId ?? "")}`}
       </h3>
       <div className="mt-6 space-y-4">
+        <StatRow label="Relics collected" value={Number(matchStats?.relicsCollected ?? 0)} />
+        <StatRow label="Relics extracted" value={Number(matchStats?.relicsExtracted ?? 0)} />
         <StatRow label="Relics opened" value={Number(stats?.totalOpened ?? 0)} />
         <StatRow label="Unique relics found" value={Number(stats?.uniqueCollected ?? 0)} />
       </div>
@@ -76,28 +79,38 @@ function AllTimeStats({ data }: { data: StatsResponse }) {
     <section className="min-w-0">
       <h3 className="border-b border-cyan-300/30 pb-3 text-xl font-bold text-white">All-Time</h3>
       <div className="mt-6 space-y-4">
-        <StatRow label="Relics extracted" value={Number(data.matchStats.relicsExtracted ?? 0)} />
+        <StatRow label="Relics collected" value={Number(data.matchstats.relicsCollected ?? 0)} />
+        <StatRow label="Relics extracted" value={Number(data.matchstats.relicsExtracted ?? 0)} />
         <StatRow label="Unique relics found" value={Number(data.relics.uniqueCollected ?? 0)} />
         <StatRow label="Seasons completed" value={(data.relics.seasons ?? []).length} />
-        <StatRow label="Mythics found" value={Number(data.relics.mythicUnique ?? 0)} />
+      </div>
+      <div className="mt-7">
+        <h3 className="border-b border-cyan-300/20 pb-3 text-lg font-bold text-white">Rarity</h3>
+        <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4">
+          <StatRow label="Common" value={Number(data.relics.byRarity?.common ?? 0)} rarity />
+          <StatRow label="Legendary" value={Number(data.relics.byRarity?.legendary ?? 0)} rarity />
+          <StatRow label="Rare" value={Number(data.relics.byRarity?.rare ?? 0)} rarity />
+          <StatRow label="Mythic" value={Number(data.relics.byRarity?.mythic ?? 0)} rarity />
+          <StatRow label="Epic" value={Number(data.relics.byRarity?.epic ?? 0)} rarity />
+        </div>
       </div>
     </section>
   );
 }
 
-export default function DesktopRelics({ data, seasons, selectedSeason, onSeasonChange, displayedSeasonId, selectedSeasonData, isLocked }: Props) {
+export default function DesktopRelics({ data, seasons, selectedSeason, onSeasonChange, displayedSeasonId, selectedSeasonData, selectedSeasonMatchStats, isLocked }: Props) {
   return (
     <div className="w-full rounded-2xl border border-cyan-300/25 bg-[#111b2b]/95 px-10 py-9">
       <div className="mb-8 flex items-center justify-between gap-4">
         <h2 className="text-2xl font-bold text-white">Relics</h2>
         <select value={selectedSeason} onChange={(event) => onSeasonChange(event.target.value)} className="h-11 min-w-[190px] border border-cyan-300/40 bg-[#111b2b] px-4 text-sm font-bold uppercase tracking-wide text-white outline-none focus:border-cyan-300/80">
           <option value="total">Total</option>
-          {seasons.map((season) => <option key={season} value={season}>{formatSeasonName(season)}</option>)}
+          {seasons.map((season) => <option key={season} value={season}>{getSeasonDisplayName(season)}</option>)}
         </select>
       </div>
       <div className="mt-2 grid grid-cols-2 gap-12">
         <AllTimeStats data={data} />
-        <div className="border-l border-cyan-400/60 pl-10">{isLocked ? <LoginRequired /> : <SeasonStats seasonId={displayedSeasonId} stats={selectedSeasonData} isTotal={selectedSeason === "total"} />}</div>
+        <div className="border-l border-cyan-400/60 pl-10">{isLocked ? <LoginRequired /> : <SeasonStats seasonId={displayedSeasonId} stats={selectedSeasonData} matchStats={selectedSeasonMatchStats} isTotal={selectedSeason === "total"} />}</div>
       </div>
     </div>
   );

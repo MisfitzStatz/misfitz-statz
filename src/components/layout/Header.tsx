@@ -53,7 +53,9 @@ const mobileNavigation = [
   {
     title: "Leaderboards",
     items: [
+      { label: "Hero leaderboards",   href: "/leaderboards/hero" },
       { label: "Top Relic Extractor", href: "/leaderboards/relics_extracted/all-time" },
+      { label: "Top Killer",   href: "/leaderboards/kills/all-time" },
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },
       /*{ label: "Biggest extraction",  href: "/leaderboards/biggest_extraction/all-time" },*/
@@ -116,6 +118,7 @@ const navigation = [
     title: "Leaderboards",
     color: "#00D9FF",
     items: [
+      { label: "Hero leaderboards",   href: "/leaderboards/hero" },
       { label: "Top Relic Extractor", href: "/leaderboards/relics_extracted/all-time" },
       { label: "Most Deaths",         href: "/leaderboards/deaths/all-time" },
       { label: "Highest Playtime",    href: "/leaderboards/playtime/all-time" },

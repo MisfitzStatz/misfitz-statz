@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
-import { authFetch, type Account } from "@/lib/auth";
+import { authFetch, isDevAccount, type Account } from "@/lib/auth";
 
 interface EarlyAccessProps {
   loggedIn: boolean;
@@ -42,7 +42,7 @@ export default function EarlyAccess({
   const [badgeMessage, setBadgeMessage] = useState("");
   const [heroEnabled, setHeroEnabled] = useState(false);
 
-  const isDevMode = account?.isDevAccount === true;
+  const isDevMode = isDevAccount(account);
   const allowed = loggedIn && !!account && !isDevMode;
   const alreadyHasBadge = hasBadge(account?.achievements);
 

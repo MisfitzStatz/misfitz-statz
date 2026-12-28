@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { API_URL } from "@/lib/api";
-import { authFetch } from "@/lib/auth";
+import { authFetch, isDevAccount } from "@/lib/auth";
 import { useAuth } from "@/lib/AuthContext";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
@@ -197,14 +197,14 @@ export default function StreamerPage() {
         </p>
       </header>
 
-      {account?.isDevAccount ? (
+      {isDevAccount(account) ? (
         <section className="mt-8 rounded-3xl border border-red-400/50 bg-red-500/10 p-6 text-red-200 backdrop-blur-xl">
           <h2 className="text-lg font-bold text-white">Streamer Tool unavailable</h2>
           <p className="mt-2 text-sm leading-6 text-white/70">Streamer Tool is currently unavailable.</p>
         </section>
       ) : null}
 
-      {!account?.isDevAccount && status && !status.eligible ? (
+      {!isDevAccount(account) && status && !status.eligible ? (
         <section className="mt-8 rounded-3xl border border-red-400/50 bg-red-500/10 p-6 backdrop-blur-xl">
           <p className="text-sm font-semibold uppercase tracking-wider text-red-200/70">Access restricted</p>
           <h2 className="mt-2 text-xl font-bold text-white">Streamer Tool unavailable</h2>

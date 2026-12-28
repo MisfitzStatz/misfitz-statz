@@ -14,6 +14,7 @@ const seasons = ["all-time", "genesis", "arrival"];
 export function generateStaticParams() {
   const params: { slug: string[] }[] = [
     { slug: [] },
+    { slug: ["hero"] },
     ...categories.map((category) => ({ slug: [category] })),
   ];
 

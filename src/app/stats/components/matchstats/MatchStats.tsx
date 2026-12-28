@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/AuthContext";
 import DesktopMatchStats from "./DesktopMatchStats";
 import TabletMatchStats from "./TabletMatchStats";
 import MobileMatchStats from "./MobileMatchStats";
+import { getAvailableSeasons } from "@/app/stats/utils/seasons";
 
 interface MatchStatsProps {
   data: StatsResponse;
@@ -16,18 +17,18 @@ export default function MatchStats({ data }: MatchStatsProps) {
   const [selectedSeason, setSelectedSeason] = useState("total");
 
   const seasons = useMemo(
-    () => Object.keys(data.seasons ?? {}),
-    [data.seasons]
+    () => getAvailableSeasons(data.matchstats.seasons),
+    [data.matchstats.seasons]
   );
 
   const isHistorySeason = selectedSeason !== "total";
   const selectedSeasonStats = selectedSeason === "total"
-    ? data.matchStats
-    : data.seasons?.[selectedSeason]?.matchStats;
+    ? data.matchstats
+    : data.matchstats.seasons?.[selectedSeason]?.matchStats;
 
   const emptySeasonStats = useMemo(() => {
     const zeroed = Object.fromEntries(
-      Object.entries(data.matchStats).map(([key, value]) => [
+      Object.entries(data.matchstats).map(([key, value]) => [
         key,
         typeof value === "number" ? 0 : value,
       ])
@@ -38,13 +39,25 @@ export default function MatchStats({ data }: MatchStatsProps) {
       runsAbandoned: 0,
       blueprintsExtracted: 0,
     } as MatchStatsData;
-  }, [data.matchStats]);
+  }, [data.matchstats]);
 
-  const stats: MatchStatsData = selectedSeasonStats ?? (
-    selectedSeason === "total" ? data.matchStats : emptySeasonStats
-  );
+  const selectedStats: MatchStatsData =
+    selectedSeason === "total"
+      ? data.matchstats
+      : ({
+          ...emptySeasonStats,
+          ...(selectedSeasonStats ?? {}),
+          seasons: data.matchstats.seasons,
+        } as MatchStatsData);
 
-  const currentExtractionStreak = stats.currentExtractionStreak;
+  // Biggest extraction is always an all-time value, independent of the selected season.
+  const stats: MatchStatsData = {
+    ...selectedStats,
+    biggestExtraction: data.matchstats.biggestExtraction,
+  };
+
+  const currentExtractionStreak = data.matchstats.currentExtractionStreak;
+  const totalBlueprintsExtracted = data.matchstats.blueprintsExtracted;
 
   return (
     <section className="mt-10 w-full">
@@ -55,6 +68,7 @@ export default function MatchStats({ data }: MatchStatsProps) {
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}
           currentExtractionStreak={currentExtractionStreak}
+          totalBlueprintsExtracted={totalBlueprintsExtracted}
           loggedIn={loggedIn}
           isHistorySeason={isHistorySeason}
         />
@@ -67,6 +81,7 @@ export default function MatchStats({ data }: MatchStatsProps) {
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}
           currentExtractionStreak={currentExtractionStreak}
+          totalBlueprintsExtracted={totalBlueprintsExtracted}
           loggedIn={loggedIn}
           isHistorySeason={isHistorySeason}
         />
@@ -79,6 +94,7 @@ export default function MatchStats({ data }: MatchStatsProps) {
           selectedSeason={selectedSeason}
           onSeasonChange={setSelectedSeason}
           currentExtractionStreak={currentExtractionStreak}
+          totalBlueprintsExtracted={totalBlueprintsExtracted}
           loggedIn={loggedIn}
           isHistorySeason={isHistorySeason}
         />

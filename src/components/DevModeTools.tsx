@@ -8,22 +8,13 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
-import type { Account } from "@/lib/auth";
+import { isDevAccount } from "@/lib/auth";
 import {
   installApiResponseMonitor,
   onApiResponse,
   setApiResponseMonitoringEnabled,
   type ApiResponseLog,
 } from "@/lib/apiDebug";
-
-const TEST_DISCORD_ID = "0000000000000000000";
-
-function isDevAccount(account: Account | null): boolean {
-  return Boolean(
-    account?.isDevAccount === true ||
-    (account?.provider === "dev" && account?.discordId === TEST_DISCORD_ID)
-  );
-}
 
 export default function DevModeTools() {
   const { account } = useAuth();

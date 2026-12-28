@@ -145,6 +145,7 @@ export default function MobileOverview({
             <AchievementDisplay
               achievements={data.gameAchievements}
               type="game"
+              initialLimit={8}
             />
           </div>
         </div>
@@ -171,55 +172,18 @@ export default function MobileOverview({
 
           {showOverviewStats && (
             <div className="mt-5 space-y-4">
-              <OverviewStat
-                label="Account created"
-                value={data.accountCreated ?? "Unknown"}
-              />
-
-              <OverviewStat
-                label="Level"
-                value={data.level}
-              />
-
-              <OverviewStat
-                label="Playtime"
-                value={data.playtime}
-              />
-
-              <OverviewStat
-                label="Matches"
-                value={data.matches}
-              />
-
-              <OverviewStat
-                label="Heroes unlocked"
-                value={`${data.heroesUnlocked} / 7`}
-              />
-
-              <OverviewStat
-                label="Highest Streak"
-                value={data.highestStreak}
-              />
-
-              <OverviewStat
-                label="Longest Run"
-                value={data.longestRun}
-              />
-
-              <OverviewStat
-                label="Relics extracted"
-                value={data.relicsExtracted}
-              />
-
-              <OverviewStat
-                label="World Boss defeated"
-                value={data.worldBossDefeated}
-              />
-
-              <OverviewStat
-                label="Gears"
-                value={data.gears}
-              />
+              <OverviewStat label="Account created" value={data.accountCreated ?? "Unknown"} />
+              <OverviewStat label="Playtime" value={data.playtime} />
+              <OverviewStat label="Heroes unlocked" value={`${data.heroesUnlocked} / 7`} />
+              <OverviewStat label="Level" value={data.level} />
+              <OverviewStat label="Highest Streak" value={data.highestStreak} />
+              <OverviewStat label="Mythic Gears" value={data.mythicGears.toLocaleString("en-US")} />
+              <OverviewStat label="Biggest Extraction" value={data.biggestExtraction.toLocaleString("en-US")} />
+              <OverviewStat label="Matches" value={data.matches} />
+              <OverviewStat label="Relics extracted" value={data.relicsExtracted.toLocaleString("en-US")} />
+              <OverviewStat label="Longest Run" value={data.longestRun} />
+              <OverviewStat label="Total Score" value={Math.round(data.totalScore).toLocaleString("en-US")} />
+              <OverviewStat label="World Boss zeroed" value={data.worldBossDefeated} />
             </div>
           )}
         </div>

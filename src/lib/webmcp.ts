@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/api";
 import { initializeWebMCPPolyfill } from "@mcp-b/webmcp-polyfill";
 import type { JsonSchemaForInference } from "@mcp-b/webmcp-types";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
@@ -34,7 +35,7 @@ const playerInputSchema = {
   additionalProperties: false,
 } as const satisfies JsonSchemaForInference;
 
-const API_URL = "https://api.misfitzstatz.com";
+import { API_URL } from "@/lib/api";
 
 const inputSchema = {
   type: "object",
@@ -71,7 +72,7 @@ export function initializeMisfitzWebMCP() {
     inputSchema,
 
     execute: async ({ category }) => {
-      const response = await fetch(
+      const response = await apiFetch(
         `${API_URL}/api/leaderboard/${category}`
       );
 
@@ -98,7 +99,7 @@ modelContext.registerTool({
   inputSchema: playerInputSchema,
 
   execute: async ({ player_id }) => {
-    const response = await fetch(
+    const response = await apiFetch(
       `${API_URL}/api/player/Player:${encodeURIComponent(player_id)}`
     );
 

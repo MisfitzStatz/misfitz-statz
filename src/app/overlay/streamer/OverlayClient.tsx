@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 import { readApiResponse, isApiCode } from "@/lib/apiResponse";
 
 type Snapshot = {
@@ -79,7 +79,7 @@ export default function StreamerOverlayPage() {
   const update = useCallback(async (initial = false) => {
     if (!token) { setError("Overlay token missing."); return; }
     try {
-      const response = await fetch(`${API_URL}/api/streamer/overlay?token=${encodeURIComponent(token)}`, { cache: "no-store" });
+      const response = await apiFetch(`${API_URL}/api/streamer/overlay?token=${encodeURIComponent(token)}`, { cache: "no-store" });
       const result = await readApiResponse<Payload & { session?: Payload["session"] }>(response);
       const data = result.content;
       if (response.status === 409 && result.code === 105 && data?.session) {
@@ -168,7 +168,7 @@ export default function StreamerOverlayPage() {
   async function keepTracking() {
     setBusy(true);
     try {
-      const response = await fetch(`${API_URL}/api/streamer/overlay/keep-alive`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
+      const response = await apiFetch(`${API_URL}/api/streamer/overlay/keep-alive`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
       const result = await readApiResponse(response);
       if (!response.ok || !isApiCode(result, 99, 200)) throw new Error("The session could not be extended. Please try again later.");
       await update(true);

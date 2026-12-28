@@ -1,17 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiRequest } from "@/lib/api";
 import type { StatsResponse } from "../types/stats";
 import { saveRecentSearch } from "@/app/stats/components/RecentSearches";
-import { readApiResponse, isApiCode } from "@/lib/apiResponse";
+import { getApiErrorMessage } from "@/lib/apiErrors";
 import { getCurrentAccount } from "@/lib/auth";
 import { notifyAuthInvalid } from "@/lib/authEvents";
 import { useAuth } from "@/lib/AuthContext";
 
 const CACHE_DURATION = 15_000;
-const CACHE_PREFIX = "misfitz_stats_response_v4:";
-const LEGACY_CACHE_PREFIXES = ["misfitz_stats_response_v3:", "misfitz_stats_response_v2:"];
+const CACHE_PREFIX = "misfitz_stats_response_v5:";
+const LEGACY_CACHE_PREFIXES = ["misfitz_stats_response_v4:", "misfitz_stats_response_v3:", "misfitz_stats_response_v2:"];
 const GUEST_TOKEN = "00000000000000000000000000000000";
 const PLAYER_ID_REGEX = /^[A-Za-z0-9]{9,12}$/;
 
@@ -41,8 +41,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** Validate the new response's required shape without changing any API data. */
 function isStatsResponse(value: unknown): value is StatsResponse {
   if (!isRecord(value)) return false;
-  if (!isRecord(value.player) || !isRecord(value.matchStats)) return false;
-  if (!isRecord(value.gear) || !isRecord(value.relics) || !isRecord(value.seasons)) return false;
+  if (!isRecord(value.player) || !isRecord(value.matchstats)) return false;
+  if (!isRecord(value.tracking) || !isRecord(value.gears) || !isRecord(value.relics) || !isRecord(value.extra)) return false;
+  if (!isRecord(value.matchstats.seasons)) return false;
   if (!Array.isArray(value.heroes) || !Array.isArray(value.badges)) return false;
 
   return (
@@ -50,9 +51,9 @@ function isStatsResponse(value: unknown): value is StatsResponse {
     typeof value.player.name === "string" &&
     typeof value.player.fameLevel === "number" &&
     typeof value.player.createdAt === "string" &&
-    typeof value.matchStats.played === "number" &&
-    typeof value.matchStats.extracted === "number" &&
-    typeof value.gear.total === "number" &&
+    typeof value.matchstats.played === "number" &&
+    typeof value.matchstats.extracted === "number" &&
+    typeof value.gears.total === "number" &&
     typeof value.relics.totalOpened === "number"
   );
 }
@@ -151,7 +152,7 @@ export function useStats(): UseStatsResult {
       if (!current) return current;
       return {
         ...current,
-        seasons: {},
+        matchstats: { ...current.matchstats, seasons: {} },
         relics: { ...current.relics, seasons: [] },
       };
     });
@@ -194,43 +195,25 @@ export function useStats(): UseStatsResult {
         return;
       }
 
-      const response = await fetch(
+      const result = await apiRequest<unknown>(
         `${API_URL}/api/player/${encodeURIComponent(normalizedId)}`,
         {
-          cache: "no-store",
-          credentials: "include",
+          method: "GET",
           headers: accessScope === "guest" ? { "X-Stats-Access": GUEST_TOKEN } : undefined,
         },
       );
 
-      let json: ApiResponse;
-      try {
-        json = await readApiResponse<unknown>(response);
-      } catch {
-        throw new Error("Invalid response from the stats server.");
+      if (result.content === null) {
+        if (result.code === 406) throw new Error("Please wait before searching again.");
+        throw new Error(result.error ?? getApiErrorMessage(result.code));
       }
 
-      if (!response.ok || !isApiCode(json, 401)) {
-        switch (json.code) {
-          case 403: throw new Error("Player ID is private or blacklisted.");
-          case 404: throw new Error("Player ID not found.");
-          case 406: throw new Error("Please wait 5 seconds before searching again.");
-          case 407: throw new Error("Not enough stats to display this account.");
-          case 405:
-          case 402: throw new Error("The stats server is currently unavailable.");
-          case 408: throw new Error("The stats data is corrupted.");
-          case 508: throw new Error("Server is overloaded. Try again later.");
-          case 503: throw new Error("Maintenance in progress. Try again later.");
-          default: throw new Error("Player ID is private or blacklisted.");
-        }
-      }
-
-      if (!isStatsResponse(json.content)) {
+      if (!isStatsResponse(result.content)) {
         throw new Error("The stats response has an invalid or incomplete structure.");
       }
 
-      // Keep the Game Content API model intact. No DTO mapping or legacy normalization.
-      const responseData = json.content;
+      // Keep the API player response intact. No DTO mapping or legacy normalization.
+      const responseData = result.content;
       if (requestId !== requestSequence.current) return;
 
       saveRecentSearch(responseData.player.id);

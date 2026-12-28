@@ -1,15 +1,12 @@
-/**
- * Canonical Misfitz Game Content API player response.
- * This is the API's `data` object, stored and consumed without normalization.
- */
-
+/** Exact public player response returned in the API envelope's content field. */
 export interface StatsResponse {
   player: PlayerData;
+  matchstats: MatchStats;
+  tracking: Record<string, unknown>;
   heroes: HeroData[];
-  matchStats: MatchStats;
-  gear: GearStats;
   relics: RelicsStats;
-  seasons: Record<string, SeasonData>;
+  gears: GearStats;
+  extra: ExtraStats;
   badges: string[];
   [key: string]: unknown;
 }
@@ -30,13 +27,17 @@ export interface HeroData {
 }
 
 export interface HeroStats {
-  level?: number;
+  level: number;
   time: number;
   started: number;
   games: number;
   extracted: number;
   kills: number;
-  [key: string]: unknown;
+  teamUps: number;
+  botsKilled: number;
+  playerKilled: number;
+  score: number;
+  [key: string]: number;
 }
 
 export interface MatchStats {
@@ -56,21 +57,20 @@ export interface MatchStats {
   currentExtractionStreak: number;
   bestExtractionStreak: number;
   botsKilled: number;
+  playersKilled: number;
   miniBossesKilled: number;
   worldBossesKilled: number;
   bountiesSurvived: number;
   bountiesClaimed: number;
   biggestExtraction: number;
   blueprintsExtracted: number;
-  skinsUnlocked: number;
-  secretCodesCracked: string;
-  [key: string]: number | string;
+  seasons: Record<string, SeasonData>;
+  [key: string]: number | string | Record<string, SeasonData>;
 }
 
 export interface GearStats {
   total: number;
   blueprintsUnlocked: number;
-  mythicOwned: number;
   byRarity: Record<string, number>;
   byPart: Record<string, number>;
   [key: string]: unknown;
@@ -85,33 +85,42 @@ export interface RelicRarityCounts {
   [rarity: string]: number;
 }
 
-export interface RelicSeasonData {
+export interface RelicsStats {
+  totalOpened: number;
+  collected: number;
+  extracted: number;
+  uniqueCollected: number;
+  byRarity: RelicRarityCounts;
+  uniqueByRarity: RelicRarityCounts;
+  seasons: RelicSeason[];
+  [key: string]: unknown;
+}
+
+export interface RelicSeason {
   season: string;
   seasonId: string;
   totalOpened: number;
   uniqueCollected: number;
   byRarity: RelicRarityCounts;
+  uniqueByRarity: RelicRarityCounts;
+}
+
+export interface ExtraStats {
+  loginStreak: number;
+  bestLoginStreak: number;
+  skins: number;
+  banners: number;
+  footsteps: number;
+  sprays: number;
+  hackedCodes: number;
   [key: string]: unknown;
 }
 
-export interface RelicsStats {
-  totalOpened: number;
-  uniqueCollected: number;
-  byRarity: RelicRarityCounts;
-  mythicTotal: number;
-  mythicUnique: number;
-  seasons: RelicSeasonData[];
-  [key: string]: unknown;
-}
-
+/** Season keys and field casing match the API response exactly. */
 export interface SeasonData {
-  matchStats: MatchStats;
-  gear: GearStats;
-  heroes: Record<string, HeroStats>;
-  relics: {
-    totalOpened: number;
-    uniqueCollected: number;
-    byRarity: RelicRarityCounts;
-  };
+  matchStats?: Partial<Omit<MatchStats, "seasons">>;
+  gear?: Partial<GearStats>;
+  heroes?: Record<string, Partial<HeroStats>>;
+  relics?: Partial<RelicsStats>;
   [key: string]: unknown;
 }

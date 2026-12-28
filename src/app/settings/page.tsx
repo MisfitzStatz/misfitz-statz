@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 import AccountSettings from "./components/AccountSettings";
 import LinkedAccounts from "./components/LinkedAccounts";
@@ -41,7 +41,7 @@ function getSettingsCodeMessage(code: number, action: "privacy" | "default"): st
 }
 
 async function requestSettingsCode(url: string, init?: RequestInit): Promise<number> {
-  const response = await fetch(url, {
+  const response = await apiFetch(url, {
     ...init,
     credentials: "include",
     cache: "no-store",

@@ -10,21 +10,21 @@ export type GameAchievementRequirement = {
   name: string;
   description: string;
   path:
-    | "gear.byRarity.common"
-    | "gear.byRarity.rare"
-    | "gear.byRarity.epic"
-    | "gear.byRarity.legendary"
-    | "gear.byRarity.mythic"
+    | "gears.byRarity.common"
+    | "gears.byRarity.rare"
+    | "gears.byRarity.epic"
+    | "gears.byRarity.legendary"
+    | "gears.byRarity.mythic"
     | "heroes.count"
-    | "matchStats.relicsExtracted"
+    | "matchstats.relicsExtracted"
     | "relics.uniqueCollected"
-    | "matchStats.time"
-    | "matchStats.extracted"
-    | "matchStats.deaths"
-    | "matchStats.botsKilled"
-    | "matchStats.teamUps"
-    | "matchStats.currentExtractionStreak"
-    | "matchStats.longestRun";
+    | "matchstats.time"
+    | "matchstats.extracted"
+    | "matchstats.deaths"
+    | "matchstats.botsKilled"
+    | "matchstats.teamUps"
+    | "matchstats.currentExtractionStreak"
+    | "matchstats.longestRun";
   value: number;
   unit?: "hours";
   /**
@@ -34,7 +34,7 @@ export type GameAchievementRequirement = {
   replaces?: string[];
 };
 
-export interface MisfitzStatzAchievementDefinition {
+export interface MisfitzStatzBadgeDefinition {
   id: string;
   name: string;
   description?: string;
@@ -105,9 +105,9 @@ export const LEVEL_COLORS: Record<number, AchievementColor> = {
 };
 
 /*
- * MisfitzStatz eigene Achievements.
+ * MisfitzStatz eigene Badges.
  */
-export const MISFITZ_STATZ_ACHIEVEMENTS: MisfitzStatzAchievementDefinition[] = [
+export const MISFITZ_STATZ_BADGES: MisfitzStatzBadgeDefinition[] = [
   {
     id: "15MS07",
     name: "OFFICIAL",
@@ -239,33 +239,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 50 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 50,
+        description: "Collect 500 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 500,
       },
       {
         name: "Rare",
-        description: "Collect 50 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 50,
+        description: "Collect 500 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 500,
       },
       {
         name: "Epic",
-        description: "Collect 50 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 50,
+        description: "Collect 500 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 500,
       },
       {
         name: "Legendary",
-        description: "Collect 50 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 50,
+        description: "Collect 500 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 500,
       },
       {
         name: "Mythic",
-        description: "Collect 10 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 10,
+        description: "Collect 100 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 100,
       },
       {
         name: "Misfit",
@@ -275,57 +275,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 50 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 50,
+        description: "Extract 500 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 500,
       },
       {
         name: "Unique Relics",
-        description: "Collect 5 unique Relics.",
+        description: "Collect 10 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 5,
+        value: 10,
       },
       {
         name: "Playtime",
-        description: "Play for 1 hour.",
-        path: "matchStats.time",
-        value: 1,
+        description: "Play for 2 hour.",
+        path: "matchstats.time",
+        value: 2,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 10 Extractions.",
-        path: "matchStats.extracted",
-        value: 10,
+        description: "Complete 100 Extractions.",
+        path: "matchstats.extracted",
+        value: 100,
       },
       {
         name: "Deaths",
         description: "Die 10 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 10,
       },
       {
         name: "Bots Killed",
-        description: "Kill 500 Bots.",
-        path: "matchStats.botsKilled",
-        value: 500,
+        description: "Kill 5,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 5000,
       },
       {
         name: "Team Ups",
-        description: "Complete 10 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 10,
+        description: "Complete 100 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 100,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 5.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 5,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 5 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 5,
       },
     ],
@@ -338,87 +338,87 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 100 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 100,
+        description: "Collect 1,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 1000,
       },
       {
         name: "Rare",
-        description: "Collect 100 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 100,
+        description: "Collect 1,000 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 1000,
       },
       {
         name: "Epic",
-        description: "Collect 100 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 100,
+        description: "Collect 1,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 1000,
       },
       {
         name: "Legendary",
-        description: "Collect 100 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 100,
+        description: "Collect 1,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 1000,
       },
       {
         name: "Mythic",
-        description: "Collect 25 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 25,
+        description: "Collect 250 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 250,
       },
       {
         name: "Relics Extracted",
-        description: "Extract 100 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 100,
+        description: "Extract 1,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 1000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 10 unique Relics.",
+        description: "Collect 20 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 10,
+        value: 20,
       },
       {
         name: "Playtime",
-        description: "Play for 24 hours.",
-        path: "matchStats.time",
-        value: 24,
+        description: "Play for 48 hours.",
+        path: "matchstats.time",
+        value: 48,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 25 Extractions.",
-        path: "matchStats.extracted",
-        value: 25,
+        description: "Complete 250 Extractions.",
+        path: "matchstats.extracted",
+        value: 250,
       },
       {
         name: "Deaths",
         description: "Die 25 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 25,
       },
       {
         name: "Bots Killed",
-        description: "Kill 1,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 1000,
+        description: "Kill 10,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 10000,
       },
       {
         name: "Team Ups",
-        description: "Complete 25 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 25,
+        description: "Complete 250 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 250,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 10.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 10,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 10 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 10,
       },
     ],
@@ -431,33 +431,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 200 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 200,
+        description: "Collect 2,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 2000,
       },
       {
         name: "Rare",
-        description: "Collect 250 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 250,
+        description: "Collect 2,500 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 2500,
       },
       {
         name: "Epic",
-        description: "Collect 150 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 150,
+        description: "Collect 1,500 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 1500,
       },
       {
         name: "Legendary",
-        description: "Collect 150 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 150,
+        description: "Collect 1,500 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 1500,
       },
       {
         name: "Mythic",
-        description: "Collect 50 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 50,
+        description: "Collect 500 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 500,
       },
       {
         name: "Misfit",
@@ -467,57 +467,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 250 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 250,
+        description: "Extract 2,500 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 2500,
       },
       {
         name: "Unique Relics",
-        description: "Collect 15 unique Relics.",
+        description: "Collect 30 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 15,
+        value: 30,
       },
       {
         name: "Playtime",
-        description: "Play for 48 hours.",
-        path: "matchStats.time",
-        value: 48,
+        description: "Play for 96 hours.",
+        path: "matchstats.time",
+        value: 96,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 50 Extractions.",
-        path: "matchStats.extracted",
-        value: 50,
+        description: "Complete 500 Extractions.",
+        path: "matchstats.extracted",
+        value: 500,
       },
       {
         name: "Deaths",
         description: "Die 50 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 50,
       },
       {
         name: "Bots Killed",
-        description: "Kill 2,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 2000,
+        description: "Kill 20,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 20000,
       },
       {
         name: "Team Ups",
-        description: "Complete 50 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 50,
+        description: "Complete 500 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 500,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 15.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 15,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 20 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 20,
       },
     ],
@@ -530,87 +530,87 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 300 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 300,
+        description: "Collect 3,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 3000,
       },
       {
         name: "Rare",
-        description: "Collect 400 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 400,
+        description: "Collect 4,000 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 4000,
       },
       {
         name: "Epic",
-        description: "Collect 200 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 200,
+        description: "Collect 2,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 2000,
       },
       {
         name: "Legendary",
-        description: "Collect 200 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 200,
+        description: "Collect 2,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 2000,
       },
       {
         name: "Mythic",
-        description: "Collect 75 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 75,
+        description: "Collect 750 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 750,
       },
       {
         name: "Relics Extracted",
-        description: "Extract 500 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 500,
+        description: "Extract 5,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 5000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 20 unique Relics.",
+        description: "Collect 40 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 20,
+        value: 40,
       },
       {
         name: "Playtime",
-        description: "Play for 72 hours.",
-        path: "matchStats.time",
-        value: 72,
+        description: "Play for 144 hours.",
+        path: "matchstats.time",
+        value: 144,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 75 Extractions.",
-        path: "matchStats.extracted",
-        value: 75,
+        description: "Complete 750 Extractions.",
+        path: "matchstats.extracted",
+        value: 750,
       },
       {
         name: "Deaths",
         description: "Die 75 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 75,
       },
       {
         name: "Bots Killed",
-        description: "Kill 3,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 3000,
+        description: "Kill 30,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 30000,
       },
       {
         name: "Team Ups",
-        description: "Complete 75 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 75,
+        description: "Complete 750 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 750,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 20.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 20,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 45 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 45,
       },
     ],
@@ -623,33 +623,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 400 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 400,
+        description: "Collect 4,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 4000,
       },
       {
         name: "Rare",
-        description: "Collect 550 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 550,
+        description: "Collect 5,500 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 5500,
       },
       {
         name: "Epic",
-        description: "Collect 300 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 300,
+        description: "Collect 3,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 3000,
       },
       {
         name: "Legendary",
-        description: "Collect 250 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 250,
+        description: "Collect 2,500 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 2500,
       },
       {
         name: "Mythic",
-        description: "Collect 100 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 100,
+        description: "Collect 1,000 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 1000,
       },
       {
         name: "Misfit",
@@ -659,57 +659,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 750 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 750,
+        description: "Extract 7,500 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 7500,
       },
       {
         name: "Unique Relics",
-        description: "Collect 25 unique Relics.",
+        description: "Collect 50 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 25,
+        value: 50,
       },
       {
         name: "Playtime",
-        description: "Play for 100 hours.",
-        path: "matchStats.time",
-        value: 100,
+        description: "Play for 200 hours.",
+        path: "matchstats.time",
+        value: 200,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 100 Extractions.",
-        path: "matchStats.extracted",
-        value: 100,
+        description: "Complete 1,000 Extractions.",
+        path: "matchstats.extracted",
+        value: 1000,
       },
       {
         name: "Deaths",
         description: "Die 100 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 100,
       },
       {
         name: "Bots Killed",
-        description: "Kill 4,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 4000,
+        description: "Kill 40,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 40000,
       },
       {
         name: "Team Ups",
-        description: "Complete 100 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 100,
+        description: "Complete 1,000 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 1000,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 25.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 25,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run an hour.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 60,
       },
     ],
@@ -722,87 +722,87 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 500 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 500,
+        description: "Collect 5,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 5000,
       },
       {
         name: "Rare",
-        description: "Collect 700 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 700,
+        description: "Collect 7,000 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 7000,
       },
       {
         name: "Epic",
-        description: "Collect 400 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 400,
+        description: "Collect 4,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 4000,
       },
       {
         name: "Legendary",
-        description: "Collect 300 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 300,
+        description: "Collect 3,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 3000,
       },
       {
         name: "Mythic",
-        description: "Collect 150 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 150,
+        description: "Collect 1,500 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 1500,
       },
       {
         name: "Relics Extracted",
-        description: "Extract 1,000 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 1000,
+        description: "Extract 10,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 10000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 30 unique Relics.",
+        description: "Collect 60 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 30,
+        value: 60,
       },
       {
         name: "Playtime",
-        description: "Play for 125 hours.",
-        path: "matchStats.time",
-        value: 125,
+        description: "Play for 250 hours.",
+        path: "matchstats.time",
+        value: 250,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 150 Extractions.",
-        path: "matchStats.extracted",
-        value: 150,
+        description: "Complete 1,500 Extractions.",
+        path: "matchstats.extracted",
+        value: 1500,
       },
       {
         name: "Deaths",
         description: "Die 125 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 125,
       },
       {
         name: "Bots Killed",
-        description: "Kill 5,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 5000,
+        description: "Kill 50,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 50000,
       },
       {
         name: "Team Ups",
-        description: "Complete 125 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 125,
+        description: "Complete 1,250 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 1250,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 30.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 30,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 80 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 80,
       },
     ],
@@ -815,33 +815,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 750 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 750,
+        description: "Collect 7,500 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 7500,
       },
       {
         name: "Rare",
-        description: "Collect 850 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 850,
+        description: "Collect 8,500 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 8500,
       },
       {
         name: "Epic",
-        description: "Collect 500 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 500,
+        description: "Collect 5,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 5000,
       },
       {
         name: "Legendary",
-        description: "Collect 400 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 400,
+        description: "Collect 4,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 4000,
       },
       {
         name: "Mythic",
-        description: "Collect 200 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 200,
+        description: "Collect 2,000 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 2000,
       },
       {
         name: "Misfit",
@@ -851,57 +851,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 2,000 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 2000,
+        description: "Extract 20,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 20000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 40 unique Relics.",
+        description: "Collect 80 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 40,
+        value: 80,
       },
       {
         name: "Playtime",
-        description: "Play for 150 hours.",
-        path: "matchStats.time",
-        value: 150,
+        description: "Play for 300 hours.",
+        path: "matchstats.time",
+        value: 300,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 200 Extractions.",
-        path: "matchStats.extracted",
-        value: 200,
+        description: "Complete 2,000 Extractions.",
+        path: "matchstats.extracted",
+        value: 2000,
       },
       {
         name: "Deaths",
         description: "Hunted - Die 150 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 150,
       },
       {
         name: "Bots Killed",
-        description: "Kill 6,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 6000,
+        description: "Kill 60,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 60000,
       },
       {
         name: "Team Ups",
-        description: "Complete 150 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 150,
+        description: "Complete 1,500 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 1500,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 35.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 35,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 100 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 100,
       },
     ],
@@ -914,33 +914,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 1,000 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 1000,
+        description: "Collect 10,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 10000,
       },
       {
         name: "Rare",
-        description: "Collect 1,000 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 1000,
+        description: "Collect 10,000 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 10000,
       },
       {
         name: "Epic",
-        description: "Collect 600 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 600,
+        description: "Collect 6,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 6000,
       },
       {
         name: "Legendary",
-        description: "Collect 500 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 500,
+        description: "Collect 5,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 5000,
       },
       {
         name: "Mythic",
-        description: "Collect 250 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 250,
+        description: "Collect 2,500 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 2500,
       },
       {
         name: "Misfit",
@@ -950,57 +950,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 3,000 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 3000,
+        description: "Extract 30,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 30000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 50 unique Relics.",
+        description: "Collect 100 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 50,
+        value: 100,
       },
       {
         name: "Playtime",
-        description: "Play for 175 hours.",
-        path: "matchStats.time",
-        value: 175,
+        description: "Play for 350 hours.",
+        path: "matchstats.time",
+        value: 350,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 250 Extractions.",
-        path: "matchStats.extracted",
-        value: 250,
+        description: "Complete 2,500 Extractions.",
+        path: "matchstats.extracted",
+        value: 2500,
       },
       {
         name: "Deaths",
         description: "Die 175 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 175,
       },
       {
         name: "Bots Killed",
-        description: "Kill 7,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 7000,
+        description: "Kill 70,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 70000,
       },
       {
         name: "Team Ups",
-        description: "Complete 175 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 175,
+        description: "Complete 1,750 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 1750,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 40.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 40,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 2 hours.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 120,
       },
     ],
@@ -1013,33 +1013,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 1,250 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 1250,
+        description: "Collect 12,500 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 12500,
       },
       {
         name: "Rare",
-        description: "Collect 1,250 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 1250,
+        description: "Collect 12,500 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 12500,
       },
       {
         name: "Epic",
-        description: "Collect 750 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 750,
+        description: "Collect 7,500 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 7500,
       },
       {
         name: "Legendary",
-        description: "Collect 600 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 600,
+        description: "Collect 6,000 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 6000,
       },
       {
         name: "Mythic",
-        description: "Collect 400 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 400,
+        description: "Collect 4,000 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 4000,
       },
       {
         name: "Misfit",
@@ -1049,57 +1049,57 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 4,000 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 4000,
+        description: "Extract 40,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 40000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 60 unique Relics.",
+        description: "Collect 120 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 60,
+        value: 120,
       },
       {
         name: "Playtime",
-        description: "Play for 200 hours.",
-        path: "matchStats.time",
-        value: 200,
+        description: "Play for 400 hours.",
+        path: "matchstats.time",
+        value: 400,
         unit: "hours",
       },
       {
         name: "Extractions",
-        description: "Complete 400 Extractions.",
-        path: "matchStats.extracted",
-        value: 400,
+        description: "Complete 4,000 Extractions.",
+        path: "matchstats.extracted",
+        value: 4000,
       },
       {
         name: "Deaths",
         description: "Die 200 times.",
-        path: "matchStats.deaths",
+        path: "matchstats.deaths",
         value: 200,
       },
       {
         name: "Bots Killed",
-        description: "Kill 8,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 8000,
+        description: "Kill 80,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 80000,
       },
       {
         name: "Team Ups",
-        description: "Complete 200 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 200,
+        description: "Complete 2,000 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 2000,
       },
       {
         name: "Extraction Streak",
         description: "Reach an Extraction Streak of 45.",
-        path: "matchStats.currentExtractionStreak",
+        path: "matchstats.currentExtractionStreak",
         value: 45,
       },
       {
         name: "Longest Run",
         description: "Reach a Longest Run of 150 minutes.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 150,
       },
     ],
@@ -1112,33 +1112,33 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
     requirements: [
       {
         name: "Common",
-        description: "Collect 1,500 Common Gears.",
-        path: "gear.byRarity.common",
-        value: 1500,
+        description: "Collect 15,000 Common Gears.",
+        path: "gears.byRarity.common",
+        value: 15000,
       },
       {
         name: "Rare",
-        description: "Collect 1,500 Rare Gears.",
-        path: "gear.byRarity.rare",
-        value: 1500,
+        description: "Collect 15,000 Rare Gears.",
+        path: "gears.byRarity.rare",
+        value: 15000,
       },
       {
         name: "Epic",
-        description: "Collect 1,000 Epic Gears.",
-        path: "gear.byRarity.epic",
-        value: 1000,
+        description: "Collect 10,000 Epic Gears.",
+        path: "gears.byRarity.epic",
+        value: 10000,
       },
       {
         name: "Legendary",
-        description: "Collect 750 Legendary Gears.",
-        path: "gear.byRarity.legendary",
-        value: 750,
+        description: "Collect 7,500 Legendary Gears.",
+        path: "gears.byRarity.legendary",
+        value: 7500,
       },
       {
         name: "Mythic",
-        description: "Collect 500 Mythic Gears.",
-        path: "gear.byRarity.mythic",
-        value: 500,
+        description: "Collect 5,000 Mythic Gears.",
+        path: "gears.byRarity.mythic",
+        value: 5000,
       },
       {
         name: "Misfit",
@@ -1148,58 +1148,62 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
       },
       {
         name: "Relics Extracted",
-        description: "Extract 5,000 Relics.",
-        path: "matchStats.relicsExtracted",
-        value: 5000,
+        description: "Extract 50,000 Relics.",
+        path: "matchstats.relicsExtracted",
+        value: 50000,
       },
       {
         name: "Unique Relics",
-        description: "Collect 75 unique Relics.",
+        description: "Collect 150 unique Relics.",
         path: "relics.uniqueCollected",
-        value: 75,
+        value: 150,
       },
       {
-        name: "Unemployed",
-        description: "Professionally Unemployed - Play for 240 hours.",
-        path: "matchStats.time",
-        value: 240,
+        name: "addicted",
+        description: "Addicted - Play for 480 hours.",
+        path: "matchstats.time",
+        value: 480,
         unit: "hours",
         replaces: ["Playtime"],
       },
       {
         name: "Extractions",
-        description: "Complete 500 Extractions.",
-        path: "matchStats.extracted",
-        value: 500,
+        description: "Complete 5,000 Extractions.",
+        path: "matchstats.extracted",
+        value: 5000,
       },
       {
-        name: "Deaths",
-        description: "Die 250 times.",
-        path: "matchStats.deaths",
+        name: "raaaawww",
+        description: "raaaawww - Die 250 times.",
+        path: "matchstats.deaths",
         value: 250,
+        replaces: ["Deaths"],
       },
       {
-        name: "Bots Killed",
-        description: "Kill 10,000 Bots.",
-        path: "matchStats.botsKilled",
-        value: 10000,
+        name: "Bot",
+        description: "Bot - Kill 100,000 Bots.",
+        path: "matchstats.botsKilled",
+        value: 100000,
+        replaces: ["Bots Killed"],
       },
       {
-        name: "Team Ups",
-        description: "Complete 250 Team Ups.",
-        path: "matchStats.teamUps",
-        value: 250,
+        name: "Teamer",
+        description: "Teamer - Complete 2,500 Team Ups.",
+        path: "matchstats.teamUps",
+        value: 2500,
+        replaces: ["Team Ups"],
       },
       {
-        name: "Extraction Streak",
-        description: "Reach an Extraction Streak of 50.",
-        path: "matchStats.currentExtractionStreak",
+        name: "Invincible",
+        description: "Invincible - Reach an Extraction Streak of 50.",
+        path: "matchstats.currentExtractionStreak",
         value: 50,
+        replaces: ["Extraction Streak"],
       },
       {
         name: "Bushcamper",
         description: "One with the bushes - Reach the in-game cap of 3 hours.",
-        path: "matchStats.longestRun",
+        path: "matchstats.longestRun",
         value: 180,
         replaces: ["Longest Run"],
       },
@@ -1207,11 +1211,11 @@ export const MISFITZ_GAME_ACHIEVEMENTS: MisfitzGameAchievementDefinition[] = [
   },
 ];
 
-export function getMisfitzStatzAchievement(
+export function getMisfitzStatzBadge(
   badgeId: string
-): MisfitzStatzAchievementDefinition | undefined {
-  return MISFITZ_STATZ_ACHIEVEMENTS.find(
-    (achievement) => achievement.id === badgeId
+): MisfitzStatzBadgeDefinition | undefined {
+  return MISFITZ_STATZ_BADGES.find(
+    (badge) => badge.id === badgeId
   );
 }
 
@@ -1239,21 +1243,21 @@ function getCurrentValue(
   requirement: GameAchievementRequirement
 ): number {
   switch (requirement.path) {
-    case "gear.byRarity.common": return data.gear.byRarity.common ?? 0;
-    case "gear.byRarity.rare": return data.gear.byRarity.rare ?? 0;
-    case "gear.byRarity.epic": return data.gear.byRarity.epic ?? 0;
-    case "gear.byRarity.legendary": return data.gear.byRarity.legendary ?? 0;
-    case "gear.byRarity.mythic": return data.gear.byRarity.mythic ?? 0;
+    case "gears.byRarity.common": return data.gears.byRarity.common ?? 0;
+    case "gears.byRarity.rare": return data.gears.byRarity.rare ?? 0;
+    case "gears.byRarity.epic": return data.gears.byRarity.epic ?? 0;
+    case "gears.byRarity.legendary": return data.gears.byRarity.legendary ?? 0;
+    case "gears.byRarity.mythic": return data.gears.byRarity.mythic ?? 0;
     case "heroes.count": return data.heroes.length;
-    case "matchStats.relicsExtracted": return data.matchStats.relicsExtracted;
+    case "matchstats.relicsExtracted": return data.matchstats.relicsExtracted;
     case "relics.uniqueCollected": return data.relics.uniqueCollected;
-    case "matchStats.time": return data.matchStats.time / 60;
-    case "matchStats.extracted": return data.matchStats.extracted;
-    case "matchStats.deaths": return data.matchStats.deaths;
-    case "matchStats.botsKilled": return data.matchStats.botsKilled;
-    case "matchStats.teamUps": return data.matchStats.teamUps;
-    case "matchStats.currentExtractionStreak": return data.matchStats.currentExtractionStreak;
-    case "matchStats.longestRun": return data.matchStats.longestRun;
+    case "matchstats.time": return data.matchstats.time / 60;
+    case "matchstats.extracted": return data.matchstats.extracted;
+    case "matchstats.deaths": return data.matchstats.deaths;
+    case "matchstats.botsKilled": return data.matchstats.botsKilled;
+    case "matchstats.teamUps": return data.matchstats.teamUps;
+    case "matchstats.currentExtractionStreak": return data.matchstats.currentExtractionStreak;
+    case "matchstats.longestRun": return data.matchstats.longestRun;
     default: return 0;
   }
 }
@@ -1336,3 +1340,8 @@ export function calculateGameAchievements(
 
   return achievements;
 }
+
+// Backwards-compatible aliases for existing imports.
+export type MisfitzStatzAchievementDefinition = MisfitzStatzBadgeDefinition;
+export const MISFITZ_STATZ_ACHIEVEMENTS = MISFITZ_STATZ_BADGES;
+export const getMisfitzStatzAchievement = getMisfitzStatzBadge;

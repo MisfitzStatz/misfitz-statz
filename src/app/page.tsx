@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import StatsSearch from "@/app/stats/components/StatsSearch";
-import { API_URL } from "@/lib/api";
+import { API_URL, apiFetch } from "@/lib/api";
 
 interface TopFiveEntry {
   playername: string;
@@ -159,66 +159,87 @@ export default function Home() {
 
     async function loadHomeTop() {
       try {
-        const response = await fetch(
-          `${API_URL.replace(/\/$/, "")}/api/leaderboard/home-top`,
-          {
-            method: "GET",
-            credentials: "include",
-            cache: "no-store",
-            signal: controller.signal,
+        const loadCategory = async (category: "playtime" | "relics_extracted") => {
+          const response = await apiFetch(
+            `${API_URL.replace(/\/$/, "")}/api/leaderboard/${category}?season=all-time`,
+            {
+              method: "GET",
+              credentials: "include",
+              cache: "no-store",
+              signal: controller.signal,
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error(`${category} leaderboard request failed: HTTP ${response.status}`);
           }
-        );
 
-        if (!response.ok) {
-          throw new Error(`Home leaderboard request failed: HTTP ${response.status}`);
-        }
+          const result: unknown = await response.json();
+          if (typeof result !== "object" || result === null) {
+            throw new Error(`${category} leaderboard response is corrupted.`);
+          }
 
-        const result: unknown = await response.json();
+          const payload = result as {
+            code?: unknown;
+            content?: unknown;
+          };
 
-        if (typeof result !== "object" || result === null) {
-          throw new Error("response corrupted :(");
-        }
+          if (payload.code !== 600 || payload.content == null) {
+            throw new Error(`${category} leaderboard could not be loaded (API code ${String(payload.code)}).`);
+          }
 
-        const content = (result as { content?: unknown }).content;
+          const content = payload.content;
+          const entries = Array.isArray(content)
+            ? content
+            : typeof content === "object" && content !== null &&
+                Array.isArray((content as { data?: unknown }).data)
+              ? (content as { data: unknown[] }).data
+              : null;
 
-        if (typeof content !== "object" || content === null) {
-          throw new Error("No data available to display");
-        }
+          if (!entries) {
+            throw new Error(`${category} leaderboard data is invalid.`);
+          }
 
-        const data = content as {
-          playtime?: unknown;
-          relicExtractor?: unknown;
-        };
-
-        const mapEntries = (value: unknown): TopFiveEntry[] | null => {
-          if (!Array.isArray(value)) return null;
-
-          const entries = value
+          return entries
             .filter((entry): entry is Record<string, unknown> => {
               return typeof entry === "object" && entry !== null;
             })
             .filter((entry) => {
               return (
-                typeof entry.playerName === "string" &&
+                typeof entry.player_name === "string" &&
                 (typeof entry.value === "number" || typeof entry.value === "string")
               );
             })
             .slice(0, 5)
             .map((entry) => ({
-              playername: entry.playerName as string,
+              playername: entry.player_name as string,
               punkte: entry.value as number | string,
-              playerId: typeof entry.playerId === "string" ? entry.playerId : undefined,
+              playerId: typeof entry.player_id === "string" ? entry.player_id : undefined,
             }));
-
-          return entries.length > 0 ? entries : null;
         };
 
-        const nextTopFive: TopFiveCache = {
-          playtime: mapEntries(data.playtime),
-          extractor: mapEntries(data.relicExtractor),
-        };
+        const [playtimeResult, extractorResult] = await Promise.allSettled([
+          loadCategory("playtime"),
+          loadCategory("relics_extracted"),
+        ]);
 
         if (!active) return;
+
+        const nextTopFive: TopFiveCache = {
+          playtime: playtimeResult.status === "fulfilled" && playtimeResult.value.length > 0
+            ? playtimeResult.value
+            : null,
+          extractor: extractorResult.status === "fulfilled" && extractorResult.value.length > 0
+            ? extractorResult.value
+            : null,
+        };
+
+        if (playtimeResult.status === "rejected") {
+          console.error("[Homepage] Failed to load playtime leaderboard:", playtimeResult.reason);
+        }
+        if (extractorResult.status === "rejected") {
+          console.error("[Homepage] Failed to load relic extractor leaderboard:", extractorResult.reason);
+        }
 
         setTopFive(nextTopFive);
 
@@ -235,15 +256,14 @@ export default function Home() {
             localStorage.removeItem("top5-extractor");
           }
         } catch {
-          // Die API-Daten bleiben auch ohne verfügbaren localStorage nutzbar.
+          // API data remains usable when localStorage is unavailable.
         }
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
-        console.error("[Homepage] Failed to load home leaderboard:", error);
-        // Bereits gespeicherte Werte bleiben als Fallback sichtbar.
+        console.error("[Homepage] Failed to load home leaderboards:", error);
+        // Keep cached values visible as a fallback.
       }
     }
-
     void loadHomeTop();
 
     return () => {

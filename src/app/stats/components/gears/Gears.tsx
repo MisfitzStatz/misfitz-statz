@@ -6,14 +6,15 @@ import type { StatsResponse } from "@/app/stats/types/stats";
 import DesktopGears from "./DesktopGears";
 import TabletGears from "./TabletGears";
 import MobileGears from "./MobileGears";
+import { getAvailableSeasons } from "@/app/stats/utils/seasons";
 
 interface GearsProps { data: StatsResponse; }
 
 export default function Gears({ data }: GearsProps) {
   const { loggedIn } = useAuth();
   const [selectedSeason, setSelectedSeason] = useState("total");
-  const seasons = useMemo(() => Object.keys((data as any).seasons ?? {}), [data]);
-  const selectedSeasonData = selectedSeason === "total" ? null : (data as any).seasons?.[selectedSeason] ?? {};
+  const seasons = useMemo(() => getAvailableSeasons(data.matchstats.seasons), [data.matchstats.seasons]);
+  const selectedSeasonData = selectedSeason === "total" ? null : (data.matchstats as any).seasons?.[selectedSeason] ?? {};
   const isLocked = selectedSeason !== "total" && !loggedIn;
 
   const props = {
@@ -23,9 +24,7 @@ export default function Gears({ data }: GearsProps) {
     onSeasonChange: setSelectedSeason,
     isLocked,
     selectedGearData: selectedSeasonData?.gear ?? {},
-    blueprintsExtracted: selectedSeason === "total"
-      ? Number((data.matchStats as any).blueprintsExtracted ?? 0)
-      : Number(selectedSeasonData?.matchStats?.blueprintsExtracted ?? 0),
+    blueprintsExtracted: Number(data.matchstats.blueprintsExtracted ?? 0),
   };
 
   return (

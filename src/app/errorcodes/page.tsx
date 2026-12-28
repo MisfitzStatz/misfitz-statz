@@ -2,89 +2,12 @@
 
 import { useMemo, useState } from "react";
 
-type ErrorCode = {
-  code: number;
-  name: string;
-  message: string;
-  category: "Login" | "Account" | "Verification & PlayerID Settings" | "Stats" | "Leaderboards" | "Server" | "More";
-};
+import { API_ERROR_CODES, API_SUCCESS_CODES, type ApiErrorCode } from "@/lib/apiErrors";
 
-const errorCodes: ErrorCode[] = [
-  { code: 100, name: "Login Success", message: "Login completed successfully.", category: "Login" },
-  { code: 101, name: "Logout Success", message: "You have been logged out successfully.", category: "Login" },
-  { code: 102, name: "Login errored", message: "The login process failed. Please try again.", category: "Login" },
-  { code: 103, name: "Login cancelled", message: "The login process was cancelled.", category: "Login" },
-  { code: 104, name: "Not logged in", message: "You are not currently logged in.", category: "Login" },
-  { code: 105, name: "Login expired", message: "Your login session has expired. Please sign in again.", category: "Login" },
+type ErrorCode = ApiErrorCode;
+const errorCodes: ErrorCode[] = API_ERROR_CODES;
 
-  { code: 200, name: "Logged in", message: "Your account is logged in.", category: "Account" },
-  { code: 201, name: "Account created", message: "Your account was created successfully.", category: "Account" },
-  { code: 202, name: "Account deleted", message: "Your account has been deleted.", category: "Account" },
-  { code: 203, name: "Not allowed to change these account settings", message: "You are not allowed to change these account settings.", category: "Account" },
-  { code: 204, name: "Account not found", message: "The requested account could not be found.", category: "Account" },
-  { code: 205, name: "Account suspended", message: "Your account is suspended.", category: "Account" },
-  { code: 206, name: "Not allowed - Account flagged", message: "This action is unavailable because the account has been flagged.", category: "Account" },
-
-  { code: 300, name: "Verification succeeded", message: "PlayerID verification completed successfully.", category: "Verification & PlayerID Settings" },
-  { code: 301, name: "Verification started", message: "The verification process has started.", category: "Verification & PlayerID Settings" },
-  { code: 302, name: "Verification cancelled", message: "The verification process was cancelled.", category: "Verification & PlayerID Settings" },
-  { code: 303, name: "PlayerID already verified", message: "This PlayerID is already verified.", category: "Verification & PlayerID Settings" },
-  { code: 304, name: "Verification process not found", message: "No active verification process was found.", category: "Verification & PlayerID Settings" },
-  { code: 305, name: "Verification failed", message: "PlayerID verification failed. Check the requirements and try again.", category: "Verification & PlayerID Settings" },
-  { code: 306, name: "Conflict with active Verification process", message: "Another verification process is already active.", category: "Verification & PlayerID Settings" },
-  { code: 307, name: "Failed to reach verification server", message: "The verification server could not be reached. Please try again later.", category: "Verification & PlayerID Settings" },
-  { code: 310, name: "Privacy Settings loaded", message: "Your privacy settings were loaded successfully.", category: "Verification & PlayerID Settings" },
-  { code: 311, name: "Privacy Settings saved", message: "Your privacy settings were saved successfully.", category: "Verification & PlayerID Settings" },
-  { code: 312, name: "Nothing to do - No changes", message: "Your settings are already up to date.", category: "Verification & PlayerID Settings" },
-  { code: 313, name: "Failed to load PlayerIDs", message: "Your linked PlayerIDs could not be loaded. Refresh the page and try again.", category: "Verification & PlayerID Settings" },
-  { code: 314, name: "Failed to save settings", message: "Your settings could not be saved. Please try again.", category: "Verification & PlayerID Settings" },
-  { code: 315, name: "PlayerID removed from connection", message: "The PlayerID was successfully removed from your account.", category: "Verification & PlayerID Settings" },
-  { code: 316, name: "Set as default PlayerID", message: "This PlayerID is now your default stats account.", category: "Verification & PlayerID Settings" },
-  { code: 317, name: "Tracking enabled for this PlayerID", message: "Tracking has been enabled for this PlayerID.", category: "Verification & PlayerID Settings" },
-  { code: 318, name: "Failed to enable tracking or set as default PlayerID", message: "Tracking could not be enabled or this PlayerID could not be set as default.", category: "Verification & PlayerID Settings" },
-  { code: 319, name: "Tracking or default PlayerID reset", message: "Tracking or the default PlayerID setting was reset.", category: "Verification & PlayerID Settings" },
-  { code: 320, name: "Early access enabled", message: "Early access has been enabled.", category: "Verification & PlayerID Settings" },
-  { code: 321, name: "Failed to enable early access", message: "Failed to enable early access.", category: "Verification & PlayerID Settings" },
-
-  { code: 400, name: "Invalid request", message: "The request contains invalid or missing information.", category: "Stats" },
-  { code: 401, name: "Stats loaded", message: "Player statistics were loaded successfully.", category: "Stats" },
-  { code: 402, name: "Failed to reach stats server", message: "The stats server could not be reached. Please try again later.", category: "Stats" },
-  { code: 403, name: "PlayerID private or suspended", message: "This PlayerID is private, suspended, or otherwise unavailable.", category: "Stats" },
-  { code: 404, name: "Not found", message: "The requested resource could not be found.", category: "Stats" },
-  { code: 405, name: "Game API not available", message: "The game API is currently unavailable.", category: "Stats" },
-  { code: 406, name: "Rate limit reached", message: "Too many requests were made. Please wait before trying again.", category: "Stats" },
-  { code: 407, name: "Not enough stats to display", message: "There is not enough player data to display these statistics.", category: "Stats" },
-  { code: 408, name: "Data corrupted", message: "The received player data is corrupted and cannot be displayed.", category: "Stats" },
-
-  { code: 600, name: "Leaderboard loaded", message: "Leaderboard data was loaded successfully.", category: "Leaderboards" },
-  { code: 601, name: "Leaderboard data corrupted", message: "The leaderboard data is corrupted and cannot be displayed.", category: "Leaderboards" },
-  { code: 602, name: "Failed to reach Leaderboard server", message: "The leaderboard server could not be reached. Please try again later.", category: "Leaderboards" },
-  { code: 603, name: "Not allowed to show this Leaderboard", message: "You are not allowed to view this leaderboard.", category: "Leaderboards" },
-  { code: 604, name: "Leaderboard not found", message: "No leaderboard was found for this category or season.", category: "Leaderboards" },
-
-  { code: 500, name: "Internal error", message: "An internal server error occurred. Please try again later.", category: "Server" },
-  { code: 501, name: "Not implemented", message: "This functionality has not been implemented.", category: "Server" },
-  { code: 502, name: "Bad Gateway", message: "The server received an invalid response from an upstream service.", category: "Server" },
-  { code: 503, name: "Maintenance", message: "The service is temporarily unavailable due to maintenance.", category: "Server" },
-  { code: 504, name: "Gateway timeout", message: "An upstream service took too long to respond.", category: "Server" },
-  { code: 505, name: "Not supported / Conflict with server policy", message: "This request is not supported or conflicts with server policy.", category: "Server" },
-  { code: 506, name: "Request or output too big", message: "The request or generated response is too large.", category: "Server" },
-  { code: 507, name: "Failed to store data", message: "The server could not store the requested data.", category: "Server" },
-  { code: 508, name: "Server overloaded", message: "The server is currently overloaded. Please try again later.", category: "Server" },
-  { code: 509, name: "Bandwidth exceeded", message: "The server has exceeded its available bandwidth.", category: "Server" },
-
-  { code: 99, name: "Operation successful", message: "The requested operation completed successfully.", category: "More" },
-  { code: 800, name: "Database Error", message: "A database error occurred. Please try again later.", category: "More" },
-];
-
-const successCodes = new Set([
-  100, 101,
-  200, 201,
-  300, 301, 302, 310, 311, 312, 315, 316, 317, 319, 320,
-  401,
-  600,
-  99,
-]);
+const successCodes = API_SUCCESS_CODES;
 
 function getCodeBadgeClass(code: number): string {
   if (successCodes.has(code)) {

@@ -7,6 +7,7 @@ import DesktopHeroes from "./DesktopHeroes";
 import TabletHeroes from "./TabletHeroes";
 import MobileHeroes from "./MobileHeroes";
 import { getHeroProfilePicture } from "./heroTypes";
+import { getAvailableSeasons } from "@/app/stats/utils/seasons";
 
 interface HeroesProps {
   data: StatsResponse;
@@ -16,17 +17,15 @@ export default function Heroes({ data }: HeroesProps) {
   const { loggedIn } = useAuth();
   const availableHeroes = data.heroes;
   const seasons = useMemo(
-    () => Object.keys(data.seasons ?? {}),
-    [data.seasons],
+    () => getAvailableSeasons(data.matchstats.seasons),
+    [data.matchstats.seasons],
   );
   const [selectedSeason, setSelectedSeason] = useState("total");
   const [selectedHeroId, setSelectedHeroId] = useState("");
 
   useEffect(() => {
-    const defaultHero = availableHeroes[0];
-    setSelectedHeroId(defaultHero?.id ?? "");
+    setSelectedHeroId(availableHeroes[0]?.id ?? "");
     // Reset the selected hero when the searched player changes.
-    // Keep the season selection consistent with Match Stats.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.player.id]);
 
@@ -44,10 +43,9 @@ export default function Heroes({ data }: HeroesProps) {
   }
 
   const isHistorySeason = selectedSeason !== "total";
-  const seasonStats = isHistorySeason
-    ? data.seasons?.[selectedSeason]?.heroes?.[selectedHero.id] ?? null
-    : null;
-  const heroStats = isHistorySeason ? seasonStats : selectedHero.stats;
+  const heroStats = isHistorySeason
+    ? (data.matchstats.seasons?.[selectedSeason]?.heroes?.[selectedHero.id] as typeof selectedHero.stats | undefined) ?? null
+    : selectedHero.stats;
 
   const props = {
     heroes: availableHeroes,
@@ -67,11 +65,9 @@ export default function Heroes({ data }: HeroesProps) {
       <div className="hidden lg:block">
         <DesktopHeroes {...props} />
       </div>
-
       <div className="hidden md:block lg:hidden">
         <TabletHeroes {...props} />
       </div>
-
       <div className="block md:hidden">
         <MobileHeroes {...props} />
       </div>
