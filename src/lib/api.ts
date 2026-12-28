@@ -1,6 +1,6 @@
 import { API_SUCCESS_CODES, getApiErrorMessage } from "@/lib/apiErrors";
 
-export const API_URL = "http://192.168.1.117:3000";
+export const API_URL = "https://api.misfitzstatz.com";
 
 const MAINTENANCE_STORAGE_KEY = "server_back_in";
 const MAINTENANCE_EVENT = "misfitz:maintenance";
