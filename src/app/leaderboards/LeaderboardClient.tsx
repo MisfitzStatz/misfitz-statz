@@ -24,7 +24,7 @@ const SEASONS = [
   { id: "genesis", label: "Genesis" },
 ] as const;
 
-const removed: string[] = ["biggest_extraction", "bounty"];
+const removed: string[] = ["biggest_extraction", "bounty", "kills"];
 
 const CATEGORY_ALIASES: Record<string, string> = {
   relics: "relics_extracted",
@@ -47,7 +47,7 @@ function formatValue(category: string, value: number) {
   if (category === "playtime") {
     const totalSeconds = Math.max(0, Math.floor(value));
     const hours = Math.floor(totalSeconds / 60);
-    const minutes = Math.floor((totalSeconds % 60) / 60);
+    const minutes = Math.floor((totalSeconds));
     const seconds = totalSeconds % 60;
     if (hours > 0) return `${hours}h ${minutes}m`;
     if (minutes > 0) return `${minutes}m ${seconds}s`;
