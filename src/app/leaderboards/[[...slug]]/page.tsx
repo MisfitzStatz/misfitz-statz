@@ -6,6 +6,8 @@ const categories = [
   "deaths",
   "worldbosses",
   "biggest_extraction",
+  "kills",
+  "bounty"
 ];
 
 const seasons = ["all-time", "genesis", "arrival"];
