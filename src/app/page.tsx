@@ -53,7 +53,7 @@ function formatPoints(value: number | string, category: "playtime" | "extractor"
 
   if (Number.isFinite(numericValue)) {
     if (category === "playtime") {
-      const totalMinutes = Math.floor(Math.max(0, numericValue) / 60);
+      const totalMinutes = Math.floor(Math.max(0, numericValue));
       const hours = Math.floor(totalMinutes / 60);
       const minutes = totalMinutes % 60;
       return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;

@@ -15,7 +15,8 @@ const CATEGORIES = [
   { id: "deaths", label: "Most Deaths" },
   { id: "playtime", label: "Highest Playtime" },
   { id: "worldbosses", label: "World Bosses Killed" },
-  { id: "biggest_extraction", label: "Biggest Extraction" },
+  { id: "kills", label: "Top Killer" },
+  { id: "bounty", label: "Top Bounty Hunter" },
 ] as const;
 
 const SEASONS = [
@@ -23,7 +24,7 @@ const SEASONS = [
   { id: "genesis", label: "Genesis" },
 ] as const;
 
-const removed: string[] = ["biggest_extraction"];
+const removed: string[] = ["biggest_extraction", "bounty"];
 
 const CATEGORY_ALIASES: Record<string, string> = {
   relics: "relics_extracted",
@@ -45,8 +46,8 @@ function normalizeSeason(value?: string) {
 function formatValue(category: string, value: number) {
   if (category === "playtime") {
     const totalSeconds = Math.max(0, Math.floor(value));
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const hours = Math.floor(totalSeconds / 60);
+    const minutes = Math.floor((totalSeconds % 60) / 60);
     const seconds = totalSeconds % 60;
     if (hours > 0) return `${hours}h ${minutes}m`;
     if (minutes > 0) return `${minutes}m ${seconds}s`;
