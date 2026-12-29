@@ -21,6 +21,50 @@ type VerificationPayload = VerificationData & {
   retryLeft?: number;
 };
 
+type StoredVerification = {
+  playerId: string;
+  payload: VerificationPayload;
+  startedAt: number;
+  expiresAt: number;
+};
+
+const VERIFICATION_STORAGE_KEY = "verification";
+const VERIFICATION_STORAGE_TTL = 15 * 60 * 1000;
+
+function readStoredVerification(): StoredVerification | null {
+  try {
+    const raw = localStorage.getItem(VERIFICATION_STORAGE_KEY);
+    if (!raw) return null;
+
+    const stored = JSON.parse(raw) as StoredVerification;
+    if (
+      !stored ||
+      typeof stored.playerId !== "string" ||
+      typeof stored.startedAt !== "number" ||
+      typeof stored.expiresAt !== "number" ||
+      !stored.payload ||
+      Date.now() >= stored.expiresAt ||
+      Date.now() - stored.startedAt > VERIFICATION_STORAGE_TTL
+    ) {
+      clearStoredVerification();
+      return null;
+    }
+
+    return stored;
+  } catch {
+    clearStoredVerification();
+    return null;
+  }
+}
+
+function clearStoredVerification() {
+  try {
+    localStorage.removeItem(VERIFICATION_STORAGE_KEY);
+  } catch {
+    // Storage can be unavailable in restricted browser contexts.
+  }
+}
+
 function displayPlayerId(playerId: string) {
   return playerId.replace(/^Player:/i, "").trim();
 }
@@ -88,6 +132,32 @@ export default function VerificationPage() {
     let cancelled = false;
     async function initialize() {
       try {
+        const stored = readStoredVerification();
+        if (stored && !cancelled) {
+          const durationSeconds = Math.max(
+            1,
+            Math.ceil((stored.payload.durationMs ?? 10 * 60 * 1000) / 1000)
+          );
+          const elapsedSeconds = Math.floor((Date.now() - stored.startedAt) / 1000);
+          const remainingSeconds = Math.max(0, durationSeconds - elapsedSeconds);
+
+          if (remainingSeconds > 0) {
+            setPlayerId(displayPlayerId(stored.playerId));
+            setVerificationActive(true);
+            setVerificationPlayer(stored.payload);
+            setVerificationInstruction(
+              stored.payload.instruction ||
+                "Follow the verification task shown here, then return and check your verification."
+            );
+            setTimeLeft(remainingSeconds);
+            setVerificationMessage(
+              "Verification restored. Complete the task before the timer expires."
+            );
+          } else {
+            clearStoredVerification();
+          }
+        }
+
         const currentAccount = await getCurrentAccount();
         if (!cancelled) setAccount(currentAccount);
       } catch (error) {
@@ -141,6 +211,21 @@ export default function VerificationPage() {
 
       const payload = (result.data ?? { playerId: cleanedId }) as VerificationPayload;
       const durationSeconds = Math.max(1, Math.ceil((payload.durationMs ?? 10 * 60 * 1000) / 1000));
+      const startedAt = Date.now();
+      try {
+        localStorage.setItem(
+          VERIFICATION_STORAGE_KEY,
+          JSON.stringify({
+            playerId: cleanedId,
+            payload,
+            startedAt,
+            expiresAt: startedAt + VERIFICATION_STORAGE_TTL,
+          } satisfies StoredVerification)
+        );
+      } catch (storageError) {
+        console.error("VERIFICATION STORAGE ERROR:", storageError);
+      }
+
       setVerificationActive(true);
       setVerificationPlayer(payload);
       setVerificationInstruction(payload.instruction || "Follow the verification task shown here, then return and check your verification.");
@@ -161,6 +246,7 @@ export default function VerificationPage() {
     try {
       const result = await checkVerification();
       if (!result.success) throw new Error(verificationErrorMessage(result.code));
+      clearStoredVerification();
       setVerificationActive(false);
       setVerificationPlayer(null);
       setVerificationInstruction("");
@@ -181,6 +267,7 @@ export default function VerificationPage() {
     try {
       const result = await cancelVerification();
       if (!result.success) throw new Error(verificationErrorMessage(result.code));
+      clearStoredVerification();
       setVerificationActive(false);
       setVerificationPlayer(null);
       setVerificationInstruction("");
@@ -196,6 +283,7 @@ export default function VerificationPage() {
   useEffect(() => {
     if (!verificationActive || timeLeft === null) return;
     if (timeLeft <= 0) {
+      clearStoredVerification();
       setVerificationActive(false);
       setVerificationPlayer(null);
       setVerificationInstruction("");
