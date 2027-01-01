@@ -24,7 +24,7 @@ const SEASONS = [
   { id: "genesis", label: "Genesis" },
 ] as const;
 
-const removed: string[] = ["biggest_extraction", "bounty", "kills"];
+const removed: string[] = ["biggest_extraction", "bounty"];
 
 const CATEGORY_ALIASES: Record<string, string> = {
   relics: "relics_extracted",
