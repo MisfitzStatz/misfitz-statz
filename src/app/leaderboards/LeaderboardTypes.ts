@@ -3,8 +3,7 @@ export interface LeaderboardEntry {
   player_name: string;
   player_id: string;
   value: number;
-  updated_at: number;
-  highest_badge?: string | null;
+  badge?: string;
 }
 
 export interface LeaderboardResponse {
@@ -12,6 +11,7 @@ export interface LeaderboardResponse {
   season?: string;
   category: string;
   count: number;
+  updated_at?: number;
   data: LeaderboardEntry[];
 }
 

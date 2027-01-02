@@ -4,9 +4,10 @@ import TabletAbout from "./Tablet";
 import MobileAboutPage from "./Mobile";
 
 export const metadata: Metadata = {
-  title: "About MisfitzStatz",
+  title: "About",
   description:
     "Learn what MisfitzStatz is, who operates it, and why the independent statistics platform was created.",
+  alternates: { canonical: "/about/" },
   openGraph: {
     title: "About MisfitzStatz",
     description:
@@ -20,16 +21,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* Separate layouts for mobile, tablet and desktop. */}
-      <div className="block md:hidden">
-        <MobileAboutPage />
-      </div>
-      <div className="hidden md:block xl:hidden">
-        <TabletAbout />
-      </div>
-      <div className="hidden xl:block">
-        <DesktopAbout />
-      </div>
+      <div className="block md:hidden"><MobileAboutPage /></div>
+      <div className="hidden md:block xl:hidden"><TabletAbout /></div>
+      <div className="hidden xl:block"><DesktopAbout /></div>
     </>
   );
 }

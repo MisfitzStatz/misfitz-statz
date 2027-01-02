@@ -157,13 +157,7 @@ export default function LeaderboardsClient() {
     slug[0],
   ]);
 
-  const lastUpdated = useMemo(() => {
-    if (!leaderboard?.data.length) return null;
-    return leaderboard.data.reduce(
-      (latest, entry) => Math.max(latest, entry.updated_at || 0),
-      0
-    );
-  }, [leaderboard]);
+  const lastUpdated = leaderboard?.updated_at ?? null;
 
   function navigateTo(categoryId: string, season: string) {
     router.push(`/leaderboards/${categoryId}/${season}`);

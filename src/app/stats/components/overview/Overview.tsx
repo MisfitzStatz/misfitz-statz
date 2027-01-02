@@ -8,7 +8,7 @@ import MobileOverview from "./MobileOverview";
 import type { StatsResponse } from "../../types/stats";
 import { calculateGameAchievements, MISFITZ_STATZ_ACHIEVEMENTS, type GameAchievementDisplayItem } from "./achievements";
 
-const PROFILE_PICTURES = ["/stats/pfp/beat.png", "/stats/pfp/ray.png", "/stats/pfp/rush.png", "/stats/pfp/shade.png", "/stats/pfp/drip.png", "/stats/pfp/gloss.png"];
+const PROFILE_PICTURES = ["/stats/pfp/beat.png", "/stats/pfp/ray.png", "/stats/pfp/rush.png", "/stats/pfp/shade.png", "/stats/pfp/drip.png", "/stats/pfp/gloss.png", "stats/pfp/fera.png"];
 
 export interface OverviewViewData {
   playerName: string;
@@ -135,7 +135,7 @@ export default function Overview({ data }: OverviewProps) {
 
   const handleCopyPlayerId = () => { void copyText(overviewData.playerId); };
   const handleCopyProfileLink = () => {
-    const url = `https://misfitzstatz.com/stats/${encodeURIComponent(overviewData.playerId)}`;
+    const url = `https://misfitzstatz.com/stats/#${encodeURIComponent(overviewData.playerId)}`;
     void copyText(url);
   };
   const handleOpenReport = () => setShowReportModal(true);

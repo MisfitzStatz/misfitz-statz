@@ -15,8 +15,8 @@ export default function LeaderboardDesktop({
       <div className="min-w-[760px] space-y-4">
         {data.map((player) => {
           const id = player.player_id.replace("Player:", "");
-          const badge = player.highest_badge
-            ? getMisfitzStatzAchievement(player.highest_badge)
+          const badge = player.badge
+            ? getMisfitzStatzAchievement(player.badge)
             : undefined;
           let border = "border border-slate-700 bg-slate-900";
 

@@ -101,13 +101,7 @@ export default function HeroLeaderboardClient() {
     return () => controller.abort();
   }, [access, heroId, seasonId]);
 
-  const lastUpdated = useMemo(() => {
-    if (!leaderboard?.data.length) return null;
-    return leaderboard.data.reduce(
-      (latest, entry) => Math.max(latest, entry.updated_at || 0),
-      0
-    );
-  }, [leaderboard]);
+  const lastUpdated = leaderboard?.updated_at ?? null;
 
   function openReport(player: LeaderboardEntry) {
     setSelectedPlayer(player);

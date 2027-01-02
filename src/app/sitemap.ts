@@ -8,11 +8,17 @@ const staticPaths = [
   "/",
   "/about/",
   "/antiherohelper/",
+  "/app/",
   "/compare/",
   "/creators/",
   "/discord/",
   "/discord/choose/",
   "/discord/commands/",
+  "/discord/communityBot/",
+  "/discord/communityBotPlus/",
+  "/discord/communityBotPlus/instructions/",
+  "/discord/communityBotPlus/upgrade/",
+  "/discord/userBot/",
   "/errorcodes/",
   "/game/history/",
   "/game/misfits/",
@@ -31,7 +37,7 @@ const staticPaths = [
   "/legal/",
   "/privacy/",
   "/stats/",
-  "/stats/M3o3LLuHqH",
+  "/stats/M3o3LLuHqH/",
   "/status/",
   "/terms/",
   "/version/antiherostudios/",
@@ -45,9 +51,11 @@ const leaderboardCategories = [
   "deaths",
   "worldbosses",
   "biggest_extraction",
+  "kills",
+  "bounty",
 ] as const;
 
-const leaderboardSeasons = ["all-time", "genesis"] as const;
+const leaderboardSeasons = ["all-time", "genesis", "arrival"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = staticPaths.map((path) => ({
@@ -57,18 +65,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const leaderboardPages: MetadataRoute.Sitemap = leaderboardCategories.flatMap(
     (category) => {
       const categoryUrl = `${BASE_URL}/leaderboards/${category}/`;
-
-      // The biggest-extraction leaderboard only has an all-time view.
-      if (category === "biggest_extraction") {
-        return [
-          { url: categoryUrl },
-          { url: `${BASE_URL}/leaderboards/${category}/all-time/` },
-        ];
-      }
-
+      const seasons = category === "biggest_extraction" ? ["all-time"] : leaderboardSeasons;
       return [
         { url: categoryUrl },
-        ...leaderboardSeasons.map((season) => ({
+        ...seasons.map((season) => ({
           url: `${BASE_URL}/leaderboards/${category}/${season}/`,
         })),
       ];

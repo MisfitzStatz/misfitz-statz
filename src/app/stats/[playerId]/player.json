@@ -1,0 +1,223 @@
+{
+  "code": 401,
+  "content": {
+    "player": {
+      "id": "M3o3LLuHqH",
+      "name": "Scharky",
+      "fameLevel": 259,
+      "createdAt": "2026-12-08"
+    },
+    "matchstats": {
+      "time": 3150,
+      "started": 774,
+      "played": 773,
+      "extracted": 606,
+      "extractRate": 78,
+      "kills": 6704,
+      "deaths": 157,
+      "longestRun": 180,
+      "runsAbandoned": 10,
+      "relicsCollected": 2107,
+      "relicsExtracted": 1807,
+      "teamUps": 385,
+      "teammatesRevived": 57,
+      "currentExtractionStreak": 0,
+      "bestExtractionStreak": 44,
+      "botsKilled": 6109,
+      "playersKilled": 595,
+      "miniBossesKilled": 256,
+      "worldBossesKilled": 19,
+      "bountiesSurvived": 82,
+      "bountiesClaimed": 39,
+      "biggestExtraction": 196735,
+      "blueprintsExtracted": 59,
+      "seasons": {
+        "genesis": {},
+        "arrivial": {}
+      }
+    },
+    "tracking": {},
+    "heroes": [
+      {
+        "id": "ray",
+        "name": "Ray",
+        "stats": {
+          "level": 38,
+          "time": 1908,
+          "started": 488,
+          "games": 487,
+          "extracted": 370,
+          "kills": 4957,
+          "teamUps": 260,
+          "botsKilled": 4579,
+          "playerKilled": 378,
+          "score": 2165.21
+        }
+      },
+      {
+        "id": "rush",
+        "name": "Rush",
+        "stats": {
+          "level": 41,
+          "time": 396,
+          "started": 115,
+          "games": 115,
+          "extracted": 104,
+          "kills": 837,
+          "teamUps": 49,
+          "botsKilled": 755,
+          "playerKilled": 82,
+          "score": 2615.33
+        }
+      },
+      {
+        "id": "beat",
+        "name": "Beat",
+        "stats": {
+          "level": 40,
+          "time": 150,
+          "started": 56,
+          "games": 56,
+          "extracted": 44,
+          "kills": 290,
+          "teamUps": 27,
+          "botsKilled": 252,
+          "playerKilled": 38,
+          "score": 2018.51
+        }
+      },
+      {
+        "id": "gloss",
+        "name": "Gloss",
+        "stats": {
+          "level": 40,
+          "time": 155,
+          "started": 57,
+          "games": 57,
+          "extracted": 45,
+          "kills": 392,
+          "teamUps": 33,
+          "botsKilled": 325,
+          "playerKilled": 67,
+          "score": 2260.88
+        }
+      },
+      {
+        "id": "shade",
+        "name": "Shade",
+        "stats": {
+          "level": 33,
+          "time": 282,
+          "started": 41,
+          "games": 41,
+          "extracted": 31,
+          "kills": 120,
+          "teamUps": 11,
+          "botsKilled": 96,
+          "playerKilled": 24,
+          "score": 1833.34
+        }
+      },
+      {
+        "id": "flamey",
+        "name": "Flamey",
+        "stats": {
+          "level": 31,
+          "time": 0,
+          "started": 0,
+          "games": 0,
+          "extracted": 0,
+          "kills": 0,
+          "teamUps": 0,
+          "botsKilled": 0,
+          "playerKilled": 0,
+          "score": 0
+        }
+      },
+      {
+        "id": "shadow",
+        "name": "Shadow",
+        "stats": {
+          "level": 36,
+          "time": 260,
+          "started": 17,
+          "games": 17,
+          "extracted": 12,
+          "kills": 108,
+          "teamUps": 5,
+          "botsKilled": 102,
+          "playerKilled": 6,
+          "score": 1673.28
+        }
+      }
+    ],
+    "relics": {
+      "totalOpened": 1603,
+      "collected": 2107,
+      "extracted": 1807,
+      "uniqueCollected": 80,
+      "byRarity": {
+        "common": 844,
+        "rare": 428,
+        "epic": 173,
+        "legendary": 89,
+        "mythic": 69
+      },
+      "uniqueByRarity": {
+        "common": 16,
+        "rare": 16,
+        "epic": 16,
+        "legendary": 16,
+        "mythic": 16
+      },
+      "seasons": [
+        {
+          "season": "Genesis",
+          "seasonId": "genesis",
+          "totalOpened": 1603,
+          "uniqueCollected": 80,
+          "byRarity": {
+            "common": 844,
+            "rare": 428,
+            "epic": 173,
+            "legendary": 89,
+            "mythic": 69
+          },
+          "uniqueByRarity": {
+            "common": 16,
+            "rare": 16,
+            "epic": 16,
+            "legendary": 16,
+            "mythic": 16
+          }
+        }
+      ]
+    },
+    "gears": {
+      "total": 3740,
+      "blueprintsUnlocked": 36,
+      "byRarity": {
+        "common": 543,
+        "rare": 379,
+        "epic": 1599,
+        "legendary": 304,
+        "mythic": 915
+      },
+      "byPart": {
+        "defense": 1256,
+        "attack": 1223,
+        "utility": 1261
+      }
+    },
+    "extra": {
+      "loginStreak": 26,
+      "bestLoginStreak": 26,
+      "skins": 5,
+      "banners": 4,
+      "footsteps": 2,
+      "sprays": 2,
+      "hackedCodes": 1
+    },
+    "badges": []
+  }
+}
